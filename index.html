@@ -1,8 +1,8 @@
-<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#5b5bd6"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><style>[hidden]{display:none!important}</style></head><body><title>MoneyTrack</title>
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1626"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><style>[hidden]{display:none!important}</style></head><body><title>MoneyTrack</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 :root{--bg:#f6f7ff;--card:#fff;--fg:#14201b;--mute:#5d6b65;--line:#e3e5f4;--green:#0b7a3b;--red:#c9342c;--soft:#eef0fb;--btn:#5b5bd6;--btnfg:#fff;--shadow:0 6px 22px rgba(20,50,35,.07)}
-:root[data-theme="dark"]{--bg:#0e1311;--card:#18201c;--fg:#eef4f1;--mute:#9dada6;--line:#2a352f;--green:#52d68a;--red:#ff7b72;--soft:#222c27;--btn:#eef4f1;--btnfg:#0e1311;--shadow:0 6px 22px rgba(0,0,0,.3);color-scheme:dark}
+:root[data-theme="dark"]{--bg:#0b1626;--card:rgba(32,48,68,.62);--fg:#eef6ff;--mute:#a3b8cf;--line:rgba(180,215,255,.16);--green:#7fe0b0;--red:#ff9088;--soft:rgba(160,195,235,.12);--btn:#a8dcff;--btnfg:#0b1a2c;--shadow:0 10px 30px rgba(0,8,20,.35);color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 14px;font-weight:600}
@@ -35,6 +35,12 @@ form{background:var(--card);width:100%;max-width:460px;max-height:92%;overflow:a
 :root:not([data-theme="dark"]) #view>.card:first-child{background:linear-gradient(135deg,#dff3ff,#ece6ff)}
 :root:not([data-theme="dark"]) .quick button:nth-child(1){background:#d5f2e0}:root:not([data-theme="dark"]) .quick button:nth-child(2){background:#ffdeda}:root:not([data-theme="dark"]) .quick button:nth-child(3){background:#e9deff}:root:not([data-theme="dark"]) .quick button:nth-child(4){background:#d9e8ff}
 :root:not([data-theme="dark"]) nav button.on{color:#5b5bd6;background:#eeedff;border-radius:12px}
+:root[data-theme="dark"] body{background:radial-gradient(600px 420px at 85% 0,#2c5f8f,transparent 70%),radial-gradient(520px 460px at 0 60%,#1d4468,transparent 70%),#0b1626;background-attachment:fixed;min-height:100vh}
+:root[data-theme="dark"] .card{border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+:root[data-theme="dark"] form,:root[data-theme="dark"] nav{background:#17273b}:root[data-theme="dark"] option{background:#17273b}
+:root[data-theme="dark"] nav button.on{background:var(--btn);color:var(--btnfg);border-radius:14px}
+:root[data-theme="dark"] .bar i,:root[data-theme="dark"] .pair i{background:linear-gradient(#a8dcff,#4f8fc4)}:root[data-theme="dark"] .pair i.in{background:linear-gradient(#c4f5dd,#4cbb8a)}
+summary{cursor:pointer;font-weight:700;padding:10px 0}
 #lock{max-width:380px;margin:0 auto;padding:12vh 16px}#lock form{padding:0;border-radius:0;background:none}
 </style>
 <div id="lock"></div><div class="app" hidden>
@@ -57,7 +63,8 @@ const uid=()=>'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 let data={},page='home',tab='lent',f={q:'',from:'',to:'',cat:'',type:''},col=null,dl=null,mode='loading',ask=null,timer;
 
 const of=k=>Object.entries(data).filter(([,v])=>v.k===k).map(([id,v])=>({...v,id}));
-const cats=()=>data.cats?.list||DEF;
+const cats=()=>data.cats?.list||DEF,incomes=()=>data.incomes?.list||INCOME,methods=()=>data.methods?.list||METHODS;
+const L=t=>data.labels?.map?.[t]||t;
 const pays=id=>of('pay').filter(p=>p.debt===id);
 function debts(dir){return of('debt').filter(d=>!dir||d.dir===dir).map(d=>{const paid=sum(pays(d.id)),off=d.off||0,left=Math.max(0,Math.round((d.amount-paid-off)*100)/100);
  const status=left===0?(off?'Written off':'Settled'):d.due&&d.due<today()?'Overdue':paid?'Part paid':'Pending';return{...d,paid,off,left,status}})}
@@ -85,14 +92,14 @@ function txRow(x,edit){const cls=x.kind==='income'?'g':x.kind==='expense'||x.kin
  return`<div class="row"><div><b>${esc(x.title)}</b><br><small>${esc(x.kind==='loss'?'Loss':x.cat)} · ${nice(x.date)} · ${esc(x.method)}</small>${x.notes?`<br><small>${esc(x.notes)}</small>`:''}</div><div class="end"><b class="${cls}">${x.flow<0?'−':'+'}${money(x.amount)}</b>${edit?`<div class="acts">${btn('edit',x.id,'Edit')}${btn('del',x.id,'Delete')}</div>`:''}</div></div>`}
 function home(){const c=calc(),m=monthOf(month()),r=moves().slice(0,6),due=debts().filter(d=>d.left>0).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')).slice(0,4);
  return`<div class="card"><small>Available balance</small><span class="num big">${money(c.cash)}</span><small>Cash ${money(c.inHand)} · Bank and UPI ${money(c.bank)} · Net worth ${money(c.net)}</small></div>
- <div class="quick">${btn('add','income','+ Add Income')}${btn('add','expense','− Add Expense')}${btn('add','lent','Add Udhar')}${btn('add','pay','Add Repayment')}</div>
+ <div class="quick">${btn('add','income','+ Money You Have')}${btn('add','expense','− Add Expense')}${btn('add','lent','Add Udhar')}${btn('add','pay','Add Repayment')}</div>
  <div class="grid">${stat('Total income',c.income,'g')}${stat('Total expenses',c.expense,'r')}${stat('Total money lent',c.lent)}${stat('Total money borrowed',c.borrowed)}${stat('To receive',c.receivable)}${stat('To pay',c.payable)}${stat('Savings this month',m.saving,m.saving<0?'r':'g')}${stat('Realised losses',c.losses,'r')}</div>
- <div class="wide"><section class="card"><h2>Recent transactions</h2>${r.map(x=>txRow(x)).join('')||none('Nothing yet. Start with Add Income.')}</section>
+ <div class="wide"><section class="card"><h2>Recent transactions</h2>${r.map(x=>txRow(x)).join('')||none('Nothing yet. Start by adding money you have.')}</section>
  <section class="card"><h2>Pending dues</h2>${due.map(d=>`<div class="row"><div><b>${esc(d.person)}</b><br><small class="${d.status==='Overdue'?'r':''}">${d.dir==='lent'?'Owes you':'You owe'} · ${d.status}${d.due?' · due '+nice(d.due):''}</small></div><b>${money(d.left)}</b></div>`).join('')||none('No pending dues.')}</section></div>`}
 const filtered=()=>moves().filter(x=>(!f.from||x.date>=f.from)&&(!f.to||x.date<=f.to)&&(!f.cat||x.cat===f.cat)&&(!f.type||x.kind===f.type)&&(!f.q||[x.title,x.notes,x.cat,x.person,x.desc,x.method,x.amount].join(' ').toLowerCase().includes(f.q.toLowerCase())));
 const results=()=>{const l=filtered();return`<small>${l.length} records · money in ${money(sum(l.filter(x=>x.flow>0),x=>x.flow))} · money out ${money(-sum(l.filter(x=>x.flow<0),x=>x.flow))}</small>${l.map(x=>txRow(x,true)).join('')||none('No matching records.')}`};
 const opt=(list,sel)=>list.map(o=>{const[v,t]=Array.isArray(o)?o:[o,o];return`<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(t)}</option>`}).join('');
-function transactions(){const all=[...new Set([...cats(),...INCOME,'Udhar','Repayment',...of('tx').map(x=>x.cat)])];
+function transactions(){const all=[...new Set([...cats(),...incomes(),'Udhar','Repayment',...of('tx').map(x=>x.cat)])];
  return`<div class="card"><input data-f="q" type="search" placeholder="Search name, note or amount" aria-label="Search" value="${esc(f.q)}" style="margin-bottom:8px"><div class="filters">
  <label>From<input type="date" data-f="from" value="${f.from}"></label><label>To<input type="date" data-f="to" value="${f.to}"></label>
  <label>Type<select data-f="type">${opt([['','All types'],['income','Income'],['expense','Expense'],['loss','Loss'],['lent','Lent'],['borrowed','Borrowed'],['pay','Repayment']],f.type)}</select></label>
@@ -117,14 +124,31 @@ function reports(){const t=of('tx').filter(x=>x.type==='expense'),n=new Date(),m
 function savings(){const spent=Object.fromEntries(byCat(of('tx').filter(x=>x.type==='expense'&&x.date.startsWith(month())))),b=of('budget'),g=of('goal');
  return`<h3>Monthly budgets</h3><div class="chips">${btn('add','budget','+ Set budget','primary')}</div><div class="wide">${b.map(x=>{const s=spent[x.cat]||0,left=x.amount-s;return`<section class="card"><b>${esc(x.cat)}</b><br><small>Budget ${money(x.amount)} · spent ${money(s)}</small>${meter(s/x.amount*100,left<0)}<p class="${left<0?'err':''}">${left<0?'Budget exceeded by '+money(-left):money(left)+' remaining'}</p><div class="acts">${btn('edit',x.id,'Edit')}${btn('del',x.id,'Delete')}</div></section>`}).join('')||none('Set a limit for Petrol, Food or any category.')}</div>
  <h3>Savings goals</h3><div class="chips">${btn('add','goal','+ New goal','primary')}</div><div class="wide">${g.map(x=>`<section class="card"><b>${esc(x.name)}</b><br><small>${money(x.saved)} of ${money(x.target)} · ${Math.round(x.saved/x.target*100)}%</small>${meter(x.saved/x.target*100)}<p>${x.saved>=x.target?'Goal reached':money(x.target-x.saved)+' to go'}</p><div class="acts">${btn('edit',x.id,'Update')}${btn('del',x.id,'Delete')}</div></section>`).join('')||none('Add a goal and update the saved amount as you go. Goals do not change your balance.')}</div>`}
-function settings(){return`<div class="wide"><section class="card"><h2>Expense categories</h2>${cats().map(c=>`<div class="row"><div>${esc(c)}</div>${c===OTHER?'<small>Fallback</small>':`<div class="acts">${btn('catedit',c,'Edit')}${btn('catdel',c,'Delete')}</div>`}</div>`).join('')}<div class="acts">${btn('catadd','','+ Add category','primary')}</div></section>
+const LISTS={incomes:['Income categories',incomes,'Other Income'],methods:['Payment methods',methods,'Cash']};
+function listCard(key){const[title,get,keep]=LISTS[key];return`<section class="card"><h2>${title}</h2>${get().map(c=>`<div class="row"><div>${esc(c)}</div>${c===keep?'<small>Fixed</small>':`<div class="acts">${btn('itemedit',key+'|'+c,'Edit')}${btn('itemdel',key+'|'+c,'Delete')}</div>`}</div>`).join('')}<div class="acts">${btn('itemadd',key+'|','+ Add','primary')}</div></section>`}
+function namesCard(){return`<section class="card"><h2>Rename sections</h2><p class="mute">Tap Edit to change any name.</p>${Object.entries(NAMES).map(([g,l])=>`<details ${openGroup===g?'open':''} data-group="${g}"><summary>${g}</summary>${l.map(t=>`<div class="row"><div>${esc(L(t))}${L(t)!==t?`<br><small>was ${esc(t)}</small>`:''}</div><div class="acts">${btn('rename',t,'Edit')}</div></div>`).join('')}</details>`).join('')}<div class="acts" style="margin-top:10px">${btn('resetnames','','Reset all names')}</div></section>`}
+let openGroup='';
+const setName=(orig,name)=>{const map={...data.labels?.map};if(!name||name===orig)delete map[orig];else map[orig]=name;return commit({labels:{k:'labels',map}},'Name saved')};
+/* rename or remove an item; saved records follow a rename */
+function setList(key,old,name){const[,get,keep]=LISTS[key],list=get(),next=!old?[...list,name]:name?list.map(c=>c===old?name:c):list.filter(c=>c!==old),ch={[key]:{k:key,list:next}};
+ if(old){const to=name||keep;for(const[id,v]of Object.entries(data)){if(key==='methods'&&v.method===old)ch[id]={...v,method:to};if(key==='incomes'&&v.k==='tx'&&v.type==='income'&&v.cat===old)ch[id]={...v,cat:to}}}
+ return commit(ch,'List saved')}
+function itemForm(key,old){dialog((old?'Edit ':'Add to ')+LISTS[key][0].toLowerCase(),field('name','Name','text',old,'maxlength="30"'),'Save',v=>{const name=v.name.trim();need(name,'Enter a name.');
+ const used=[...LISTS[key][1]().filter(c=>c!==old),...(key==='incomes'?[...cats(),'Udhar','Repayment']:[])];need(!used.some(c=>c.toLowerCase()===name.toLowerCase()),'That name is already used.');return setList(key,old,name)})}
+function settings(){return`<div class="wide">${namesCard()}<section class="card"><h2>Expense categories</h2>${cats().map(c=>`<div class="row"><div>${esc(c)}</div>${c===OTHER?'<small>Fallback</small>':`<div class="acts">${btn('catedit',c,'Edit')}${btn('catdel',c,'Delete')}</div>`}</div>`).join('')}<div class="acts">${btn('catadd','','+ Add category','primary')}</div></section>${listCard('incomes')}${listCard('methods')}
  <section class="card"><h2>Password</h2><p class="mute">The app locks when you close it or leave it for a minute.</p><div class="acts"><button type="button" id="changePw">Change password</button></div></section>
  <section class="card"><h2>Your data</h2><p class="mute">Back up regularly. Backup and CSV files are not password protected. Restoring replaces everything with the backup file.</p><div class="acts">${btn('backup','','Download backup')}${btn('csv','','Export CSV')}</div><label style="margin-top:12px">Restore from backup<input id="restore" type="file" accept=".json,application/json"></label><div class="acts" style="margin-top:18px">${btn('wipe','','Delete all data','r')}</div><p class="mute" style="margin-top:12px">Currency: Indian Rupee (₹)</p></section></div>`}
 
 const PAGES=[['home','Dashboard','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',home],['tx','Transactions','M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6M9 12h6',transactions],['udhar','Udhar','M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 8h5M19.500 5.500v5',udhar],['reports','Reports','M12 3v9h9A9 9 0 1 1 12 3z',reports],['savings','Savings','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',savings],['settings','Settings','M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4',settings]];
+const NAMES={'Sections':['Dashboard','Transactions','Udhar','Reports','Savings','Settings'],
+ 'Buttons':['+ Money You Have','− Add Expense','Add Udhar','Add Repayment','Money I Lent','Money I Borrowed'],
+ 'Dashboard cards':['Available balance','Total income','Total expenses','Total money lent','Total money borrowed','To receive','To pay','Savings this month','Realised losses'],
+ 'Headings':['Recent transactions','Pending dues','Daily expenses, last 7 days','Income vs expenses','Category spending this month','Trend and monthly savings','Monthly budgets','Savings goals','Expense categories','Income categories','Payment methods','Your data']};
+function applyLabels(){for(const el of document.querySelectorAll('#nav button,#view h2,#view h3,#view .quick button,#view .grid>.card>small,#view>.card:first-child>small,#view [data-act=tab]'))
+ for(const n of el.childNodes)if(n.nodeType===3){const t=n.textContent.trim();if(data.labels?.map&&Object.hasOwn(data.labels.map,t))n.textContent=data.labels.map[t]}}
 function render(){$('#nav').innerHTML=PAGES.map(([k,l,p])=>`<button type="button" class="${k===page?'on':''}" data-page="${k}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>${l}</button>`).join('');
  $('#status').textContent={loading:'Loading your records…',cloud:'Saved to your account',local:'Offline · encrypted on this phone',memory:'Cannot save in this browser',error:'Could not load. Reopen to retry.'}[mode];
- $('#view').innerHTML=PAGES.find(p=>p[0]===page)[3]()}
+ $('#view').innerHTML=PAGES.find(p=>p[0]===page)[3]();applyLabels()}
 function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,2600)}
 /* changes: {id: record, or null to delete} */
 async function commit(changes,msg){if(mode==='loading'||mode==='error'){toast('Records are not loaded yet.');return false}
@@ -145,8 +169,8 @@ const checkMoney=v=>{const n=num(v);need(n>0,'Enter an amount greater than zero.
 const checkDate=v=>{need(validDate(v),'Enter a valid date.');need(v<=today(),'The date cannot be in the future.');return v};
 
 function form(kind,id,preset={}){const x=id?data[id]:preset,key=id||uid(),at=x.at||Date.now(),title=(id?'Edit ':'Add ');
- const base=v=>field('amount','Amount (₹)','number',v.amount)+field('date','Date','date',v.date||today()),method=select('method','Payment method',METHODS,x.method||'UPI'),notes=field('notes','Notes (optional)','text',x.notes,'maxlength="200"');
- if(['income','expense','loss'].includes(kind)){const type=x.type||kind,list=c=>c==='income'?INCOME:cats();
+ const base=v=>field('amount','Amount (₹)','number',v.amount)+field('date','Date','date',v.date||today()),method=select('method','Payment method',methods(),x.method||(methods().includes('UPI')?'UPI':'Cash')),notes=field('notes','Notes (optional)','text',x.notes,'maxlength="200"');
+ if(['income','expense','loss'].includes(kind)){const type=x.type||kind,list=c=>c==='income'?incomes():cats();
   dialog(title+'transaction',select('type','Transaction type',[['income','Income'],['expense','Expense'],['loss','Loss (money gone for good)']],type)+base(x)+select('cat','Category',list(type),x.cat)+field('desc','Description','text',x.desc,'maxlength="80"')+method+notes,'Save',v=>{
    return commit({[key]:{k:'tx',type:v.type,amount:checkMoney(v.amount),cat:v.cat,date:checkDate(v.date),desc:v.desc.trim(),method:v.method,notes:v.notes.trim(),at}},'Transaction saved')});
   $('#modal [name=type]').onchange=e=>$('#modal [name=cat]').innerHTML=opt(list(e.target.value))}
@@ -166,7 +190,7 @@ function form(kind,id,preset={}){const x=id?data[id]:preset,key=id||uid(),at=x.a
    need(v.name.trim(),'Enter a goal name.');const saved=num(v.saved);need(saved>=0,'Saved amount must be zero or more.');return commit({[key]:{k:'goal',name:v.name.trim(),target:checkMoney(v.target),saved}},'Goal saved')})}
 
 function catForm(old){dialog(old?'Rename category':'Add category',field('name','Category name','text',old,'maxlength="30"'),'Save',v=>{
- const name=v.name.trim();need(name,'Enter a name.');need(![...cats().filter(c=>c!==old),...INCOME,'Udhar','Repayment'].some(c=>c.toLowerCase()===name.toLowerCase()),'That name is already used.');
+ const name=v.name.trim();need(name,'Enter a name.');need(![...cats().filter(c=>c!==old),...incomes(),'Udhar','Repayment'].some(c=>c.toLowerCase()===name.toLowerCase()),'That name is already used.');
  const ch={cats:{k:'cats',list:old?cats().map(c=>c===old?name:c):[...cats(),name]}};if(old&&old!==name)recat(ch,old,name);return commit(ch,'Category saved')})}
 function recat(ch,from,to){for(const[id,v]of Object.entries(data))if(v.cat===from&&(v.k==='tx'&&v.type!=='income'||v.k==='budget'))ch[id]=v.k==='budget'&&to===OTHER?null:{...v,cat:to}}
 
@@ -177,16 +201,17 @@ function csv(){const q=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s
   ...of('debt').filter(d=>d.off).map(d=>[d.offDate,'written off','Loss',d.desc,d.person,d.off].map(q).concat(0,q(''),q('')).join(','))].join('\r\n')}
 function parseBackup(text){const j=JSON.parse(text);need(j&&j.app==='MoneyTrack'&&j.records&&typeof j.records==='object','Not a MoneyTrack backup.');
  const pos=n=>typeof n==='number'&&isFinite(n)&&n>0,str=s=>typeof s==='string';
- const ok={tx:v=>['income','expense','loss'].includes(v.type)&&pos(v.amount)&&validDate(v.date)&&str(v.cat),debt:v=>['lent','borrowed'].includes(v.dir)&&pos(v.amount)&&validDate(v.date)&&str(v.person)&&(!v.due||validDate(v.due))&&(!v.off||pos(v.off)),pay:v=>pos(v.amount)&&validDate(v.date)&&j.records[v.debt]?.k==='debt',budget:v=>pos(v.amount)&&str(v.cat),goal:v=>pos(v.target)&&typeof v.saved==='number'&&str(v.name),cats:v=>Array.isArray(v.list)&&v.list.every(str)};
+ const ok={tx:v=>['income','expense','loss'].includes(v.type)&&pos(v.amount)&&validDate(v.date)&&str(v.cat),debt:v=>['lent','borrowed'].includes(v.dir)&&pos(v.amount)&&validDate(v.date)&&str(v.person)&&(!v.due||validDate(v.due))&&(!v.off||pos(v.off)),pay:v=>pos(v.amount)&&validDate(v.date)&&j.records[v.debt]?.k==='debt',budget:v=>pos(v.amount)&&str(v.cat),goal:v=>pos(v.target)&&typeof v.saved==='number'&&str(v.name),cats:v=>Array.isArray(v.list)&&v.list.every(str),incomes:v=>Array.isArray(v.list)&&v.list.every(str),methods:v=>Array.isArray(v.list)&&v.list.every(str),labels:v=>v.map&&Object.values(v.map).every(str)};
  for(const[id,v]of Object.entries(j.records))need(/^[\w-]{1,60}$/.test(id)&&v&&Object.hasOwn(ok,v.k)&&ok[v.k](v),'The backup has a damaged record.');return j.records}
 
 document.addEventListener('submit',async e=>{e.preventDefault();const run=ask,el=e.target,b=el.querySelector('.primary');if(!run||b.disabled)return;b.disabled=true;
  try{if(await run(Object.fromEntries(new FormData(el)))!==false){if(ask===run)close()}else b.disabled=false}catch(x){$('#err').textContent=typeof x==='string'?x:'Something went wrong.';b.disabled=false}});
+document.addEventListener('toggle',e=>{const g=e.target.dataset?.group;if(g&&e.target.open)openGroup=g},true);
 document.addEventListener('input',e=>{const k=e.target.dataset.f;if(k){f[k]=e.target.value;$('#results').innerHTML=results()}});
 document.addEventListener('change',async e=>{if(e.target.id!=='restore'||!e.target.files[0])return;const file=e.target.files[0];e.target.value='';
  try{const rec=parseBackup(await file.text());confirmBox('Restore backup',`Replace all current data with ${Object.keys(rec).length} records from this file?`,'Restore',()=>{const ch={};for(const id in data)ch[id]=null;return commit(Object.assign(ch,rec),'Backup restored')})}catch(x){toast(typeof x==='string'?x:'Could not read that file.')}});
 document.addEventListener('click',e=>{if(e.target.classList.contains('veil'))return close();const b=e.target.closest('button');if(!b)return;
- if(b.id==='theme'){const r=document.documentElement,dark=r.dataset.theme==='dark';r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('mt-theme',r.dataset.theme)}catch{}return}
+ if(b.id==='theme'){const r=document.documentElement,dark=r.dataset.theme==='dark';r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('mt-look',r.dataset.theme)}catch{}return}
  if(b.dataset.page){page=b.dataset.page;render();return scrollTo(0,0)}
  const{act,id}=b.dataset,x=data[id];if(!act)return;
  if(act==='close')close();else if(act==='add')form(id);else if(act==='tab'){tab=id;render()}else if(act==='clear'){f={q:'',from:'',to:'',cat:'',type:''};render()}
@@ -196,13 +221,16 @@ document.addEventListener('click',e=>{if(e.target.classList.contains('veil'))ret
  else if(act==='off'){const d=debts().find(a=>a.id===id);confirmBox('Write off as loss',`Record ${money(d.left)} from ${d.person} as money you will not get back? Your balance does not change.`,'Write off',()=>commit({[id]:{...x,off:d.off+d.left,offDate:today()}},'Loss recorded'))}
  else if(act==='unoff')commit({[id]:{...x,off:0,offDate:''}},'Write off removed');
  else if(act==='del')confirmBox('Delete record',x.k==='debt'?'Delete this udhar and all its repayments?':'Delete this record? This cannot be undone.','Delete',()=>{const ch={[id]:null};if(x.k==='debt')for(const p of pays(id))ch[p.id]=null;return commit(ch,'Deleted')});
+ else if(act==='rename')dialog('Change name',field('name','New name','text',L(id),'maxlength="40"'),'Save',v=>setName(id,v.name.trim()));
+ else if(act==='resetnames')commit({labels:null},'Names reset');
+ else if(act==='itemadd'||act==='itemedit'||act==='itemdel'){const[key,...rest]=id.split('|'),item=rest.join('|');if(act==='itemdel')confirmBox('Delete item',`Records using "${item}" will move to ${LISTS[key][2]}.`,'Delete',()=>setList(key,item,''));else itemForm(key,item)}
  else if(act==='catadd')catForm('');else if(act==='catedit')catForm(id);
  else if(act==='catdel')confirmBox('Delete category',`Records under "${id}" will move to ${OTHER}. Its budget is removed.`,'Delete',()=>{const ch={cats:{k:'cats',list:cats().filter(c=>c!==id)}};recat(ch,id,OTHER);return commit(ch,'Category deleted')});
  else if(act==='backup')save('moneytrack-backup.json',JSON.stringify({app:'MoneyTrack',version:1,records:data}),'application/json');
  else if(act==='csv')save('moneytrack-transactions.csv',csv(),'text/csv');
  else if(act==='wipe')dialog('Delete all data','<p>This permanently removes every record, budget, goal and custom category.</p>'+field('word','Type DELETE to confirm','text',''),'Delete everything',v=>{need(v.word.trim().toUpperCase()==='DELETE','Type DELETE to confirm.');const ch={};for(const k in data)ch[k]=null;return commit(ch,'All data deleted')})});
 
-try{document.documentElement.dataset.theme=localStorage.getItem('mt-theme')==='dark'?'dark':'light'}catch{}
+try{document.documentElement.dataset.theme=localStorage.getItem('mt-look')==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}
 const STORE='moneytrack-enc';let key=null,salt=null,hiddenAt=0;
 const b64=u=>{let s='';for(const c of u)s+=String.fromCharCode(c);return btoa(s)},ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function derive(pw,s){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
