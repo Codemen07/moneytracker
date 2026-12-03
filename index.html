@@ -1,8 +1,8 @@
-<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1626"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><style>[hidden]{display:none!important}</style></head><body><title>MoneyTrack</title>
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#041b1c"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><style>[hidden]{display:none!important}</style></head><body><title>MoneyTrack</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 :root{--bg:#f6f7ff;--card:#fff;--fg:#14201b;--mute:#5d6b65;--line:#e3e5f4;--green:#0b7a3b;--red:#c9342c;--soft:#eef0fb;--btn:#5b5bd6;--btnfg:#fff;--shadow:0 6px 22px rgba(20,50,35,.07)}
-:root[data-theme="dark"]{--bg:#0b1626;--card:rgba(32,48,68,.62);--fg:#eef6ff;--mute:#a3b8cf;--line:rgba(180,215,255,.16);--green:#7fe0b0;--red:#ff9088;--soft:rgba(160,195,235,.12);--btn:#a8dcff;--btnfg:#0b1a2c;--shadow:0 10px 30px rgba(0,8,20,.35);color-scheme:dark}
+:root[data-theme="dark"]{--bg:#041b1c;--card:rgba(255,255,255,.065);--fg:#effffc;--mute:#9cc4be;--line:rgba(170,255,238,.18);--green:#6ff0b8;--red:#ff9a90;--soft:rgba(190,255,242,.09);--btn:#43e0c6;--btnfg:#032320;--shadow:0 14px 34px rgba(0,10,10,.4);color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 14px;font-weight:600}
@@ -35,16 +35,26 @@ form{background:var(--card);width:100%;max-width:460px;max-height:92%;overflow:a
 :root:not([data-theme="dark"]) #view>.card:first-child{background:linear-gradient(135deg,#dff3ff,#ece6ff)}
 :root:not([data-theme="dark"]) .quick button:nth-child(1){background:#d5f2e0}:root:not([data-theme="dark"]) .quick button:nth-child(2){background:#ffdeda}:root:not([data-theme="dark"]) .quick button:nth-child(3){background:#e9deff}:root:not([data-theme="dark"]) .quick button:nth-child(4){background:#d9e8ff}
 :root:not([data-theme="dark"]) nav button.on{color:#5b5bd6;background:#eeedff;border-radius:12px}
-:root[data-theme="dark"] body{background:radial-gradient(600px 420px at 85% 0,#2c5f8f,transparent 70%),radial-gradient(520px 460px at 0 60%,#1d4468,transparent 70%),#0b1626;background-attachment:fixed;min-height:100vh}
+:root[data-theme="dark"] body{background:radial-gradient(600px 420px at 85% 0,#0f5c55,transparent 70%),radial-gradient(520px 460px at 0 60%,#17463f,transparent 70%),#041b1c;background-attachment:fixed;min-height:100vh}
 :root[data-theme="dark"] .card{border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-:root[data-theme="dark"] form,:root[data-theme="dark"] nav{background:#17273b}:root[data-theme="dark"] option{background:#17273b}
-:root[data-theme="dark"] nav button.on{background:var(--btn);color:var(--btnfg);border-radius:14px}
-:root[data-theme="dark"] .bar i,:root[data-theme="dark"] .pair i{background:linear-gradient(#a8dcff,#4f8fc4)}:root[data-theme="dark"] .pair i.in{background:linear-gradient(#c4f5dd,#4cbb8a)}
+:root[data-theme="dark"] form{background:#0b2d2d}:root[data-theme="dark"] option{background:#0b2d2d}
+:root[data-theme="dark"] .bar i,:root[data-theme="dark"] .pair i{background:linear-gradient(#7ff5e0,#1f9c8a)}:root[data-theme="dark"] .pair i.in{background:linear-gradient(#c4f5dd,#4cbb8a)}
 summary{cursor:pointer;font-weight:700;padding:10px 0}
-#lock{max-width:380px;margin:0 auto;padding:12vh 16px}#lock form{padding:0;border-radius:0;background:none}
+
+/* liquid glass */
+.card,.quick button{border:1px solid var(--line);background-image:linear-gradient(155deg,rgba(255,255,255,.16),rgba(255,255,255,0) 45%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),var(--shadow);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5)}
+.card{border-radius:24px}.quick button{border-radius:99px;padding:12px}
+nav,.app nav{position:fixed;top:auto;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:520px;margin:0 auto;display:flex;padding:6px;border-radius:99px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04)),color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 16px 36px rgba(0,15,15,.35)}
+nav button,.app nav button{position:relative;z-index:1;flex:1 1 0;flex-direction:column;gap:2px;padding:7px 0;font-size:9px;letter-spacing:-.25px;color:var(--mute);border:0;background:none}
+nav button.on,.app nav button.on{color:var(--fg);background:none}
+nav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lens{position:absolute;z-index:0;top:5px;bottom:5px;left:6px;width:calc((100% - 12px)/6);transform:translateX(calc(var(--n,0)*100%));transition:transform .45s cubic-bezier(.3,1.4,.5,1);border-radius:99px;border:1px solid rgba(100,240,215,.55);background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(67,224,198,.16));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 18px rgba(67,224,198,.3)}
+.app{padding-bottom:110px}
+@media(prefers-reduced-motion:reduce){.lens{transition:none}}
+#lock:empty{display:none}#lock{max-width:380px;margin:0 auto;padding:12vh 16px}#lock form{padding:0;border-radius:0;background:none;border:0}
 </style>
-<div id="lock"></div><div class="app" hidden>
-<header><div><h1>MoneyTrack</h1><small id="status">Loading…</small></div><div class="acts"><button id="theme" type="button">Theme</button><button id="lockNow" type="button">Lock</button></div></header>
+<div id="lock"></div><div class="app">
+<header><div><h1>MoneyTrack</h1><small id="status">Loading…</small></div><button id="theme" type="button">Theme</button></header>
 <nav id="nav"></nav><main id="view"></main>
 </div>
 <div id="modal"></div><div id="toast" role="status" hidden></div>
@@ -136,24 +146,25 @@ function setList(key,old,name){const[,get,keep]=LISTS[key],list=get(),next=!old?
 function itemForm(key,old){dialog((old?'Edit ':'Add to ')+LISTS[key][0].toLowerCase(),field('name','Name','text',old,'maxlength="30"'),'Save',v=>{const name=v.name.trim();need(name,'Enter a name.');
  const used=[...LISTS[key][1]().filter(c=>c!==old),...(key==='incomes'?[...cats(),'Udhar','Repayment']:[])];need(!used.some(c=>c.toLowerCase()===name.toLowerCase()),'That name is already used.');return setList(key,old,name)})}
 function settings(){return`<div class="wide">${namesCard()}<section class="card"><h2>Expense categories</h2>${cats().map(c=>`<div class="row"><div>${esc(c)}</div>${c===OTHER?'<small>Fallback</small>':`<div class="acts">${btn('catedit',c,'Edit')}${btn('catdel',c,'Delete')}</div>`}</div>`).join('')}<div class="acts">${btn('catadd','','+ Add category','primary')}</div></section>${listCard('incomes')}${listCard('methods')}
- <section class="card"><h2>Password</h2><p class="mute">The app locks when you close it or leave it for a minute.</p><div class="acts"><button type="button" id="changePw">Change password</button></div></section>
- <section class="card"><h2>Your data</h2><p class="mute">Back up regularly. Backup and CSV files are not password protected. Restoring replaces everything with the backup file.</p><div class="acts">${btn('backup','','Download backup')}${btn('csv','','Export CSV')}</div><label style="margin-top:12px">Restore from backup<input id="restore" type="file" accept=".json,application/json"></label><div class="acts" style="margin-top:18px">${btn('wipe','','Delete all data','r')}</div><p class="mute" style="margin-top:12px">Currency: Indian Rupee (₹)</p></section></div>`}
+ <section class="card"><h2>Your data</h2><p class="mute">Back up regularly. Restoring replaces everything with the backup file.</p><div class="acts">${btn('backup','','Download backup')}${btn('csv','','Export CSV')}</div><label style="margin-top:12px">Restore from backup<input id="restore" type="file" accept=".json,application/json"></label><div class="acts" style="margin-top:18px">${btn('wipe','','Delete all data','r')}</div><p class="mute" style="margin-top:12px">Currency: Indian Rupee (₹)</p></section></div>`}
 
 const PAGES=[['home','Dashboard','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',home],['tx','Transactions','M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6M9 12h6',transactions],['udhar','Udhar','M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 8h5M19.500 5.500v5',udhar],['reports','Reports','M12 3v9h9A9 9 0 1 1 12 3z',reports],['savings','Savings','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',savings],['settings','Settings','M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4',settings]];
 const NAMES={'Sections':['Dashboard','Transactions','Udhar','Reports','Savings','Settings'],
  'Buttons':['+ Money You Have','− Add Expense','Add Udhar','Add Repayment','Money I Lent','Money I Borrowed'],
  'Dashboard cards':['Available balance','Total income','Total expenses','Total money lent','Total money borrowed','To receive','To pay','Savings this month','Realised losses'],
  'Headings':['Recent transactions','Pending dues','Daily expenses, last 7 days','Income vs expenses','Category spending this month','Trend and monthly savings','Monthly budgets','Savings goals','Expense categories','Income categories','Payment methods','Your data']};
-function applyLabels(){for(const el of document.querySelectorAll('#nav button,#view h2,#view h3,#view .quick button,#view .grid>.card>small,#view>.card:first-child>small,#view [data-act=tab]'))
+function applyLabels(){for(const el of document.querySelectorAll('#view h2,#view h3,#view .quick button,#view .grid>.card>small,#view>.card:first-child>small,#view [data-act=tab]'))
  for(const n of el.childNodes)if(n.nodeType===3){const t=n.textContent.trim();if(data.labels?.map&&Object.hasOwn(data.labels.map,t))n.textContent=data.labels.map[t]}}
-function render(){$('#nav').innerHTML=PAGES.map(([k,l,p])=>`<button type="button" class="${k===page?'on':''}" data-page="${k}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>${l}</button>`).join('');
- $('#status').textContent={loading:'Loading your records…',cloud:'Saved to your account',local:'Offline · encrypted on this phone',memory:'Cannot save in this browser',error:'Could not load. Reopen to retry.'}[mode];
+function render(){const nav=$('#nav');
+ if(!nav.firstChild)nav.innerHTML='<i class="lens" aria-hidden="true"></i>'+PAGES.map(([k,l,p])=>`<button type="button" data-page="${k}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg><span></span></button>`).join('');
+ PAGES.forEach(([k,l],n)=>{const b=nav.querySelector(`[data-page=${k}]`);b.className=k===page?'on':'';b.querySelector('span').textContent=L(l);if(k===page){b.setAttribute('aria-current','page');nav.style.setProperty('--n',n)}else b.removeAttribute('aria-current')});
+ $('#status').textContent={loading:'Loading your records…',cloud:'Saved to your account',local:'Offline · saved on this phone',memory:'Cannot save in this browser',error:'Could not load. Reopen to retry.'}[mode];
  $('#view').innerHTML=PAGES.find(p=>p[0]===page)[3]();applyLabels()}
 function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,2600)}
 /* changes: {id: record, or null to delete} */
 async function commit(changes,msg){if(mode==='loading'||mode==='error'){toast('Records are not loaded yet.');return false}
  try{if(col){for(const[id,v]of Object.entries(changes)){v?await col.doc(id).set(v):await col.doc(id).delete();if(v)data[id]=v;else delete data[id]}}
-  else{const next={...data};for(const[id,v]of Object.entries(changes))v?next[id]=v:delete next[id];await persist(next);data=next}
+  else{const next={...data};for(const[id,v]of Object.entries(changes))v?next[id]=v:delete next[id];if(mode!=='memory')localStorage.setItem('moneytrack',JSON.stringify(next));data=next}
  }catch{toast('Not saved. Check storage or connection and try again.');render();return false}
  render();toast(mode==='memory'?'Kept only until you close this page.':msg);return true}
 
@@ -230,41 +241,32 @@ document.addEventListener('click',e=>{if(e.target.classList.contains('veil'))ret
  else if(act==='csv')save('moneytrack-transactions.csv',csv(),'text/csv');
  else if(act==='wipe')dialog('Delete all data','<p>This permanently removes every record, budget, goal and custom category.</p>'+field('word','Type DELETE to confirm','text',''),'Delete everything',v=>{need(v.word.trim().toUpperCase()==='DELETE','Type DELETE to confirm.');const ch={};for(const k in data)ch[k]=null;return commit(ch,'All data deleted')})});
 
-try{document.documentElement.dataset.theme=localStorage.getItem('mt-look')==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}
-const STORE='moneytrack-enc';let key=null,salt=null,hiddenAt=0;
-const b64=u=>{let s='';for(const c of u)s+=String.fromCharCode(c);return btoa(s)},ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function derive(pw,s){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
- return crypto.subtle.deriveKey({name:'PBKDF2',salt:s,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
-async function persist(obj,k=key,s=salt){if(!k)throw new Error('locked');const iv=crypto.getRandomValues(new Uint8Array(12));
- const c=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify(obj)));
- localStorage.setItem(STORE,JSON.stringify({salt:b64(s),iv:b64(iv),data:b64(new Uint8Array(c))}))}
-async function open_(pw){const box=JSON.parse(localStorage.getItem(STORE)),s=ub(box.salt),k=await derive(pw,s);
- const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(box.iv)},k,ub(box.data));return{k,s,obj:JSON.parse(new TextDecoder().decode(plain))}}
-const pwField=(id,label)=>`<label>${label}<input id="${id}" type="password" autocomplete="off" maxlength="100"></label>`;
-function lockScreen(){key=null;data={};mode='loading';close();$('#view').innerHTML='';$('#toast').hidden=true;$('.app').hidden=true;
- const lock=$('#lock');lock.hidden=false;let saved;
- try{saved=localStorage.getItem(STORE)}catch{lock.innerHTML='<div class="card">This browser blocks storage. Open the app in Chrome or Safari, not in private mode.</div>';return}
- if(!window.crypto?.subtle){lock.innerHTML='<div class="card">Password protection needs the app to be opened from an https address.</div>';return}
- lock.innerHTML=`<div class="card"><h2>${saved?'Enter your password':'Create a password'}</h2><form id="lockForm" novalidate>${pwField('pw','Password')}${saved?'':pwField('pw2','Repeat password')+'<small>At least 6 characters. If you forget it, your records cannot be recovered.</small>'}<p class="err" id="lockErr" role="alert"></p><button class="primary">${saved?'Unlock':'Create and open'}</button>${saved?'<button type="button" id="forgot">Forgot password</button>':''}</form></div>`}
-function enter(k,s,obj){key=k;salt=s;data=obj;mode='local';page='home';f={q:'',from:'',to:'',cat:'',type:''};$('#lock').hidden=true;$('#lock').innerHTML='';$('.app').hidden=false;render()}
-async function unlock(form){const b=form.querySelector('.primary'),err=$('#lockErr'),pw=$('#pw').value,first=!localStorage.getItem(STORE);if(b.disabled)return;
- if(first&&pw.length<6)return err.textContent='Use at least 6 characters.';if(first&&pw!==$('#pw2').value)return err.textContent='The passwords do not match.';
- b.disabled=true;err.textContent='';
- try{if(first){const s=crypto.getRandomValues(new Uint8Array(16)),k=await derive(pw,s),obj=JSON.parse(localStorage.getItem('moneytrack')||'{}');await persist(obj,k,s);localStorage.removeItem('moneytrack');enter(k,s,obj)}
-  else{const o=await open_(pw);enter(o.k,o.s,o.obj)}}
- catch{err.textContent=first?'Could not save on this phone.':'Wrong password.';b.disabled=false}}
-function changePassword(){dialog('Change password',pwField('old','Current password').replace('id="old"','id="old" name="old"')+pwField('new1','New password').replace('id="new1"','id="new1" name="a"')+pwField('new2','Repeat new password').replace('id="new2"','id="new2" name="b"'),'Change',async v=>{
- try{await open_(v.old)}catch{throw'Current password is wrong.'}need(v.a.length>=6,'Use at least 6 characters.');need(v.a===v.b,'The new passwords do not match.');
- const s=crypto.getRandomValues(new Uint8Array(16)),k=await derive(v.a,s);await persist(data,k,s);key=k;salt=s;toast('Password changed')})}
-let armed=false;
-document.addEventListener('submit',e=>{if(e.target.id==='lockForm'){e.preventDefault();unlock(e.target)}});
-document.addEventListener('click',e=>{const id=e.target.closest('button')?.id;if(id==='lockNow')lockScreen();if(id==='changePw')changePassword();
- if(id==='forgot'){if(!armed){armed=true;e.target.textContent='Tap again to erase all data';return}armed=false;localStorage.removeItem(STORE);lockScreen()}});
-/* lock again after a minute in the background */
-document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(key&&Date.now()-hiddenAt>60000)lockScreen()});
-addEventListener('storage',e=>{if(e.key===STORE)lockScreen()});
-lockScreen();
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
-navigator.storage?.persist?.();
+function local(){try{localStorage.setItem('mt-probe','1');mode='local';data=JSON.parse(localStorage.getItem('moneytrack'))||{}}catch(e){mode=e instanceof SyntaxError?'error':'memory'}render()}
+document.documentElement.dataset.theme='dark';
+try{const t=localStorage.getItem('mt-look');document.documentElement.dataset.theme=t==='light'?'light':'dark'}catch{}
+addEventListener('storage',e=>{if(!col&&e.key==='moneytrack')local()});
+render();
+const STORE='moneytrack-enc';
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function boot(){if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+ navigator.storage?.persist?.();
+ let old=null;try{old=localStorage.getItem(STORE)}catch{}
+ if(!old)return local();
+ $('.app').hidden=true;
+ $('#lock').innerHTML='<div class="card"><h2>Remove password</h2><p class="mute">Enter your password one last time so your saved records can be kept. You will not be asked again.</p><form id="unlockForm" novalidate><label>Password<input id="pw" type="password" autocomplete="off"></label><p class="err" id="lockErr" role="alert"></p><button class="primary">Remove password</button><button type="button" id="forgot">Forgot password</button></form></div>';
+ let armed=false;$('#forgot').onclick=e=>{if(!armed){armed=true;e.target.textContent='Tap again to erase all records';return}localStorage.removeItem(STORE);finish()};
+ $('#unlockForm').onsubmit=async e=>{e.preventDefault();$('#lockErr').textContent='';
+  try{const box=JSON.parse(old),base=await crypto.subtle.importKey('raw',new TextEncoder().encode($('#pw').value),'PBKDF2',false,['deriveKey']);
+   const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:ub(box.salt),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+   const plain=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(box.iv)},key,ub(box.data)));
+   try{localStorage.setItem('moneytrack',plain)}catch{$('#lockErr').textContent='Could not save on this phone. Nothing was changed.';return}
+   localStorage.removeItem(STORE);finish()}catch{$('#lockErr').textContent='Wrong password.'}}}
+function finish(){$('#lock').innerHTML='';$('.app').hidden=false;local()}
+(async()=>{if(!window.claude?.use)return boot();try{
+ claude.use('downloads').then(d=>dl=d);
+ const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]),me=db&&user?await user.id():null;if(!me)return local();
+ col=db.collection('data/users/'+me);
+ col.onSnapshot(s=>{const n={};s.docs.forEach(d=>n[d.id]=d.data());data=n;mode='cloud';render()},()=>{mode='error';render()});
+}catch{col=null;local()}})();
 </script>
 </body></html>
