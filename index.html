@@ -51,10 +51,32 @@ nav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-spac
 .lens{position:absolute;z-index:0;top:5px;bottom:5px;left:6px;width:calc((100% - 12px)/6);transform:translateX(calc(var(--n,0)*100%));transition:transform .45s cubic-bezier(.3,1.4,.5,1);border-radius:99px;border:1px solid rgba(100,240,215,.55);background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(67,224,198,.16));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 18px rgba(67,224,198,.3)}
 .app{padding-bottom:110px}
 @media(prefers-reduced-motion:reduce){.lens{transition:none}}
+
+/* live colour border */
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+#view>.card:first-child{position:relative;isolation:isolate}
+#view>.card:first-child::before,#view>.card:first-child::after,nav::before,nav::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;background:conic-gradient(from var(--ang),#3186ff,#ff4a3d,#ffd21f,#22c55e,#3186ff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:spin 5s linear infinite}
+#view>.card:first-child::after,nav::after{inset:-4px;padding:6px;filter:blur(8px);opacity:.75}
+@keyframes spin{to{--ang:360deg}}
+@media(prefers-reduced-motion:reduce){#view>.card:first-child::before,#view>.card:first-child::after,nav::before,nav::after{animation:none}}
+
+/* ownership: frosted tiles in each person's colour */
+.owner,.oc{border-color:color-mix(in srgb,var(--o) 45%,transparent)!important;background-color:color-mix(in srgb,var(--o) 11%,var(--card))!important}
+.oh{display:flex;justify-content:space-between;align-items:center;gap:8px}.oh b{font-size:17px}.oc>small{display:block}
+.owner summary{list-style:none;padding:0;display:block}.owner summary::-webkit-details-marker{display:none}
+.chip{display:inline-block;font-size:11px;font-weight:600;border-radius:99px;padding:2px 10px;margin:3px 4px 0 0;background:color-mix(in srgb,var(--o,#8aa) 24%,transparent);color:color-mix(in srgb,var(--o,#8aa) 55%,var(--fg))}
+.line{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:11px 0}.line:last-of-type{border-bottom:0}
+.mid{flex:1;min-width:0;display:flex;flex-direction:column;overflow-wrap:anywhere;font-weight:400}.mid>b{font-size:15px}
+.tile{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:var(--o);background:linear-gradient(155deg,rgba(255,255,255,.22),rgba(255,255,255,.03)),color-mix(in srgb,var(--o) 26%,#0b2022);border:1px solid color-mix(in srgb,var(--o) 45%,rgba(255,255,255,.3));box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.tile .i{width:23px;height:23px}
+.leg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.leg label:nth-child(3){grid-column:1/-1}
+.check{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--fg)}.check input{width:auto;margin:0}
+#splits{display:flex;flex-direction:column;gap:6px}form>*{flex-shrink:0}input[type=color]{height:44px;padding:4px}
+.lens{width:calc((100% - 12px)/6)}
 #lock:empty{display:none}#lock{max-width:380px;margin:0 auto;padding:12vh 16px}#lock form{padding:0;border-radius:0;background:none;border:0}
 </style>
 <div id="lock"></div><div class="app">
-<header><div><h1>MoneyTrack</h1><small id="status">Loading…</small></div><button id="theme" type="button">Theme</button></header>
+<header><div><h1>MoneyTrack</h1><small id="status">Loading…</small></div><div class="acts"><button id="theme" type="button">Theme</button><button type="button" data-page="settings">Settings</button></div></header>
 <nav id="nav"></nav><main id="view"></main>
 </div>
 <div id="modal"></div><div id="toast" role="status" hidden></div>
@@ -78,17 +100,49 @@ const L=t=>data.labels?.map?.[t]||t;
 const pays=id=>of('pay').filter(p=>p.debt===id);
 function debts(dir){return of('debt').filter(d=>!dir||d.dir===dir).map(d=>{const paid=sum(pays(d.id)),off=d.off||0,left=Math.max(0,Math.round((d.amount-paid-off)*100)/100);
  const status=left===0?(off?'Written off':'Settled'):d.due&&d.due<today()?'Overdue':paid?'Part paid':'Pending';return{...d,paid,off,left,status}})}
-/* every figure is derived from the records; nothing is stored as a balance */
-function calc(){const t=of('tx'),d=debts(),p=of('pay'),by=k=>sum(t.filter(x=>x.type===k));
- const income=by('income'),expense=by('expense'),direct=by('loss'),lent=sum(d.filter(x=>x.dir==='lent')),borrowed=sum(d.filter(x=>x.dir==='borrowed'));
- const dirOf=Object.fromEntries(d.map(x=>[x.id,x.dir])),received=sum(p.filter(x=>dirOf[x.debt]==='lent')),repaid=sum(p.filter(x=>dirOf[x.debt]==='borrowed'));
- const receivable=sum(d.filter(x=>x.dir==='lent'),x=>x.left),payable=sum(d.filter(x=>x.dir==='borrowed'),x=>x.left),losses=direct+sum(d,x=>x.off);
- const ledger=moves(),cash=sum(ledger,x=>x.flow);
- return{income,expense,lent,borrowed,received,repaid,receivable,payable,losses,cash,inHand:sum(ledger.filter(x=>x.method==='Cash'),x=>x.flow),bank:sum(ledger.filter(x=>x.method!=='Cash'),x=>x.flow),net:Math.round((cash+receivable-payable)*100)/100}}
-function moves(){const out=[];for(const t of of('tx'))out.push({...t,kind:t.type,title:t.desc||t.cat,flow:t.type==='income'?t.amount:-t.amount});
- const d=Object.fromEntries(of('debt').map(x=>[x.id,x]));
- for(const x of Object.values(d))out.push({...x,kind:x.dir,cat:'Udhar',title:(x.dir==='lent'?'Lent to ':'Borrowed from ')+x.person,flow:x.dir==='lent'?-x.amount:x.amount});
- for(const p of of('pay')){const x=d[p.debt];if(x)out.push({...p,kind:'pay',cat:'Repayment',person:x.person,title:(x.dir==='lent'?'Received from ':'Repaid to ')+x.person,flow:x.dir==='lent'?p.amount:-p.amount})}
+/* ===== money ownership =====
+   Every money record carries parts [{acct,owner,amount}]; transfers carry from/to.
+   Balances are always computed from records. Old records have no parts and show as Unassigned. */
+const BASE_OWNERS=[['me','My Money','#2fd89a','Personal'],['mom',"Mom's Money",'#a995ff','Family'],['shared','Shared Money','#35d3e8','Shared']];
+const PALETTE=['#ffb547','#ff7eb6','#6ea8ff','#ff8a5c','#c6dc4a'];
+function owners(src=data){const o=BASE_OWNERS.map(([id,name,color,tag])=>({id,name,color,tag,base:true,...(src['own_'+id]||{})}));
+ for(const[k,v]of Object.entries(src))if(v.k==='owner'&&!BASE_OWNERS.some(b=>'own_'+b[0]===k))o.push({id:k,tag:'Person',...v});return o}
+const NONE={id:'none',name:'Unassigned',color:'#9aa8a6',tag:'Old records'};
+const owner=id=>owners().find(o=>o.id===id)||NONE;
+const BASE_ACCTS=[['me','cash','My Cash','Cash with me'],['me','bank','My Bank Account','My own funds'],['me','upi','My UPI Account','My UPI money'],['mom','cash',"Mom's Cash",'Money belonging to Mom'],['mom','bank',"Mom's Bank Account",'Account opened by Mom'],['mom','upi',"Mom's UPI Account",'Mom\'s UPI money'],['shared','cash','Shared Cash','Used together'],['shared','bank','Shared Bank Account','Used together']];
+const typeName={cash:'Cash',bank:'Bank',upi:'UPI'};
+const legacyId=m=>'old_'+String(m||'Cash');
+function accounts(src=data){const a={};for(const[home,type,name,notes]of BASE_ACCTS)a[`a_${home}_${type}`]={id:`a_${home}_${type}`,home,type,name,notes,holder:'',open:{}};
+ for(const[id,v]of Object.entries(src))if(v.k==='acct')a[id]={...v,id};
+ for(const v of Object.values(src))if(['tx','debt','pay'].includes(v.k)&&!v.parts){const id=legacyId(v.method);a[id]={id,home:'none',type:v.method==='Cash'||!v.method?'cash':v.method==='UPI'?'upi':'bank',name:'Old '+(v.method||'Cash'),notes:'Records made before ownership was added',holder:'',open:{},legacy:true}}
+ return Object.values(a)}
+const acct=(id,src=data)=>accounts(src).find(a=>a.id===id)||{id,name:'Removed account',type:'cash',home:'none',open:{}};
+const flowSign=(v,src)=>v.k==='tx'?(v.type==='income'?1:-1):v.k==='debt'?(v.dir==='lent'?-1:1):(src[v.debt]?.dir==='lent'?1:-1);
+const partsOf=v=>v.parts||[{acct:legacyId(v.method),owner:'none',amount:v.amount}];
+function legs(src=data){const out=[];for(const[id,v]of Object.entries(src)){
+  if(v.k==='move'){out.push({id,v,...v.from,flow:-v.amount},{id,v,...v.to,flow:v.amount})}
+  else if(['tx','debt','pay'].includes(v.k)&&(v.k!=='pay'||src[v.debt])){const s=flowSign(v,src);for(const p of partsOf(v))out.push({id,v,acct:p.acct,owner:p.owner,flow:s*p.amount})}
+  else if(v.k==='acct')for(const[o,n]of Object.entries(v.open||{}))if(n)out.push({id,v,acct:id,owner:o,flow:n,opening:true})}
+ return out}
+function balances(src=data){const b={};for(const l of legs(src)){const k=l.acct+'|'+l.owner;b[k]=(b[k]||0)+Math.round(l.flow*100)}return b}
+const bal=(test=()=>true)=>Object.entries(balances()).reduce((s,[k,v])=>{const[a,o]=k.split('|');return test(a,o)?s+v:s},0)/100;
+const ownerBal=(o,type)=>bal((a,w)=>w===o&&(!type||acct(a).type===type));
+/* refuse any change that pushes a real owner's balance further below zero */
+function guard(ch){if(data.prefs?.overdraft)return;const next={...data};for(const[id,v]of Object.entries(ch))v?next[id]=v:delete next[id];
+ const a=balances(data),b=balances(next);for(const[k,v]of Object.entries(b)){const[ac,o]=k.split('|');if(o!=='none'&&v<0&&v<(a[k]||0))throw`Not enough ${owner(o).name.toLowerCase()==='my money'?'of my money':'in '+owner(o).name} in ${acct(ac,next).name}. Available: ${money((a[k]||0)/100)}.`}}
+const floans=()=>of('move').filter(m=>m.cls==='loan').map(m=>{const reps=of('move').filter(r=>r.cls==='repay'&&r.loan===m.id),paid=sum(reps);return{...m,reps,paid,left:Math.max(0,Math.round((m.amount-paid)*100)/100),borrower:m.to.owner,lender:m.from.owner}});
+function myLoans(){const f=floans().filter(l=>l.borrower==='me'),u=debts('borrowed');const b=sum(f)+sum(u),p=sum(f,x=>x.paid)+sum(u,x=>x.paid);return{borrowed:b,repaid:p,left:sum(f,x=>x.left)+sum(u,x=>x.left)}}
+const CLS={same:'Transfer',gift:'Gift',allowance:'Allowance',loan:'Loan',other:'Other transfer',assign:'Ownership assigned',repay:'Loan repayment'};
+
+function calc(){const t=of('tx'),d=debts(),by=k=>sum(t.filter(x=>x.type===k));
+ return{income:by('income'),expense:by('expense'),lent:sum(d.filter(x=>x.dir==='lent')),borrowed:sum(d.filter(x=>x.dir==='borrowed'))+sum(floans().filter(l=>l.borrower==='me')),receivable:sum(d.filter(x=>x.dir==='lent'),x=>x.left),payable:sum(d.filter(x=>x.dir==='borrowed'),x=>x.left)+sum(floans().filter(l=>l.borrower==='me'),x=>x.left),losses:by('loss')+sum(d,x=>x.off),cash:bal()}}
+function moves(){const out=[],names=p=>[...new Set(p.map(x=>owner(x.owner).name))].join(' + '),an=p=>[...new Set(p.map(x=>acct(x.acct).name))].join(' + ');
+ const add=(v,o)=>{const p=o.parts||partsOf(v);out.push({...v,...o,parts:p,ownerText:names(p),acctText:an(p),method:[...new Set(p.map(x=>typeName[acct(x.acct).type]))].join('+')})};
+ for(const v of of('tx'))add(v,{kind:v.type,title:v.desc||v.cat,flow:v.type==='income'?v.amount:-v.amount});
+ for(const v of of('debt'))add(v,{kind:v.dir,cat:'Udhar',title:(v.dir==='lent'?'Lent to ':'Borrowed from ')+v.person,flow:v.dir==='lent'?-v.amount:v.amount});
+ for(const v of of('pay')){const d=data[v.debt];if(d)add(v,{kind:'pay',cat:'Repayment',person:d.person,title:(d.dir==='lent'?'Received from ':'Repaid to ')+d.person,flow:d.dir==='lent'?v.amount:-v.amount})}
+ for(const v of of('move')){const o=v.from.owner,n=v.to.owner,diff=o!==n;out.push({...v,kind:v.cls==='repay'?'pay':'move',cat:CLS[v.cls],flow:0,parts:[v.from,v.to],
+  title:v.desc||(diff?`${CLS[v.cls]}: ${owner(o).name} → ${owner(n).name}`:`${acct(v.from.acct).name} → ${acct(v.to.acct).name}`),ownerText:diff?`${owner(o).name} → ${owner(n).name}`:owner(o).name,acctText:`${acct(v.from.acct).name} → ${acct(v.to.acct).name}`,method:`${typeName[acct(v.from.acct).type]}→${typeName[acct(v.to.acct).type]}`})}
  return out.sort((a,b)=>b.date.localeCompare(a.date)||(b.at||0)-(a.at||0))}
 const monthOf=m=>{const t=of('tx').filter(x=>x.date.startsWith(m)),s=k=>sum(t.filter(x=>x.type===k));
  const loss=s('loss')+sum(of('debt').filter(x=>x.off&&x.offDate?.startsWith(m)),x=>x.off);return{income:s('income'),expense:s('expense'),loss,saving:Math.round((s('income')-s('expense')-loss)*100)/100}};
@@ -98,35 +152,78 @@ const stat=(label,v,c='')=>`<div class="card"><small>${label}</small><span class
 const none=t=>`<p class="mute">${t}</p>`;
 const meter=(pct,over)=>`<div class="bar"><i style="width:${Math.min(100,Math.max(0,pct))}%;${over?'background:var(--red)':''}"></i></div>`;
 const btn=(act,id,label,cls='')=>`<button type="button" class="${cls}" data-act="${act}" data-id="${esc(id)}">${label}</button>`;
-function txRow(x,edit){const cls=x.kind==='income'?'g':x.kind==='expense'||x.kind==='loss'?'r':'';
- return`<div class="row"><div><b>${esc(x.title)}</b><br><small>${esc(x.kind==='loss'?'Loss':x.cat)} · ${nice(x.date)} · ${esc(x.method)}</small>${x.notes?`<br><small>${esc(x.notes)}</small>`:''}</div><div class="end"><b class="${cls}">${x.flow<0?'−':'+'}${money(x.amount)}</b>${edit?`<div class="acts">${btn('edit',x.id,'Edit')}${btn('del',x.id,'Delete')}</div>`:''}</div></div>`}
-function home(){const c=calc(),m=monthOf(month()),r=moves().slice(0,6),due=debts().filter(d=>d.left>0).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')).slice(0,4);
- return`<div class="card"><small>Available balance</small><span class="num big">${money(c.cash)}</span><small>Cash ${money(c.inHand)} · Bank and UPI ${money(c.bank)} · Net worth ${money(c.net)}</small></div>
- <div class="quick">${btn('add','income','+ Money You Have')}${btn('add','expense','− Add Expense')}${btn('add','lent','Add Udhar')}${btn('add','pay','Add Repayment')}</div>
- <div class="grid">${stat('Total income',c.income,'g')}${stat('Total expenses',c.expense,'r')}${stat('Total money lent',c.lent)}${stat('Total money borrowed',c.borrowed)}${stat('To receive',c.receivable)}${stat('To pay',c.payable)}${stat('Savings this month',m.saving,m.saving<0?'r':'g')}${stat('Realised losses',c.losses,'r')}</div>
- <div class="wide"><section class="card"><h2>Recent transactions</h2>${r.map(x=>txRow(x)).join('')||none('Nothing yet. Start by adding money you have.')}</section>
- <section class="card"><h2>Pending dues</h2>${due.map(d=>`<div class="row"><div><b>${esc(d.person)}</b><br><small class="${d.status==='Overdue'?'r':''}">${d.dir==='lent'?'Owes you':'You owe'} · ${d.status}${d.due?' · due '+nice(d.due):''}</small></div><b>${money(d.left)}</b></div>`).join('')||none('No pending dues.')}</section></div>`}
-const filtered=()=>moves().filter(x=>(!f.from||x.date>=f.from)&&(!f.to||x.date<=f.to)&&(!f.cat||x.cat===f.cat)&&(!f.type||x.kind===f.type)&&(!f.q||[x.title,x.notes,x.cat,x.person,x.desc,x.method,x.amount].join(' ').toLowerCase().includes(f.q.toLowerCase())));
-const results=()=>{const l=filtered();return`<small>${l.length} records · money in ${money(sum(l.filter(x=>x.flow>0),x=>x.flow))} · money out ${money(-sum(l.filter(x=>x.flow<0),x=>x.flow))}</small>${l.map(x=>txRow(x,true)).join('')||none('No matching records.')}`};
+const ICONS={cash:'M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11M16 13.5h4',bank:'M3 9l9-5 9 5zM5 10v7M10 10v7M14 10v7M19 10v7M3 20h18',upi:'M7 3h10v18H7zM11 18h2M10 8l4 3-4 3',move:'M4 8h15l-4-4M20 16H5l4 4',in:'M12 4v14M6 12l6 6 6-6',out:'M12 20V6M6 12l6-6 6 6',loan:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 8h5'};
+const tile=(icon,color)=>`<span class="tile" style="--o:${color}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[icon]}"/></svg></span>`;
+const dot=id=>`<span class="chip" style="--o:${owner(id).color}">${esc(owner(id).name)}</span>`;
+function txRow(x){const cls=x.kind==='income'?'g':x.kind==='expense'||x.kind==='loss'?'r':'',ids=[...new Set(x.parts.map(p=>p.owner))];
+ const icon=x.k==='move'?'move':x.kind==='income'?'in':x.kind==='expense'||x.kind==='loss'?'out':'loan';
+ return`<button type="button" class="line" data-act="view" data-id="${esc(x.id)}">${tile(icon,owner(ids[0]).color)}<span class="mid"><b>${esc(x.title)}</b><small>${esc(x.kind==='loss'?'Loss':x.cat)} · ${nice(x.date)} · ${esc(x.acctText)}</small><span>${ids.map(dot).join('')}${x.k!=='move'&&x.parts.length>1?'<span class="chip">Split</span>':''}</span></span><b class="${cls}">${x.flow<0?'−':x.flow>0?'+':''}${money(x.amount)}</b></button>`}
+function ownerCard(o){const list=accounts().filter(a=>!a.archived&&(a.home===o.id||bal((id,w)=>id===a.id&&w===o.id)!==0)),total=ownerBal(o.id);
+ if(o.id==='none'&&!list.length)return'';
+ return`<details class="card owner" style="--o:${o.color}" ${openOwners.has(o.id)?'open':''} data-owner="${o.id}"><summary><span class="oh"><b>${esc(o.name)}</b><span class="chip">${esc(o.tag)}</span></span><span class="num">${money(total)}</span></summary>
+ ${list.map(a=>{const mine=bal((id,w)=>id===a.id&&w===o.id),all=bal(id=>id===a.id),others=owners().concat(NONE).filter(w=>w.id!==o.id).map(w=>[w,bal((id,x)=>id===a.id&&x===w.id)]).filter(x=>x[1]);
+  return`<button type="button" class="line" data-act="acct" data-id="${esc(a.id)}">${tile(a.type,o.color)}<span class="mid"><b>${esc(a.name)}</b><small>${esc(a.notes||typeName[a.type])}</small>${others.length?`<small>Account total ${money(all)} · ${others.map(([w,v])=>esc(w.name)+' '+money(v)).join(' · ')}</small>`:''}</span><b class="${mine<0?'r':''}">${money(mine)}</b></button>`}).join('')||none('No accounts yet.')}
+ ${o.id==='none'?`<div class="acts">${btn('assignall','','Assign old records','primary')}</div><small>These were saved before ownership existed. Nothing is assigned until you choose.</small>`:`<div class="acts">${btn('acctnew',o.id,'+ Add account')}</div>`}</details>`}
+const openOwners=new Set(['me','mom','shared','none']);
+function ownership(){const l=myLoans(),arch=accounts().filter(a=>a.archived),total=bal(),parts=owners().concat(NONE).reduce((s,o)=>s+Math.round(ownerBal(o.id)*100),0)/100;
+ return`<div class="card"><small>All money held in accounts</small><span class="num big">${money(total)}</span><small>${Math.round(total*100)===Math.round(parts*100)?'✓ Matches the total of all owners':'Totals do not match'}</small></div>
+ <div class="quick">${btn('add','move','⇄ Transfer money')}${btn('add','receive','Received from Mom')}</div>
+ <div class="wide">${owners().concat(NONE).map(ownerCard).join('')}</div>
+ <div class="card" style="margin-top:12px"><h2>Repayment summary</h2><div class="row"><div>Total borrowed</div><b>${money(l.borrowed)}</b></div><div class="row"><div>Total repaid</div><b class="g">${money(l.repaid)}</b></div><div class="row"><div>Left to repay</div><b class="r">${money(l.left)}</b></div></div>
+ <div class="acts" style="margin-top:12px">${btn('ownernew','','+ Add person')}${btn('acctnew','me','+ Add account')}</div>
+ ${arch.length?`<h3>Archived accounts</h3>${arch.map(a=>`<div class="row"><div>${esc(a.name)}</div><div class="acts">${btn('unarchive',a.id,'Restore')}</div></div>`).join('')}`:''}`}
+function home(){const c=calc(),m=monthOf(month()),r=moves().slice(0,5),l=myLoans(),ex=of('tx').filter(x=>x.type==='expense');
+ const used=o=>sum(ex.flatMap(partsOf).filter(p=>p.owner===o));
+ const due=[...debts().filter(d=>d.left>0).map(d=>({name:d.person,sub:(d.dir==='lent'?'Owes you':'You owe')+' · '+d.status,left:d.left})),...floans().filter(x=>x.left>0).map(x=>({name:owner(x.borrower==='me'?x.lender:x.borrower).name,sub:x.borrower==='me'?'You owe':'Owes '+owner(x.lender).name,left:x.left}))].slice(0,4);
+ const ocard=o=>`<div class="card oc" style="--o:${o.color}"><div class="oh"><b>${esc(o.name)}</b><span class="chip">${esc(o.tag)}</span></div><span class="num">${money(ownerBal(o.id))}</span><small>Cash ${money(ownerBal(o.id,'cash'))} · Bank ${money(ownerBal(o.id,'bank'))} · UPI ${money(ownerBal(o.id,'upi'))}</small><small>${o.id==='me'?'My money spent':o.id==='shared'?'Shared expenses':'Used for expenses'} ${money(used(o.id))}</small></div>`;
+ const shown=owners().filter(o=>o.base||ownerBal(o.id)),un=ownerBal('none');
+ return`<div class="card"><small>My money</small><span class="num big">${money(ownerBal('me'))}</span><small>All money held ${money(c.cash)} · To repay ${money(l.left)}</small></div>
+ <div class="quick">${btn('add','income','+ Money You Have')}${btn('add','expense','− Add Expense')}${btn('add','move','⇄ Transfer money')}${btn('add','receive','Received from Mom')}${btn('add','lent','Add Udhar')}${btn('add','pay','Add Repayment')}</div>
+ <div class="wide">${shown.map(ocard).join('')}${un||accounts().some(a=>a.legacy)?`<button type="button" class="card oc" style="--o:${NONE.color};text-align:left" data-page="money"><b>Unassigned</b><span class="num">${money(un)}</span><small>Old records. Tap to assign an owner.</small></button>`:''}</div>
+ <div class="grid" style="margin-top:12px">${stat('Total income',c.income,'g')}${stat('Total expenses',c.expense,'r')}${stat('Total money lent',c.lent)}${stat('Total money borrowed',c.borrowed)}${stat('To receive',c.receivable)}${stat('To pay',c.payable)}${stat('Savings this month',m.saving,m.saving<0?'r':'g')}${stat('Realised losses',c.losses,'r')}</div>
+ <div class="wide"><section class="card"><h2>Recent transactions</h2>${r.map(txRow).join('')||none('Nothing yet. Start by adding money you have.')}</section>
+ <section class="card"><h2>Pending dues</h2>${due.map(d=>`<div class="row"><div><b>${esc(d.name)}</b><br><small>${esc(d.sub)}</small></div><b>${money(d.left)}</b></div>`).join('')||none('No pending dues.')}</section></div>`}
+const VIEWS=()=>[['','All transactions'],...owners().concat(NONE).map(o=>['o:'+o.id,o.name]),['t:cash','Cash'],['t:bank','Bank'],['t:upi','UPI'],['income','Income'],['expense','Expenses'],['loss','Loss'],['move','Transfers'],['borrowed','Borrowed'],['lent','Lent'],['pay','Repayments'],...accounts().map(a=>['a:'+a.id,'Account: '+a.name])];
+function inView(x,v){if(!v)return true;if(v.startsWith('o:'))return x.parts.some(p=>p.owner===v.slice(2));if(v.startsWith('t:'))return x.parts.some(p=>acct(p.acct).type===v.slice(2));if(v.startsWith('a:'))return x.parts.some(p=>p.acct===v.slice(2));if(v==='borrowed')return x.kind==='borrowed'||x.cls==='loan';return x.kind===v}
+const filtered=()=>moves().filter(x=>(!f.from||x.date>=f.from)&&(!f.to||x.date<=f.to)&&(!f.cat||x.cat===f.cat)&&inView(x,f.type)&&(!f.q||[x.title,x.notes,x.cat,x.person,x.desc,x.ownerText,x.acctText,x.amount].join(' ').toLowerCase().includes(f.q.toLowerCase())));
+const results=()=>{const l=filtered();return`<small>${l.length} records · money in ${money(sum(l.filter(x=>x.flow>0),x=>x.flow))} · money out ${money(-sum(l.filter(x=>x.flow<0),x=>x.flow))}</small>${l.map(txRow).join('')||none('No matching records.')}`};
 const opt=(list,sel)=>list.map(o=>{const[v,t]=Array.isArray(o)?o:[o,o];return`<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(t)}</option>`}).join('');
-function transactions(){const all=[...new Set([...cats(),...incomes(),'Udhar','Repayment',...of('tx').map(x=>x.cat)])];
+function transactions(){const all=[...new Set([...cats(),...incomes(),'Udhar','Repayment',...Object.values(CLS),...of('tx').map(x=>x.cat)])];
  return`<div class="card"><input data-f="q" type="search" placeholder="Search name, note or amount" aria-label="Search" value="${esc(f.q)}" style="margin-bottom:8px"><div class="filters">
  <label>From<input type="date" data-f="from" value="${f.from}"></label><label>To<input type="date" data-f="to" value="${f.to}"></label>
- <label>Type<select data-f="type">${opt([['','All types'],['income','Income'],['expense','Expense'],['loss','Loss'],['lent','Lent'],['borrowed','Borrowed'],['pay','Repayment']],f.type)}</select></label>
- <label>Category<select data-f="cat">${opt([['','All categories'],...all],f.cat)}</select></label></div>
+ <label>Show<select data-f="type">${opt(VIEWS(),f.type)}</select></label><label>Category<select data-f="cat">${opt([['','All categories'],...all],f.cat)}</select></label></div>
  <div class="chips">${btn('add','expense','+ Add','primary')}${btn('clear','','Clear filters')}</div><div id="results">${results()}</div></div>`}
+
+let range='month',rFrom='',rTo='';
+function bounds(){const n=new Date(),d=(y,m,day)=>iso(new Date(y,m,day));
+ if(range==='today')return[today(),today()];if(range==='week')return[d(n.getFullYear(),n.getMonth(),n.getDate()-((n.getDay()+6)%7)),today()];
+ if(range==='month')return[month()+'-01',today()];if(range==='last')return[d(n.getFullYear(),n.getMonth()-1,1),d(n.getFullYear(),n.getMonth(),0)];return[rFrom||'0000',rTo||'9999']}
+function ownerReport(o){const[a,b]=bounds(),inR=x=>x.date>=a&&x.date<=b,t=of('tx').filter(inR),mv=of('move').filter(inR);
+ const part=(l)=>sum(l.flatMap(partsOf).filter(p=>p.owner===o));
+ const income=part(t.filter(x=>x.type==='income')),expList=t.filter(x=>x.type==='expense'),spent=part(expList);
+ const got=sum(mv.filter(m=>m.to.owner===o&&m.from.owner!==o&&['gift','allowance','other','assign'].includes(m.cls))),sent=sum(mv.filter(m=>m.from.owner===o&&m.to.owner!==o));
+ const cat={};for(const x of expList)for(const p of partsOf(x))if(p.owner===o)cat[x.cat]=(cat[x.cat]||0)+p.amount;
+ const rows=[['Income',income],['Gifts, allowance and other received',got],['Expenses',spent],['Given or transferred out',sent],...(o==='me'?[['Savings (income + received − expenses)',Math.round((income+got-spent)*100)/100]]:[]),['Money remaining now',ownerBal(o)]];
+ return{rows,cat:Object.entries(cat).sort((x,y)=>y[1]-x[1]),accts:accounts().map(ac=>[ac.name,bal((id,w)=>id===ac.id&&w===o)]).filter(x=>x[1])}}
+function ownershipReports(){const l=myLoans();
+ return`<div class="chips">${[['today','Today'],['week','This week'],['month','This month'],['last','Last month'],['custom','Custom']].map(([k,t])=>btn('range',k,t,range===k?'on':'')).join('')}</div>
+ ${range==='custom'?`<div class="filters"><label>From<input type="date" data-r="from" value="${rFrom}"></label><label>To<input type="date" data-r="to" value="${rTo}"></label></div>`:''}
+ <div class="wide">${owners().concat(NONE).filter(o=>o.base||ownerBal(o.id)||of('tx').some(t=>partsOf(t).some(p=>p.owner===o.id))).map(o=>{const r=ownerReport(o.id);return`<section class="card owner" style="--o:${o.color}"><div class="oh"><b>${esc(o.name)} report</b><span class="chip">${esc(o.tag)}</span></div>${r.rows.map(([k,v])=>`<div class="row"><div>${k}</div><b>${money(v)}</b></div>`).join('')}${r.cat.length?`<small>Spending by category: ${r.cat.map(([c,v])=>esc(c)+' '+money(v)).join(' · ')}</small><br>`:''}${r.accts.length?`<small>Balances: ${r.accts.map(([n,v])=>esc(n)+' '+money(v)).join(' · ')}</small>`:''}</section>`}).join('')}
+ <section class="card"><h2>Loan report</h2><div class="row"><div>Total borrowed</div><b>${money(l.borrowed)}</b></div><div class="row"><div>Total repaid</div><b>${money(l.repaid)}</b></div><div class="row"><div>Outstanding</div><b class="r">${money(l.left)}</b></div><small>All time</small></section></div>
+ <div class="acts" style="margin:12px 0">${btn('reportcsv','','Export report (CSV)')}</div>`}
+function familyLoans(){const l=floans();return l.length?`<h3>Family loans</h3><div class="wide">${l.map(x=>`<section class="card owner" style="--o:${owner(x.lender).color}"><div class="row"><div><b>${esc(owner(x.borrower).name)} borrowed from ${esc(owner(x.lender).name)}</b><br><small>${nice(x.date)} · ${money(x.amount)} · repaid ${money(x.paid)}</small></div><div class="end"><b>${money(x.left)}</b><br><small>left</small></div></div>${meter(x.paid/x.amount*100)}${x.reps.map(r=>`<div class="row"><div><small>${nice(r.date)} · ${money(r.amount)}</small></div><div class="acts">${btn('view',r.id,'Open')}</div></div>`).join('')}<div class="acts">${x.left?btn('repayloan',x.id,'Repay'):''}${btn('view',x.id,'Details')}</div></section>`).join('')}</div>`:''}
 function udhar(){const l=debts(tab).sort((a,b)=>(a.left===0)-(b.left===0)||b.date.localeCompare(a.date)),lent=tab==='lent';
  return`<div class="chips">${btn('tab','lent','Money I Lent',lent?'on':'')}${btn('tab','borrowed','Money I Borrowed',lent?'':'on')}${btn('add',tab,'+ New','primary')}</div>
  <div class="card"><small>${lent?'Still to receive':'Still to pay'}</small><span class="num">${money(sum(l,x=>x.left))}</span></div><div class="wide">${l.map(d=>`<section class="card"><div class="row"><div><b>${esc(d.person)}</b> <span class="tag ${d.status==='Overdue'?'r':''}">${d.status}</span><br><small>${nice(d.date)}${d.due?' · due '+nice(d.due):''}${d.desc?' · '+esc(d.desc):''}</small></div><div class="end"><b>${money(d.left)}</b><br><small>remaining</small></div></div>
  <small>Amount ${money(d.amount)} · ${lent?'received back':'repaid'} ${money(d.paid)}${d.off?' · written off '+money(d.off):''}</small>${meter(d.paid/d.amount*100)}
- ${pays(d.id).sort((a,b)=>b.date.localeCompare(a.date)).map(p=>`<div class="row"><div><small>${nice(p.date)} · ${esc(p.method)} · ${money(p.amount)}</small></div><div class="acts">${btn('edit',p.id,'Edit')}${btn('del',p.id,'Delete')}</div></div>`).join('')}
- <div class="acts">${d.left?btn('payfor',d.id,'Part repayment')+btn('settle',d.id,'Settle in full'):''}${d.left&&lent?btn('off',d.id,'Write off as loss'):''}${d.off?btn('unoff',d.id,'Undo write off'):''}${btn('edit',d.id,'Edit')}${btn('del',d.id,'Delete')}</div></section>`).join('')||none('No entries yet.')}</div>`}
+ ${pays(d.id).sort((a,b)=>b.date.localeCompare(a.date)).map(p=>`<div class="row"><div><small>${nice(p.date)} · ${esc(acct(partsOf(p)[0].acct).name)} · ${money(p.amount)}</small></div><div class="acts">${btn('edit',p.id,'Edit')}${btn('del',p.id,'Delete')}</div></div>`).join('')}
+ <div class="acts">${d.left?btn('payfor',d.id,'Part repayment')+btn('settle',d.id,'Settle in full'):''}${d.left&&lent?btn('off',d.id,'Write off as loss'):''}${d.off?btn('unoff',d.id,'Undo write off'):''}${btn('edit',d.id,'Edit')}${btn('del',d.id,'Delete')}</div></section>`).join('')||none('No entries yet.')}</div>${familyLoans()}`}
 function reports(){const t=of('tx').filter(x=>x.type==='expense'),n=new Date(),m=monthOf(month());
  const wk=iso(new Date(n.getFullYear(),n.getMonth(),n.getDate()-((n.getDay()+6)%7))),cat=byCat(t.filter(x=>x.date.startsWith(month())));
  const days=[6,5,4,3,2,1,0].map(i=>{const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()-i);return[d.toLocaleDateString('en-IN',{weekday:'short'}),sum(t.filter(x=>x.date===iso(d)))]});
  const ms=[5,4,3,2,1,0].map(i=>{const d=new Date(n.getFullYear(),n.getMonth()-i,1);return{l:d.toLocaleDateString('en-IN',{month:'short'}),...monthOf(iso(d).slice(0,7))}});
  const dmax=Math.max(1,...days.map(d=>d[1])),mmax=Math.max(1,...ms.flatMap(x=>[x.income,x.expense])),prev=ms[4].expense,diff=m.expense-prev;
- return`<div class="grid">${stat('Spent today',sum(t.filter(x=>x.date===today())),'r')}${stat('Spent this week',sum(t.filter(x=>x.date>=wk&&x.date<=today())),'r')}${stat('Spent this month',m.expense,'r')}${stat('Savings this month',m.saving,m.saving<0?'r':'g')}</div>
+ return ownershipReports()+`<div class="grid">${stat('Spent today',sum(t.filter(x=>x.date===today())),'r')}${stat('Spent this week',sum(t.filter(x=>x.date>=wk&&x.date<=today())),'r')}${stat('Spent this month',m.expense,'r')}${stat('Savings this month',m.saving,m.saving<0?'r':'g')}</div>
  <div class="wide"><section class="card"><h2>Daily expenses, last 7 days</h2><div class="cols">${days.map(([l,v])=>`<div title="${money(v)}"><div class="pair"><i style="height:${v/dmax*100}%"></i></div><small>${l}</small></div>`).join('')}</div><small>Highest day ${money(Math.max(...days.map(d=>d[1])))}</small></section>
  <section class="card"><h2>Income vs expenses</h2><div class="cols">${ms.map(x=>`<div title="Income ${money(x.income)}, expenses ${money(x.expense)}"><div class="pair"><i class="in" style="height:${x.income/mmax*100}%"></i><i style="height:${x.expense/mmax*100}%"></i></div><small>${x.l}</small></div>`).join('')}</div><small><span class="g">■</span> Income <span class="r">■</span> Expenses</small></section>
  <section class="card"><h2>Category spending this month</h2>${cat.length?`<p>Highest: <b>${esc(cat[0][0])}</b> (${money(cat[0][1])})</p>`:''}${cat.map(([c,v])=>`<div style="margin-top:10px">${esc(c)} · ${money(v)} <small>${Math.round(v/m.expense*100)}%</small>${meter(v/m.expense*100)}</div>`).join('')||none('No expenses this month.')}</section>
@@ -145,24 +242,25 @@ function setList(key,old,name){const[,get,keep]=LISTS[key],list=get(),next=!old?
  return commit(ch,'List saved')}
 function itemForm(key,old){dialog((old?'Edit ':'Add to ')+LISTS[key][0].toLowerCase(),field('name','Name','text',old,'maxlength="30"'),'Save',v=>{const name=v.name.trim();need(name,'Enter a name.');
  const used=[...LISTS[key][1]().filter(c=>c!==old),...(key==='incomes'?[...cats(),'Udhar','Repayment']:[])];need(!used.some(c=>c.toLowerCase()===name.toLowerCase()),'That name is already used.');return setList(key,old,name)})}
-function settings(){return`<div class="wide">${namesCard()}<section class="card"><h2>Expense categories</h2>${cats().map(c=>`<div class="row"><div>${esc(c)}</div>${c===OTHER?'<small>Fallback</small>':`<div class="acts">${btn('catedit',c,'Edit')}${btn('catdel',c,'Delete')}</div>`}</div>`).join('')}<div class="acts">${btn('catadd','','+ Add category','primary')}</div></section>${listCard('incomes')}${listCard('methods')}
+function settings(){return`<div class="wide">${namesCard()}<section class="card"><h2>Expense categories</h2>${cats().map(c=>`<div class="row"><div>${esc(c)}</div>${c===OTHER?'<small>Fallback</small>':`<div class="acts">${btn('catedit',c,'Edit')}${btn('catdel',c,'Delete')}</div>`}</div>`).join('')}<div class="acts">${btn('catadd','','+ Add category','primary')}</div></section>${listCard('incomes')}${peopleCard()}
  <section class="card"><h2>Your data</h2><p class="mute">Back up regularly. Restoring replaces everything with the backup file.</p><div class="acts">${btn('backup','','Download backup')}${btn('csv','','Export CSV')}</div><label style="margin-top:12px">Restore from backup<input id="restore" type="file" accept=".json,application/json"></label><div class="acts" style="margin-top:18px">${btn('wipe','','Delete all data','r')}</div><p class="mute" style="margin-top:12px">Currency: Indian Rupee (₹)</p></section></div>`}
 
-const PAGES=[['home','Dashboard','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',home],['tx','Transactions','M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6M9 12h6',transactions],['udhar','Udhar','M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 8h5M19.500 5.500v5',udhar],['reports','Reports','M12 3v9h9A9 9 0 1 1 12 3z',reports],['savings','Savings','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',savings],['settings','Settings','M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4',settings]];
-const NAMES={'Sections':['Dashboard','Transactions','Udhar','Reports','Savings','Settings'],
- 'Buttons':['+ Money You Have','− Add Expense','Add Udhar','Add Repayment','Money I Lent','Money I Borrowed'],
- 'Dashboard cards':['Available balance','Total income','Total expenses','Total money lent','Total money borrowed','To receive','To pay','Savings this month','Realised losses'],
- 'Headings':['Recent transactions','Pending dues','Daily expenses, last 7 days','Income vs expenses','Category spending this month','Trend and monthly savings','Monthly budgets','Savings goals','Expense categories','Income categories','Payment methods','Your data']};
+const PAGES=[['home','Dashboard','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',home],['money','Money','M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11M16 13.5h4',ownership],['tx','Transactions','M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6M9 12h6',transactions],['udhar','Udhar','M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 8h5M19.500 5.500v5',udhar],['reports','Reports','M12 3v9h9A9 9 0 1 1 12 3z',reports],['savings','Savings','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',savings],['settings','Settings','M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4',settings]];
+const NAMES={'Sections':['Dashboard','Money','Transactions','Udhar','Reports','Savings','Settings'],
+ 'Buttons':['+ Money You Have','− Add Expense','⇄ Transfer money','Received from Mom','Add Udhar','Add Repayment','Money I Lent','Money I Borrowed'],
+ 'Dashboard cards':['My money','Total income','Total expenses','Total money lent','Total money borrowed','To receive','To pay','Savings this month','Realised losses'],
+ 'Headings':['Recent transactions','Pending dues','Daily expenses, last 7 days','Income vs expenses','Category spending this month','Trend and monthly savings','Monthly budgets','Savings goals','Expense categories','Income categories','Your data']};
 function applyLabels(){for(const el of document.querySelectorAll('#view h2,#view h3,#view .quick button,#view .grid>.card>small,#view>.card:first-child>small,#view [data-act=tab]'))
  for(const n of el.childNodes)if(n.nodeType===3){const t=n.textContent.trim();if(data.labels?.map&&Object.hasOwn(data.labels.map,t))n.textContent=data.labels.map[t]}}
 function render(){const nav=$('#nav');
- if(!nav.firstChild)nav.innerHTML='<i class="lens" aria-hidden="true"></i>'+PAGES.map(([k,l,p])=>`<button type="button" data-page="${k}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg><span></span></button>`).join('');
- PAGES.forEach(([k,l],n)=>{const b=nav.querySelector(`[data-page=${k}]`);b.className=k===page?'on':'';b.querySelector('span').textContent=L(l);if(k===page){b.setAttribute('aria-current','page');nav.style.setProperty('--n',n)}else b.removeAttribute('aria-current')});
+ if(!nav.firstChild)nav.innerHTML='<i class="lens" aria-hidden="true"></i>'+PAGES.slice(0,6).map(([k,l,p])=>`<button type="button" data-page="${k}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg><span></span></button>`).join('');
+ nav.querySelector('.lens').hidden=page==='settings';PAGES.slice(0,6).forEach(([k,l],n)=>{const b=nav.querySelector(`[data-page=${k}]`);b.className=k===page?'on':'';b.querySelector('span').textContent=L(l);if(k===page){b.setAttribute('aria-current','page');nav.style.setProperty('--n',n)}else b.removeAttribute('aria-current')});
  $('#status').textContent={loading:'Loading your records…',cloud:'Saved to your account',local:'Offline · saved on this phone',memory:'Cannot save in this browser',error:'Could not load. Reopen to retry.'}[mode];
  $('#view').innerHTML=PAGES.find(p=>p[0]===page)[3]();applyLabels()}
 function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,2600)}
 /* changes: {id: record, or null to delete} */
 async function commit(changes,msg){if(mode==='loading'||mode==='error'){toast('Records are not loaded yet.');return false}
+ if(!['Backup restored','All data deleted'].includes(msg))for(const[id,v]of Object.entries({...changes})){const old=data[id],kind=(v||old)?.k;if(['tx','debt','pay','move','acct'].includes(kind))changes['log_'+uid()]={k:'log',ref:id,at:Date.now(),action:!old?'Created':v?'Edited':'Deleted',before:old||null}}
  try{if(col){for(const[id,v]of Object.entries(changes)){v?await col.doc(id).set(v):await col.doc(id).delete();if(v)data[id]=v;else delete data[id]}}
   else{const next={...data};for(const[id,v]of Object.entries(changes))v?next[id]=v:delete next[id];if(mode!=='memory')localStorage.setItem('moneytrack',JSON.stringify(next));data=next}
  }catch{toast('Not saved. Check storage or connection and try again.');render();return false}
@@ -179,26 +277,107 @@ const need=(c,m)=>{if(!c)throw m};
 const checkMoney=v=>{const n=num(v);need(n>0,'Enter an amount greater than zero.');return n};
 const checkDate=v=>{need(validDate(v),'Enter a valid date.');need(v<=today(),'The date cannot be in the future.');return v};
 
+const acctList=(extra)=>accounts().filter(a=>!a.archived&&(!a.legacy||a.id===extra)).map(a=>[a.id,`${a.name} · ${money(bal(id=>id===a.id))}`]);
+const ownerList=(none_)=>[...owners().map(o=>[o.id,o.name]),...(none_?[['none','Unassigned']]:[])];
+function legFields(pre,leg,label,amount){const a=leg?.acct||'a_me_cash',o=leg?.owner||'me';
+ return`<div class="leg">${select(pre+'acct',label+' account',acctList(a),a)}${select(pre+'owner','Whose money',ownerList(o==='none'),o)}${amount?field(pre+'amount','Their share (₹)','number',leg?.amount):''}</div>`}
+const readLeg=(v,pre)=>({acct:v[pre+'acct'],owner:v[pre+'owner']});
+let dupKey='';
+function dupCheck(rec,id){if(id)return;const sig=r=>JSON.stringify([r.k,r.type,r.dir,r.amount,r.date,r.cat,r.desc,r.person,r.parts,r.from,r.to,r.cls,r.debt,r.loan]);const s=sig(rec);
+ if(Object.values(data).some(r=>sig(r)===s&&Date.now()-r.at<120000)&&dupKey!==s){dupKey=s;throw'This looks like a duplicate of an entry you just saved. Tap Save again to add it anyway.'}}
+const saveRec=(key,rec,msg,extra={})=>{const ch={[key]:rec,...extra};guard(ch);return commit(ch,msg)};
+function shrink(file){return new Promise((ok,no)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const s=Math.min(1,900/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.6))};img.onerror=()=>no('That file is not a photo.');img.src=u})}
+/* the select defaults the owner to whoever the account is listed under */
+document.addEventListener('change',e=>{const n=e.target.name||'';if(e.target.closest('#modal')&&n.endsWith('acct')){const o=e.target.form.elements[n.replace('acct','owner')],h=acct(e.target.value).home;if(o&&[...o.options].some(x=>x.value===h))o.value=h}});
+
 function form(kind,id,preset={}){const x=id?data[id]:preset,key=id||uid(),at=x.at||Date.now(),title=(id?'Edit ':'Add ');
- const base=v=>field('amount','Amount (₹)','number',v.amount)+field('date','Date','date',v.date||today()),method=select('method','Payment method',methods(),x.method||(methods().includes('UPI')?'UPI':'Cash')),notes=field('notes','Notes (optional)','text',x.notes,'maxlength="200"');
- if(['income','expense','loss'].includes(kind)){const type=x.type||kind,list=c=>c==='income'?incomes():cats();
-  dialog(title+'transaction',select('type','Transaction type',[['income','Income'],['expense','Expense'],['loss','Loss (money gone for good)']],type)+base(x)+select('cat','Category',list(type),x.cat)+field('desc','Description','text',x.desc,'maxlength="80"')+method+notes,'Save',v=>{
-   return commit({[key]:{k:'tx',type:v.type,amount:checkMoney(v.amount),cat:v.cat,date:checkDate(v.date),desc:v.desc.trim(),method:v.method,notes:v.notes.trim(),at}},'Transaction saved')});
-  $('#modal [name=type]').onchange=e=>$('#modal [name=cat]').innerHTML=opt(list(e.target.value))}
+ const base=v=>field('amount','Amount (₹)','number',v.amount)+field('date','Date','date',v.date||today()),notes=field('notes','Notes (optional)','text',x.notes,'maxlength="200"');
+ const old=x.parts||(id&&['tx','debt','pay'].includes(x.k)?partsOf(x):null),method=a=>typeName[acct(a).type];
+ if(['income','expense','loss'].includes(kind)){const type=x.type||kind,list=c=>c==='income'?incomes():cats(),n=old?.length||1;
+  const split=i=>legFields('p'+i,old?.[i],i?'Second payer':'Payment',true).replace('class="leg"','class="leg extra"');
+  dialog(title+'transaction',select('type','Transaction type',[['income','Money received'],['expense','Expense'],['loss','Loss (money gone for good)']],type)+field('desc','Title','text',x.desc,'maxlength="80"')+base(x)+select('cat','Category',list(type),x.cat)
+   +`<label class="check"><input type="checkbox" name="split" ${n>1?'checked':''}> Split payment (more than one owner)</label><div id="single" ${n>1?'hidden':''}>${legFields('s',old?.[0],'Payment',false)}</div><div id="splits" ${n>1?'':'hidden'}>${Array.from({length:Math.max(2,n)},(_,i)=>split(i)).join('')}<button type="button" id="morePayer">+ Another payer</button><small id="splitSum"></small></div>`
+   +notes+`<label>Receipt photo (optional)<input type="file" name="receipt" accept="image/*"></label>`,'Save',async v=>{
+   const amount=checkMoney(v.amount);let parts;
+   if(v.split){parts=[];for(let i=0;i<8;i++){if(v[`p${i}acct`]===undefined)continue;if(v[`p${i}amount`]==='')continue;parts.push({...readLeg(v,'p'+i),amount:checkMoney(v[`p${i}amount`])})}
+    need(parts.length>1,'Enter a share for at least two payers.');need(Math.round(sum(parts)*100)===Math.round(amount*100),`Shares add up to ${money(sum(parts))}, but the amount is ${money(amount)}.`)}
+   else parts=[{...readLeg(v,'s'),amount}];
+   const rec={k:'tx',type:v.type,amount,cat:v.cat,date:checkDate(v.date),desc:v.desc.trim(),notes:v.notes.trim(),method:method(parts[0].acct),parts,at,file:x.file||''};dupCheck(rec,id);
+   const extra={};if(v.receipt?.size){const fid=uid();extra[fid]={k:'file',data:await shrink(v.receipt)};if(rec.file)extra[rec.file]=null;rec.file=fid}
+   return saveRec(key,rec,'Transaction saved',extra)});
+  const el=$('#modal form'),total=()=>{const s=[...el.querySelectorAll('.extra input')].reduce((a,i)=>a+(Math.round(+i.value*100)||0),0)/100;$('#splitSum').textContent=`Shares: ${money(s)} of ${money(+el.elements.amount.value||0)}`};
+  el.elements.type.onchange=e=>el.elements.cat.innerHTML=opt(list(e.target.value));el.elements.split.onchange=e=>{$('#splits').hidden=!e.target.checked;$('#single').hidden=e.target.checked};
+  el.oninput=total;total();let next=Math.max(2,n);$('#morePayer').onclick=()=>{if(next<8)$('#morePayer').insertAdjacentHTML('beforebegin',split(next++))}}
+ else if(kind==='receive'||kind==='move'){const rcv=kind==='receive',from=x.from||(rcv?{acct:'a_mom_cash',owner:'mom'}:{acct:'a_me_cash',owner:'me'}),to=x.to||(rcv?{acct:'a_me_cash',owner:'me'}:{acct:'a_me_bank',owner:'me'});
+  const cls=x.cls&&x.cls!=='same'?x.cls:(rcv?'gift':'');
+  dialog(id?'Edit transfer':rcv?'Money received from Mom':'Transfer money',legFields('f',from,'From',false)+legFields('t',to,'To',false)+base(x)
+   +select('cls','If the owner changes, this is',[['','Choose…'],['gift','Gift'],['allowance','Allowance'],['loan','Loan (must be repaid)'],['other','Other transfer']],cls)+field('desc','Title (optional)','text',x.desc,'maxlength="80"')+notes,'Save',v=>{
+   const f_=readLeg(v,'f'),t_=readLeg(v,'t'),amount=checkMoney(v.amount),date=checkDate(v.date);need(f_.acct!==t_.acct||f_.owner!==t_.owner,'Choose a different account or owner to move to.');
+   const same=f_.owner===t_.owner;let c=same?'same':f_.owner==='none'?'assign':v.cls;need(c,'Choose Gift, Allowance, Loan or Other transfer.');need(t_.owner!=='none'||same,'Choose who will own this money.');
+   const reps=id?of('move').filter(r=>r.loan===id):[];if(reps.length){need(c==='loan'&&f_.owner===x.from.owner&&t_.owner===x.to.owner,'This loan has repayments, so its owners and type cannot change.');need(amount>=sum(reps),'Amount cannot be less than what is already repaid.');need(reps.every(r=>r.date>=date),'A repayment is dated before this date.')}
+   const rec={k:'move',from:f_,to:t_,amount,date,cls:c,desc:v.desc.trim(),notes:v.notes.trim(),at};dupCheck(rec,id);return saveRec(key,rec,c==='loan'?'Loan recorded':'Transfer saved')})}
+ else if(kind==='repay'){const loan=floans().find(l=>l.id===x.loan);if(!loan)return toast('That loan no longer exists.');const room=Math.round((loan.left+(id?x.amount:0))*100)/100;
+  dialog(title+'loan repayment',`<p>Repaying ${esc(owner(loan.lender).name)} · ${money(room)} left</p>`+base({amount:x.amount??room,date:x.date})+legFields('f',x.from||{acct:loan.to.acct,owner:loan.borrower},'Pay from',false)+legFields('t',x.to||{acct:loan.from.acct,owner:loan.lender},'Pay into',false)+notes,'Save',v=>{
+   const amount=checkMoney(v.amount),date=checkDate(v.date);need(amount<=room,'Only '+money(room)+' is left. Record any extra as a separate transfer.');need(date>=loan.date,'Repayment cannot be before the loan date.');
+   const f_=readLeg(v,'f'),t_=readLeg(v,'t');need(t_.owner===loan.lender,'The money must go back to '+owner(loan.lender).name+'.');need(f_.owner!==t_.owner,'Pay from a different owner than the lender.');
+   const rec={k:'move',cls:'repay',loan:loan.id,from:f_,to:t_,amount,date,desc:x.desc||'',notes:v.notes.trim(),at};dupCheck(rec,id);return saveRec(key,rec,'Repayment saved')})}
  else if(kind==='lent'||kind==='borrowed'){const dir=x.dir||kind;
-  dialog(title+'udhar',select('dir','Type',[['lent','I lent money'],['borrowed','I borrowed money']],dir)+field('person',"Person's name",'text',x.person,'maxlength="50"')+base(x)+field('due','Due date (optional)','date',x.due)+field('desc','Description','text',x.desc,'maxlength="80"')+method+notes,'Save',v=>{
+  dialog(title+'udhar',select('dir','Type',[['lent','I lent money'],['borrowed','I borrowed money']],dir)+field('person',"Person's name",'text',x.person,'maxlength="50"')+base(x)+field('due','Due date (optional)','date',x.due)+field('desc','Description','text',x.desc,'maxlength="80"')+legFields('s',old?.[0],'Money',false)+notes,'Save',v=>{
    const amount=checkMoney(v.amount),date=checkDate(v.date),mine=id?pays(id):[];need(v.person.trim(),"Enter the person's name.");
    need(!v.due||validDate(v.due)&&v.due>=date,'Due date must be on or after the date.');need(amount>=sum(mine)+(x.off||0),'Amount cannot be less than what is already repaid or written off.');need(mine.every(p=>p.date>=date),'A repayment is dated before this date.');
-   return commit({[key]:{k:'debt',dir:mine.length||x.off?dir:v.dir,person:v.person.trim(),amount,date,due:v.due,desc:v.desc.trim(),method:v.method,notes:v.notes.trim(),off:x.off||0,offDate:x.offDate||'',at}},'Udhar saved')})}
- else if(kind==='pay'){const open=debts().filter(d=>d.left>0||d.id===x.debt);if(!open.length)return toast('No pending udhar to repay.');
-  dialog(title+'repayment',select('debt','Against',open.map(d=>[d.id,`${d.dir==='lent'?'From':'To'} ${d.person} · ${money(d.left)} left`]),x.debt)+base(x)+method+notes,'Save',v=>{
+   const parts=[{...readLeg(v,'s'),amount}],rec={k:'debt',dir:mine.length||x.off?x.dir:v.dir,person:v.person.trim(),amount,date,due:v.due,desc:v.desc.trim(),method:method(parts[0].acct),parts,notes:v.notes.trim(),off:x.off||0,offDate:x.offDate||'',at};dupCheck(rec,id);return saveRec(key,rec,'Udhar saved')})}
+ else if(kind==='pay'){const open=debts().filter(d=>d.left>0||d.id===x.debt),fl=id?[]:floans().filter(l=>l.left>0);if(!open.length&&!fl.length)return toast('Nothing is waiting to be repaid.');
+  if(!open.length)return form('repay',null,{loan:fl[0].id});
+  dialog(title+'repayment',select('debt','Loan or udhar',[...open.map(d=>[d.id,`${d.dir==='lent'?'From':'To'} ${d.person} · ${money(d.left)} left`]),...fl.map(l=>['L:'+l.id,`To ${owner(l.lender).name} (family loan) · ${money(l.left)} left`])],x.debt)+base(x)+legFields('s',old?.[0],'Payment',false)+notes,'Save',v=>{
    const d=debts().find(a=>a.id===v.debt);need(d,'That udhar no longer exists.');const amount=checkMoney(v.amount),date=checkDate(v.date),room=Math.round((d.left+(id&&x.debt===d.id?x.amount:0))*100)/100;
    need(amount<=room,'Only '+money(room)+' is remaining.');need(date>=d.date,'Repayment cannot be before '+nice(d.date)+'.');
-   return commit({[key]:{k:'pay',debt:d.id,amount,date,method:v.method,notes:v.notes.trim(),at}},'Repayment saved')})}
+   const parts=[{...readLeg(v,'s'),amount}],rec={k:'pay',debt:d.id,amount,date,method:method(parts[0].acct),parts,notes:v.notes.trim(),at};dupCheck(rec,id);return saveRec(key,rec,'Repayment saved')});
+  $('#modal [name=debt]').onchange=e=>{if(e.target.value.startsWith('L:'))form('repay',null,{loan:e.target.value.slice(2)})}}
  else if(kind==='budget')dialog('Monthly budget',select('cat','Category',cats(),x.cat)+field('amount','Budget amount (₹)','number',x.amount),'Save',v=>{
    const amount=checkMoney(v.amount),same=of('budget').find(b=>b.cat===v.cat&&b.id!==id);const ch={[same?same.id:key]:{k:'budget',cat:v.cat,amount}};if(same&&id)ch[id]=null;return commit(ch,'Budget saved')});
  else dialog('Savings goal',field('name','Goal name','text',x.name,'maxlength="50"')+field('target','Target amount (₹)','number',x.target)+field('saved','Saved so far (₹)','number',x.saved??0),'Save',v=>{
    need(v.name.trim(),'Enter a goal name.');const saved=num(v.saved);need(saved>=0,'Saved amount must be zero or more.');return commit({[key]:{k:'goal',name:v.name.trim(),target:checkMoney(v.target),saved}},'Goal saved')})}
+
+function acctForm(id,home){const a=id?acct(id):{home,type:'bank',open:{}},key=id||'a_'+uid();
+ dialog(id?'Edit account':'Add account',field('name','Account name','text',a.name,'maxlength="40"')+field('holder','Account holder (optional)','text',a.holder,'maxlength="40"')+select('type','Account type',[['cash','Cash'],['bank','Bank'],['upi','UPI']],a.type)+select('home','List under',ownerList(false),a.home)
+  +'<p class="mute">Opening balance: money already in this account, by owner. It is not counted as income.</p>'+owners().map(o=>field('o_'+o.id,o.name+' (₹)','number',a.open?.[o.id]||'')).join('')+field('notes','Notes','text',a.notes,'maxlength="100"'),'Save',v=>{
+  const name=v.name.trim();need(name,'Enter an account name.');need(!accounts().some(b=>b.id!==key&&b.name.toLowerCase()===name.toLowerCase()),'That account name is already used.');
+  const open={};for(const o of owners()){const s=v['o_'+o.id];if(s!==''){const n=num(s);need(n>=0,'Opening balance must be zero or more.');if(n)open[o.id]=n}}
+  return saveRec(key,{k:'acct',name,holder:v.holder.trim(),type:v.type,home:v.home,notes:v.notes.trim(),open,date:data[key]?.date||today(),archived:false,at:data[key]?.at||Date.now()},'Account saved')})}
+function acctView(id){const a=acct(id),rows=owners().concat(NONE).map(o=>[o,bal((x,w)=>x===id&&w===o.id)]).filter(r=>r[1]);
+ dialog(a.name,`<small>${typeName[a.type]}${a.holder?' · holder '+esc(a.holder):''}${a.notes?' · '+esc(a.notes):''}</small>${rows.map(([o,v])=>`<div class="row"><div>${dot(o.id)}</div><b>${money(v)}</b></div>`).join('')}<div class="row"><div><b>Current balance</b></div><b>${money(bal(x=>x===id))}</b></div><div class="row"><div>Opening balance</div><b>${money(sum(Object.values(a.open||{}),n=>n))}</b></div>`,'See history',()=>{page='tx';f={q:'',from:'',to:'',cat:'',type:'a:'+id};render()});
+ if(!a.legacy)$('#modal .primary').insertAdjacentHTML('afterend',`${btn('acctedit',id,'Edit account')}${btn('archive',id,'Archive')}`)}
+function viewRec(id){const m=moves().find(x=>x.id===id);if(!m)return;const row=(k,v)=>v?`<div class="row"><div>${k}</div><b class="end">${v}</b></div>`:'';
+ const log=of('log').filter(l=>l.ref===id).sort((a,b)=>b.at-a.at),when=t=>new Date(t).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}),loan=m.loan&&floans().find(l=>l.id===m.loan),file=m.file&&data[m.file]?.data;
+ const legsText=m.k==='move'?row('From',`${esc(acct(m.from.acct).name)}<br>${dot(m.from.owner)}`)+row('To',`${esc(acct(m.to.acct).name)}<br>${dot(m.to.owner)}`):m.parts.map(p=>row(esc(acct(p.acct).name)+'<br>'+dot(p.owner),money(p.amount))).join('');
+ dialog(m.title,row('Amount',money(m.amount))+row('Date',nice(m.date))+row('Entered',m.at?when(m.at):'')+row('Type',esc(m.k==='move'?CLS[m.cls]:m.kind))+row('Category',esc(m.cat))+row('Money owner',esc(m.ownerText))+legsText
+  +row('Notes',esc(m.notes||''))+(loan?row('Loan reference',`${nice(loan.date)} · ${money(loan.amount)}`):'')+row('Reference ID',esc(id))+(file&&/^data:image\/jpeg;base64,[\w+/=]+$/.test(file)?`<img src="${file}" alt="Receipt" style="max-width:100%;border-radius:12px">`:'')
+  +(log.length?`<small>History: ${log.map(l=>esc(l.action)+' '+when(l.at)+(l.before?' (was '+money(l.before.amount||0)+')':'')).join(' · ')}</small>`:''),'Edit',()=>{form(m.k==='move'?(m.cls==='repay'?'repay':'move'):m.k==='tx'?m.type:m.k==='debt'?m.dir:'pay',id);return false});
+ $('#modal .primary').insertAdjacentHTML('afterend',btn('del',id,'Delete'));$('#modal form').dataset.keep=1}
+function removeRec(id){const x=data[id];const extra=x.k==='debt'?'Delete this udhar and all its repayments?':x.cls==='loan'?'Delete this loan and all its repayments?':'Delete this record? Balances are recalculated.';
+ confirmBox('Delete record',extra,'Delete',()=>{const ch={[id]:null};if(x.k==='debt')for(const p of pays(id))ch[p.id]=null;if(x.cls==='loan')for(const r of of('move').filter(r=>r.loan===id))ch[r.id]=null;if(x.file)ch[x.file]=null;guard(ch);return commit(ch,'Deleted')})}
+function assignAll(){const ids=accounts().filter(a=>a.legacy);
+ dialog('Assign old records',select('from','Old records paid by',ids.map(a=>[a.id,a.name+' · '+money(bal(x=>x===a.id))]))+legFields('s',null,'New',false)+'<p class="mute">Every old record in that group moves to this account and owner. Amounts stay the same. If only part of the money belongs to someone, edit records one by one or use Transfer from Unassigned.</p>','Assign',v=>{
+  const ch={},leg=readLeg(v,'s');for(const[id,r]of Object.entries(data))if(['tx','debt','pay'].includes(r.k)&&!r.parts&&legacyId(r.method)===v.from)ch[id]={...r,parts:[{...leg,amount:r.amount}]};
+  return commit(ch,'Ownership assigned')})}
+function ownerForm(id){const o=id?owner(id):null,key=id?(o.base?'own_'+id:id):'p_'+uid();
+ dialog(id?'Edit person':'Add person',field('name','Name','text',o?.name,'maxlength="30"')+field('tag','Label','text',o?.tag||'Family','maxlength="14"')+`<label>Colour<input type="color" name="color" value="${o?.color||PALETTE[owners().length%PALETTE.length]}"></label>`,'Save',v=>{
+  const name=v.name.trim();need(name,'Enter a name.');need(!owners().some(w=>w.id!==id&&w.name.toLowerCase()===name.toLowerCase()),'That name is already used.');return commit({[key]:{k:'owner',name,tag:v.tag.trim()||'Person',color:v.color}},'Person saved')})}
+function peopleCard(){return`<section class="card"><h2>People and colours</h2>${owners().map(o=>`<div class="row"><div>${dot(o.id)}</div><div class="acts">${btn('owneredit',o.id,'Edit')}${o.base?'':btn('ownerdel',o.id,'Delete')}</div></div>`).join('')}<div class="acts">${btn('ownernew','','+ Add person','primary')}</div><label class="check" style="margin-top:12px"><input type="checkbox" id="overdraft" ${data.prefs?.overdraft?'checked':''}> Allow balances to go below zero</label></section>`}
+document.addEventListener('change',e=>{if(e.target.id==='overdraft')commit({prefs:{k:'prefs',overdraft:e.target.checked}},'Setting saved');const r=e.target.dataset?.r;if(r){if(r==='from')rFrom=e.target.value;else rTo=e.target.value;render()}});
+document.addEventListener('toggle',e=>{const o=e.target.dataset?.owner;if(o)e.target.open?openOwners.add(o):openOwners.delete(o)},true);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const{act,id}=b.dataset;
+ try{if(act==='view')viewRec(id);else if(act==='acct')acctView(id);else if(act==='acctnew')acctForm(null,id);else if(act==='acctedit')acctForm(id);
+ else if(act==='archive'){need(Math.round(bal(x=>x===id)*100)===0&&!Object.entries(balances()).some(([k,v])=>k.startsWith(id+'|')&&v),'Move the money out before archiving this account.');const a=acct(id);close();commit({[id]:{...a,id:undefined,k:'acct',archived:true,open:a.open||{}}},'Account archived')}
+ else if(act==='unarchive')commit({[id]:{...data[id],archived:false}},'Account restored');
+ else if(act==='assignall')assignAll();else if(act==='repayloan')form('repay',null,{loan:id});
+ else if(act==='ownernew')ownerForm();else if(act==='owneredit')ownerForm(id);
+ else if(act==='ownerdel'){need(!legs().some(l=>l.owner===id)&&!accounts().some(a=>a.home===id),'This person still has records or accounts.');confirmBox('Delete person','Remove '+owner(id).name+'?','Delete',()=>commit({[id]:null},'Person deleted'))}
+ else if(act==='range'){range=id;render()}
+ else if(act==='reportcsv'){const[a,z]=bounds(),q=v=>{let s=String(v);if(/^[=+\-@\t\r]/.test(s)&&typeof v!=='number')s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
+  const rows=[['Report',a+' to '+z],['Owner','Item','Amount']];for(const o of owners().concat(NONE)){const r=ownerReport(o.id);for(const[k,v]of r.rows)rows.push([o.name,k,v]);for(const[c,v]of r.cat)rows.push([o.name,'Spent on '+c,v])}const l=myLoans();rows.push(['Loans','Borrowed',l.borrowed],['Loans','Repaid',l.repaid],['Loans','Outstanding',l.left]);
+  save('moneytrack-report.csv','﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n'),'text/csv')}
+ }catch(x){toast(typeof x==='string'?x:'Something went wrong.')}});
 
 function catForm(old){dialog(old?'Rename category':'Add category',field('name','Category name','text',old,'maxlength="30"'),'Save',v=>{
  const name=v.name.trim();need(name,'Enter a name.');need(![...cats().filter(c=>c!==old),...incomes(),'Udhar','Repayment'].some(c=>c.toLowerCase()===name.toLowerCase()),'That name is already used.');
@@ -208,13 +387,14 @@ function recat(ch,from,to){for(const[id,v]of Object.entries(data))if(v.cat===fro
 async function save(name,text,type){if(dl){try{await dl.save({filename:name,data:text});toast('File saved')}catch{toast('Download was cancelled.')}}
  else if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();toast('Download started')}else toast('Downloads are not available in this view.')}
 function csv(){const q=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
- return'﻿'+['Date,Type,Category,Description,Person,Amount,Money flow,Payment method,Notes',...moves().map(x=>[x.date,x.kind,x.cat,x.desc||x.title,x.person,x.amount].map(q).concat(x.flow,q(x.method),q(x.notes)).join(',')),
-  ...of('debt').filter(d=>d.off).map(d=>[d.offDate,'written off','Loss',d.desc,d.person,d.off].map(q).concat(0,q(''),q('')).join(','))].join('\r\n')}
+ return'﻿'+['Date,Type,Category,Title,Person,Amount,Money flow,Money owner,Account,Split details,Notes,ID',...moves().map(x=>[x.date,x.k==='move'?CLS[x.cls]:x.kind,x.cat,x.title,x.person,x.amount].map(q).concat(x.flow,[x.ownerText,x.acctText,x.k!=='move'&&x.parts.length>1?x.parts.map(p=>owner(p.owner).name+' '+p.amount).join('; '):'',x.notes,x.id].map(q)).join(',')),
+  ...of('debt').filter(d=>d.off).map(d=>[d.offDate,'written off','Loss',d.desc,d.person,d.off].map(q).concat(0,...Array(5).fill(q(''))).join(','))].join('\r\n')}
 function parseBackup(text){const j=JSON.parse(text);need(j&&j.app==='MoneyTrack'&&j.records&&typeof j.records==='object','Not a MoneyTrack backup.');
- const pos=n=>typeof n==='number'&&isFinite(n)&&n>0,str=s=>typeof s==='string';
- const ok={tx:v=>['income','expense','loss'].includes(v.type)&&pos(v.amount)&&validDate(v.date)&&str(v.cat),debt:v=>['lent','borrowed'].includes(v.dir)&&pos(v.amount)&&validDate(v.date)&&str(v.person)&&(!v.due||validDate(v.due))&&(!v.off||pos(v.off)),pay:v=>pos(v.amount)&&validDate(v.date)&&j.records[v.debt]?.k==='debt',budget:v=>pos(v.amount)&&str(v.cat),goal:v=>pos(v.target)&&typeof v.saved==='number'&&str(v.name),cats:v=>Array.isArray(v.list)&&v.list.every(str),incomes:v=>Array.isArray(v.list)&&v.list.every(str),methods:v=>Array.isArray(v.list)&&v.list.every(str),labels:v=>v.map&&Object.values(v.map).every(str)};
+ const pos=n=>typeof n==='number'&&isFinite(n)&&n>0,str=s=>typeof s==='string',leg=p=>p&&str(p.acct)&&/^[\w -]+$/.test(p.acct)&&str(p.owner)&&/^\w+$/.test(p.owner),parts=v=>!v.parts||Array.isArray(v.parts)&&v.parts.every(p=>leg(p)&&pos(p.amount))&&Math.round(sum(v.parts)*100)===Math.round(v.amount*100),list=v=>Array.isArray(v.list)&&v.list.every(str),color=c=>/^#[0-9a-f]{6}$/i.test(c);
+ const ok={tx:v=>['income','expense','loss'].includes(v.type)&&pos(v.amount)&&validDate(v.date)&&str(v.cat)&&parts(v),debt:v=>['lent','borrowed'].includes(v.dir)&&pos(v.amount)&&validDate(v.date)&&str(v.person)&&(!v.due||validDate(v.due))&&(!v.off||pos(v.off))&&parts(v),pay:v=>pos(v.amount)&&validDate(v.date)&&j.records[v.debt]?.k==='debt'&&parts(v),
+  move:v=>pos(v.amount)&&validDate(v.date)&&leg(v.from)&&leg(v.to)&&Object.hasOwn(CLS,v.cls)&&(v.cls!=='repay'||j.records[v.loan]?.cls==='loan'),acct:v=>str(v.name)&&Object.hasOwn(typeName,v.type)&&Object.values(v.open||{}).every(pos),owner:v=>str(v.name)&&color(v.color),file:v=>str(v.data)&&v.data.startsWith('data:image/jpeg;base64,'),log:v=>str(v.ref)&&str(v.action),prefs:()=>true,
+  budget:v=>pos(v.amount)&&str(v.cat),goal:v=>pos(v.target)&&typeof v.saved==='number'&&str(v.name),cats:list,incomes:list,methods:list,labels:v=>v.map&&Object.values(v.map).every(str)};
  for(const[id,v]of Object.entries(j.records))need(/^[\w-]{1,60}$/.test(id)&&v&&Object.hasOwn(ok,v.k)&&ok[v.k](v),'The backup has a damaged record.');return j.records}
-
 document.addEventListener('submit',async e=>{e.preventDefault();const run=ask,el=e.target,b=el.querySelector('.primary');if(!run||b.disabled)return;b.disabled=true;
  try{if(await run(Object.fromEntries(new FormData(el)))!==false){if(ask===run)close()}else b.disabled=false}catch(x){$('#err').textContent=typeof x==='string'?x:'Something went wrong.';b.disabled=false}});
 document.addEventListener('toggle',e=>{const g=e.target.dataset?.group;if(g&&e.target.open)openGroup=g},true);
@@ -231,17 +411,17 @@ document.addEventListener('click',e=>{if(e.target.classList.contains('veil'))ret
  else if(act==='settle'){const d=debts().find(a=>a.id===id);form('pay',null,{debt:id,amount:d.left})}
  else if(act==='off'){const d=debts().find(a=>a.id===id);confirmBox('Write off as loss',`Record ${money(d.left)} from ${d.person} as money you will not get back? Your balance does not change.`,'Write off',()=>commit({[id]:{...x,off:d.off+d.left,offDate:today()}},'Loss recorded'))}
  else if(act==='unoff')commit({[id]:{...x,off:0,offDate:''}},'Write off removed');
- else if(act==='del')confirmBox('Delete record',x.k==='debt'?'Delete this udhar and all its repayments?':'Delete this record? This cannot be undone.','Delete',()=>{const ch={[id]:null};if(x.k==='debt')for(const p of pays(id))ch[p.id]=null;return commit(ch,'Deleted')});
+ else if(act==='del')removeRec(id);
  else if(act==='rename')dialog('Change name',field('name','New name','text',L(id),'maxlength="40"'),'Save',v=>setName(id,v.name.trim()));
  else if(act==='resetnames')commit({labels:null},'Names reset');
  else if(act==='itemadd'||act==='itemedit'||act==='itemdel'){const[key,...rest]=id.split('|'),item=rest.join('|');if(act==='itemdel')confirmBox('Delete item',`Records using "${item}" will move to ${LISTS[key][2]}.`,'Delete',()=>setList(key,item,''));else itemForm(key,item)}
  else if(act==='catadd')catForm('');else if(act==='catedit')catForm(id);
  else if(act==='catdel')confirmBox('Delete category',`Records under "${id}" will move to ${OTHER}. Its budget is removed.`,'Delete',()=>{const ch={cats:{k:'cats',list:cats().filter(c=>c!==id)}};recat(ch,id,OTHER);return commit(ch,'Category deleted')});
- else if(act==='backup')save('moneytrack-backup.json',JSON.stringify({app:'MoneyTrack',version:1,records:data}),'application/json');
+ else if(act==='backup')save('moneytrack-backup.json',JSON.stringify({app:'MoneyTrack',version:2,records:data}),'application/json');
  else if(act==='csv')save('moneytrack-transactions.csv',csv(),'text/csv');
  else if(act==='wipe')dialog('Delete all data','<p>This permanently removes every record, budget, goal and custom category.</p>'+field('word','Type DELETE to confirm','text',''),'Delete everything',v=>{need(v.word.trim().toUpperCase()==='DELETE','Type DELETE to confirm.');const ch={};for(const k in data)ch[k]=null;return commit(ch,'All data deleted')})});
 
-function local(){try{localStorage.setItem('mt-probe','1');mode='local';data=JSON.parse(localStorage.getItem('moneytrack'))||{}}catch(e){mode=e instanceof SyntaxError?'error':'memory'}render()}
+function local(){try{localStorage.setItem('mt-probe','1');mode='local';const raw=localStorage.getItem('moneytrack');data=JSON.parse(raw)||{};if(raw&&!localStorage.getItem('moneytrack-before-ownership')&&!raw.includes('"parts"'))try{localStorage.setItem('moneytrack-before-ownership',raw)}catch{}}catch(e){mode=e instanceof SyntaxError?'error':'memory'}render()}
 document.documentElement.dataset.theme='dark';
 try{const t=localStorage.getItem('mt-look');document.documentElement.dataset.theme=t==='light'?'light':'dark'}catch{}
 addEventListener('storage',e=>{if(!col&&e.key==='moneytrack')local()});
