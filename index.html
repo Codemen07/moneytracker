@@ -1,8 +1,8 @@
-<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#041b1c"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><style>[hidden]{display:none!important}</style></head><body><title>MoneyTrack</title>
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08090b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><style>[hidden]{display:none!important}</style></head><body><title>MoneyTrack</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-:root{--bg:#f6f7ff;--card:#fff;--fg:#14201b;--mute:#5d6b65;--line:#e3e5f4;--green:#0b7a3b;--red:#c9342c;--soft:#eef0fb;--btn:#5b5bd6;--btnfg:#fff;--shadow:0 6px 22px rgba(20,50,35,.07)}
-:root[data-theme="dark"]{--bg:#041b1c;--card:rgba(255,255,255,.065);--fg:#effffc;--mute:#9cc4be;--line:rgba(170,255,238,.18);--green:#6ff0b8;--red:#ff9a90;--soft:rgba(190,255,242,.09);--btn:#43e0c6;--btnfg:#032320;--shadow:0 14px 34px rgba(0,10,10,.4);color-scheme:dark}
+:root{--bg:#f6f7ff;--card:#fff;--fg:#15161c;--mute:#5e6070;--line:#e3e5f4;--green:#2457d6;--red:#c9342c;--soft:#eef0fb;--btn:#5b5bd6;--btnfg:#fff;--shadow:0 6px 22px rgba(25,30,60,.08)}
+:root[data-theme="dark"]{--bg:#08090b;--card:rgba(255,255,255,.065);--fg:#f5f6fa;--mute:#a0a3ad;--line:rgba(255,255,255,.15);--green:#8fbfff;--red:#ff9a90;--soft:rgba(255,255,255,.08);--btn:#e9eaf0;--btnfg:#0a0b0e;--shadow:0 14px 34px rgba(0,0,0,.5);color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 14px;font-weight:600}
@@ -31,43 +31,39 @@ label{display:block;font-size:12px;color:var(--mute)}label>*{margin-top:4px;colo
 form{background:var(--card);width:100%;max-width:460px;max-height:92%;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:11px}
 #toast{position:fixed;left:16px;right:16px;top:calc(12px + env(safe-area-inset-top,0px));margin:auto;max-width:420px;background:var(--btn);color:var(--btnfg);border-radius:12px;padding:11px 16px;text-align:center;font-weight:600;z-index:30}
 .err{color:var(--red);font-weight:600}
-:root:not([data-theme="dark"]) .grid>.card:nth-child(8n+1){background:#e3f7ea}:root:not([data-theme="dark"]) .grid>.card:nth-child(8n+2){background:#ffe8e6}:root:not([data-theme="dark"]) .grid>.card:nth-child(8n+3){background:#e6efff}:root:not([data-theme="dark"]) .grid>.card:nth-child(8n+4){background:#f1e9ff}:root:not([data-theme="dark"]) .grid>.card:nth-child(8n+5){background:#fff3d9}:root:not([data-theme="dark"]) .grid>.card:nth-child(8n+6){background:#ffe9f3}:root:not([data-theme="dark"]) .grid>.card:nth-child(8n+7){background:#e0f6f6}:root:not([data-theme="dark"]) .grid>.card:nth-child(8n+8){background:#fdeee0}
+:root:not([data-theme="dark"]) .grid>.card:nth-child(8n+1){background:#e5ecff}:root:not([data-theme="dark"]) .grid>.card:nth-child(8n+2){background:#ffe8e6}:root:not([data-theme="dark"]) .grid>.card:nth-child(8n+3){background:#e6efff}:root:not([data-theme="dark"]) .grid>.card:nth-child(8n+4){background:#f1e9ff}:root:not([data-theme="dark"]) .grid>.card:nth-child(8n+5){background:#fff3d9}:root:not([data-theme="dark"]) .grid>.card:nth-child(8n+6){background:#ffe9f3}:root:not([data-theme="dark"]) .grid>.card:nth-child(8n+7){background:#e7ecfb}:root:not([data-theme="dark"]) .grid>.card:nth-child(8n+8){background:#fdeee0}
 :root:not([data-theme="dark"]) #view>.card:first-child{background:linear-gradient(135deg,#dff3ff,#ece6ff)}
-:root:not([data-theme="dark"]) .quick button:nth-child(1){background:#d5f2e0}:root:not([data-theme="dark"]) .quick button:nth-child(2){background:#ffdeda}:root:not([data-theme="dark"]) .quick button:nth-child(3){background:#e9deff}:root:not([data-theme="dark"]) .quick button:nth-child(4){background:#d9e8ff}
+:root:not([data-theme="dark"]) .quick button:nth-child(1){background:#dbe6ff}:root:not([data-theme="dark"]) .quick button:nth-child(2){background:#ffdeda}:root:not([data-theme="dark"]) .quick button:nth-child(3){background:#e9deff}:root:not([data-theme="dark"]) .quick button:nth-child(4){background:#d9e8ff}
 :root:not([data-theme="dark"]) nav button.on{color:#5b5bd6;background:#eeedff;border-radius:12px}
-:root[data-theme="dark"] body{background:radial-gradient(600px 420px at 85% 0,#0f5c55,transparent 70%),radial-gradient(520px 460px at 0 60%,#17463f,transparent 70%),#041b1c;background-attachment:fixed;min-height:100vh}
+:root[data-theme="dark"] body{background:radial-gradient(600px 420px at 85% 0,#262833,transparent 70%),radial-gradient(520px 460px at 0 60%,#191b22,transparent 70%),#08090b;background-attachment:fixed;min-height:100vh}
 :root[data-theme="dark"] .card{border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-:root[data-theme="dark"] form{background:#0b2d2d}:root[data-theme="dark"] option{background:#0b2d2d}
-:root[data-theme="dark"] .bar i,:root[data-theme="dark"] .pair i{background:linear-gradient(#7ff5e0,#1f9c8a)}:root[data-theme="dark"] .pair i.in{background:linear-gradient(#c4f5dd,#4cbb8a)}
+:root[data-theme="dark"] form{background:#15161b}:root[data-theme="dark"] option{background:#15161b}
+:root[data-theme="dark"] .bar i,:root[data-theme="dark"] .pair i{background:linear-gradient(#a9ccff,#3d6fd0)}:root[data-theme="dark"] .pair i.in{background:linear-gradient(#d6dcff,#7a83c8)}
 summary{cursor:pointer;font-weight:700;padding:10px 0}
 
 /* liquid glass */
 .card,.quick button{border:1px solid var(--line);background-image:linear-gradient(155deg,rgba(255,255,255,.16),rgba(255,255,255,0) 45%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),var(--shadow);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5)}
 .card{border-radius:24px}.quick button{border-radius:99px;padding:12px}
-nav,.app nav{position:fixed;top:auto;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:520px;margin:0 auto;display:flex;padding:6px;border-radius:99px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04)),color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 16px 36px rgba(0,15,15,.35)}
+nav,.app nav{position:fixed;top:auto;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:520px;margin:0 auto;display:flex;padding:6px;border-radius:99px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04)),color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 16px 36px rgba(0,0,6,.35)}
 nav button,.app nav button{position:relative;z-index:1;flex:1 1 0;flex-direction:column;gap:2px;padding:7px 0;font-size:9px;letter-spacing:-.25px;color:var(--mute);border:0;background:none}
 nav button.on,.app nav button.on{color:var(--fg);background:none}
 nav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lens{position:absolute;z-index:0;top:5px;bottom:5px;left:6px;width:calc((100% - 12px)/6);transform:translateX(calc(var(--n,0)*100%));transition:transform .45s cubic-bezier(.3,1.4,.5,1);border-radius:99px;border:1px solid rgba(100,240,215,.55);background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(67,224,198,.16));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 18px rgba(67,224,198,.3)}
+.lens{position:absolute;z-index:0;top:5px;bottom:5px;left:6px;width:calc((100% - 12px)/6);transform:translateX(calc(var(--n,0)*100%));transition:transform .45s cubic-bezier(.3,1.4,.5,1);border-radius:99px;border:1px solid rgba(255,255,255,.4);background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,.1));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 18px rgba(180,200,255,.25)}
 .app{padding-bottom:110px}
 @media(prefers-reduced-motion:reduce){.lens{transition:none}}
 
-/* live colour border */
-@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@property --ang{syntax:"<angle>";initial-value:300deg;inherits:false}
+@keyframes spin{to{--ang:660deg}}
 #view>.card:first-child{position:relative;isolation:isolate}
-#view>.card:first-child::before,#view>.card:first-child::after,nav::before,nav::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;background:conic-gradient(from var(--ang),#3186ff,#ff4a3d,#ffd21f,#22c55e,#3186ff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:spin 5s linear infinite}
-#view>.card:first-child::after,nav::after{inset:-4px;padding:6px;filter:blur(8px);opacity:.75}
-@keyframes spin{to{--ang:360deg}}
-@media(prefers-reduced-motion:reduce){#view>.card:first-child::before,#view>.card:first-child::after,nav::before,nav::after{animation:none}}
 
 /* ownership: frosted tiles in each person's colour */
 .owner,.oc{border-color:color-mix(in srgb,var(--o) 45%,transparent)!important;background-color:color-mix(in srgb,var(--o) 11%,var(--card))!important}
 .oh{display:flex;justify-content:space-between;align-items:center;gap:8px}.oh b{font-size:17px}.oc>small{display:block}
 .owner summary{list-style:none;padding:0;display:block}.owner summary::-webkit-details-marker{display:none}
-.chip{display:inline-block;font-size:11px;font-weight:600;border-radius:99px;padding:2px 10px;margin:3px 4px 0 0;background:color-mix(in srgb,var(--o,#8aa) 24%,transparent);color:color-mix(in srgb,var(--o,#8aa) 55%,var(--fg))}
+.chip{display:inline-block;font-size:11px;font-weight:600;border-radius:99px;padding:2px 10px;margin:3px 4px 0 0;background:color-mix(in srgb,var(--o,#99a) 24%,transparent);color:color-mix(in srgb,var(--o,#99a) 55%,var(--fg))}
 .line{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:11px 0}.line:last-of-type{border-bottom:0}
 .mid{flex:1;min-width:0;display:flex;flex-direction:column;overflow-wrap:anywhere;font-weight:400}.mid>b{font-size:15px}
-.tile{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:var(--o);background:linear-gradient(155deg,rgba(255,255,255,.22),rgba(255,255,255,.03)),color-mix(in srgb,var(--o) 26%,#0b2022);border:1px solid color-mix(in srgb,var(--o) 45%,rgba(255,255,255,.3));box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.tile{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:var(--o);background:linear-gradient(155deg,rgba(255,255,255,.22),rgba(255,255,255,.03)),color-mix(in srgb,var(--o) 26%,#15161b);border:1px solid color-mix(in srgb,var(--o) 45%,rgba(255,255,255,.3));box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 .tile .i{width:23px;height:23px}
 .leg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.leg label:nth-child(3){grid-column:1/-1}
 .check{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--fg)}.check input{width:auto;margin:0}
@@ -75,16 +71,14 @@ nav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-spac
 .lens{width:calc((100% - 12px)/6)}
 
 /* ===== themes ===== */
-:root[data-theme="dark"][data-skin="obsidian"]{--bg:#0a0a0b;--fg:#f5f5f7;--mute:#9a9aa2;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.11);--btn:#e9e9ee;--btnfg:#0a0a0b;--sheet:#161618}
-:root[data-theme="dark"][data-skin="obsidian"] body{background:radial-gradient(500px 380px at 50% -10%,#24242a,transparent 70%),#0a0a0b;background-attachment:fixed}
-:root[data-theme="dark"][data-skin="teal"]{--bg:#213a41;--fg:#fff;--mute:#b3c6ca;--card:rgba(255,255,255,.10);--line:rgba(220,245,250,.20);--btn:#cfe6e8;--btnfg:#12282e;--sheet:#294850}
-:root[data-theme="dark"][data-skin="teal"] body{background:linear-gradient(125deg,transparent 25%,rgba(10,30,36,.7) 38%,transparent 50%,transparent 66%,rgba(120,170,180,.22) 76%,transparent 88%),#213a41;background-attachment:fixed}
+:root[data-theme="dark"][data-skin="teal"]{--bg:#2a3040;--fg:#fff;--mute:#b9bfd0;--card:rgba(255,255,255,.10);--line:rgba(230,235,255,.20);--btn:#d9deee;--btnfg:#161b2a;--sheet:#333a4e}
+:root[data-theme="dark"][data-skin="teal"] body{background:linear-gradient(125deg,transparent 25%,rgba(14,18,32,.7) 38%,transparent 50%,transparent 66%,rgba(140,155,200,.22) 76%,transparent 88%),#2a3040;background-attachment:fixed}
 :root[data-theme="dark"][data-skin="aurora"]{--bg:#0f1638;--fg:#fff;--mute:#c5cbee;--card:rgba(255,255,255,.10);--line:rgba(255,255,255,.22);--btn:#fff;--btnfg:#1a1f4a;--sheet:#1b2152}
 :root[data-theme="dark"][data-skin="aurora"] body{background:radial-gradient(360px 300px at 0 45%,rgba(255,138,76,.55),transparent 70%),radial-gradient(420px 360px at 55% 70%,rgba(214,64,214,.50),transparent 70%),radial-gradient(420px 340px at 100% 40%,rgba(40,180,255,.55),transparent 70%),radial-gradient(500px 300px at 50% 0,#33408c,transparent 70%),#0f1638;background-attachment:fixed}
 :root[data-theme="light"][data-skin="pearl"]{--bg:#e4e4e6;--fg:#111214;--mute:#5c5e66;--card:rgba(255,255,255,.72);--line:rgba(255,255,255,.95);--btn:#17181b;--btnfg:#fff;--sheet:#f6f6f7}
 :root[data-theme="light"][data-skin="pearl"] body{background:radial-gradient(500px 400px at 50% 0,#f4f4f5,transparent 75%),#e4e4e6;background-attachment:fixed}
-:root[data-theme="light"][data-skin="mist"]{--bg:#b5c9cb;--fg:#10272b;--mute:#3d575c;--card:rgba(255,255,255,.30);--line:rgba(255,255,255,.75);--btn:#10343a;--btnfg:#fff;--sheet:#cfdee0}
-:root[data-theme="light"][data-skin="mist"] body{background:radial-gradient(500px 420px at 80% 10%,#cbdcdd,transparent 70%),#b5c9cb;background-attachment:fixed}
+:root[data-theme="light"][data-skin="mist"]{--bg:#bfc4d4;--fg:#151a2c;--mute:#454c65;--card:rgba(255,255,255,.30);--line:rgba(255,255,255,.75);--btn:#222a48;--btnfg:#fff;--sheet:#d5d9e6}
+:root[data-theme="light"][data-skin="mist"] body{background:radial-gradient(500px 420px at 80% 10%,#d3d7e5,transparent 70%),#bfc4d4;background-attachment:fixed}
 :root[data-theme="light"][data-skin="pearl"] #view .grid>.card,:root[data-theme="light"][data-skin="mist"] #view .grid>.card,:root[data-theme="light"][data-skin="pearl"] #view>.card:first-child,:root[data-theme="light"][data-skin="mist"] #view>.card:first-child,:root[data-theme="light"][data-skin="pearl"] .quick button,:root[data-theme="light"][data-skin="mist"] .quick button{background:var(--card)}
 form,:root[data-theme="dark"] form,:root[data-theme="dark"] option{background:var(--sheet,var(--card))}:root[data-theme="light"] body{min-height:100vh}
 
@@ -105,7 +99,7 @@ button:active{transform:scale(.95);filter:brightness(1.08);transition-duration:.
 :root[data-theme="dark"] .quick{gap:14px}
 
 /* dark home / active tab: prism ring */
-:root[data-theme="dark"] .lens{border:2px solid transparent;background:linear-gradient(rgba(62,64,72,.92),rgba(36,38,44,.92)) padding-box,conic-gradient(from var(--ang),#fff,#4aa8ff,#1b1d3a,#ff7a2f,#ffe27a,#fff,#3ad6ff,#2a1b4a,#ff4f6d,#ffb04a,#fff) border-box;box-shadow:0 -4px 16px rgba(120,190,255,.45),0 5px 16px rgba(255,150,80,.40);animation:spin 6s linear infinite}
+:root[data-theme="dark"] .lens{border:2px solid transparent;background:linear-gradient(rgba(62,64,72,.92),rgba(36,38,44,.92)) padding-box,conic-gradient(from var(--ang),#fff,#4aa8ff,#1b1d3a,#ff7a2f,#ffe27a,#fff,#3aa8ff,#2a1b4a,#ff4f6d,#ffb04a,#fff) border-box;box-shadow:0 -4px 16px rgba(120,190,255,.45),0 5px 16px rgba(255,150,80,.40);animation:none}
 
 /* light bar and buttons: soft white capsule with a raised disc */
 :root[data-theme="light"] nav,:root[data-theme="light"] .app nav{background:rgba(244,244,245,.86);border:1px solid #fff;box-shadow:inset 0 1px 0 #fff,0 18px 34px rgba(30,35,45,.20)}
@@ -114,18 +108,25 @@ button:active{transform:scale(.95);filter:brightness(1.08);transition-duration:.
 :root[data-theme="light"] .quick button,:root[data-theme="light"] header button{border:1px solid #fff;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(40,50,70,.07),0 8px 18px rgba(30,40,60,.13)}
 
 /* save button: green glass */
-.primary,:root[data-theme="dark"] .primary{background:linear-gradient(180deg,#c3d3bd,#cfe2c7);color:#0c3314;border:1px solid #2f6a39;border-radius:99px;font-weight:700;padding:13px 22px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),inset 0 -4px 6px rgba(190,255,190,.85),0 8px 18px rgba(30,80,40,.22)}
+.primary,:root[data-theme="dark"] .primary{background:linear-gradient(180deg,#d9dbe3,#eceef4);color:#14161d;border:1px solid #7d8294;border-radius:99px;font-weight:700;padding:13px 22px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.65),inset 0 -4px 6px rgba(255,255,255,.95),0 8px 18px rgba(10,15,35,.28)}
 .chips button{border-radius:99px}.chips button.on:not(.primary){border-radius:99px}
 
-/* liquid + button that splits into a pill */
-#fab{position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;gap:10px;align-items:center;flex-direction:row-reverse}
-#fab button,#fabMenu{border:1px solid rgba(255,255,255,.6);background:linear-gradient(150deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 55%,rgba(255,255,255,.2)),color-mix(in srgb,var(--bg) 45%,transparent);backdrop-filter:blur(14px) saturate(1.8);-webkit-backdrop-filter:blur(14px) saturate(1.8);box-shadow:inset 2px 2px 3px rgba(255,255,255,.65),inset -2px -3px 6px rgba(0,0,0,.14),0 12px 24px rgba(0,15,20,.28);color:var(--fg);border-radius:99px}
-#fabMain{width:54px;height:54px;padding:0;font-size:28px;font-weight:400;line-height:1}#fabMain span{display:block;transition:transform .45s cubic-bezier(.34,1.6,.5,1)}#fab.open #fabMain span{transform:rotate(135deg)}
-#fabMenu{display:flex;padding:4px;transform-origin:right center;transform:translateX(34px) scale(.25,.7);opacity:0;visibility:hidden;transition:transform .5s cubic-bezier(.34,1.5,.5,1),opacity .25s,visibility .5s}
-#fab.open #fabMenu{transform:none;opacity:1;visibility:visible}
-#fab #fabMenu button{border:0;background:none;box-shadow:none;backdrop-filter:none;padding:11px 14px;font-size:13px}
+/* liquid + button: one drop splits into a round + and a pill */
+#fab{position:fixed;right:16px;bottom:calc(98px + env(safe-area-inset-bottom,0px));z-index:6;width:54px;height:54px;--pill:222px;--split:cubic-bezier(.62,-.12,.25,1.18)}
+#fabMain,#fabMenu{position:absolute;top:0;right:0;height:54px;border-radius:99px;border:1px solid rgba(255,255,255,.55);background:radial-gradient(120% 90% at 22% 8%,rgba(255,255,255,.55),transparent 42%),linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.04) 55%,rgba(255,255,255,.24)),color-mix(in srgb,var(--bg) 48%,transparent);backdrop-filter:blur(14px) saturate(1.8);-webkit-backdrop-filter:blur(14px) saturate(1.8);box-shadow:inset 3px 3px 4px -1px rgba(255,255,255,.9),inset -3px -3px 5px -1px rgba(255,255,255,.55),inset 0 -8px 14px rgba(0,20,30,.16),0 14px 26px rgba(0,0,10,.30);color:var(--fg)}
+#fab #fabMain{width:54px;padding:0;font-size:30px;font-weight:400;line-height:1;transition:transform .62s var(--split)}
+#fabMain span{display:block;transition:transform .5s cubic-bezier(.34,1.6,.5,1)}#fab.open #fabMain span{transform:rotate(135deg)}
+#fab.open #fabMain{transform:translateX(calc(-1 * var(--pill) - 14px))}
+#fabMenu{width:var(--pill);display:flex;padding:4px;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+#fab.open #fabMenu{visibility:visible;opacity:1;transition:opacity .25s .42s,visibility 0s}
+#fab #fabMenu button{flex:1;border:0;background:none;box-shadow:none;color:inherit;padding:0;font-size:13px;font-weight:600;border-radius:99px}
+.goo{position:absolute;right:-30px;top:-30px;width:360px;height:114px;filter:url(#goo);opacity:0;pointer-events:none}
+.goo i{position:absolute;right:30px;top:30px;width:54px;height:54px;border-radius:99px;background:color-mix(in srgb,#fff 42%,var(--bg));transition:transform .62s var(--split),width .62s var(--split)}
+#fab.open .goo i:first-child{transform:translateX(calc(-1 * var(--pill) - 14px))}#fab.open .goo i:last-child{width:var(--pill)}
+#fab.moving .goo{opacity:.92}
+#fab.moving #fabMain,#fab.moving #fabMenu{background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 .app{padding-bottom:170px}
-.swatches{display:grid;grid-template-columns:1fr 1fr;gap:10px}.swatches button{text-align:left;padding:8px;border-radius:18px}.swatches i{display:block;height:52px;border-radius:12px;margin-bottom:6px;border:1px solid rgba(255,255,255,.5)}.swatches button.on{outline:3px solid #35c759}
+.swatches{display:grid;grid-template-columns:1fr 1fr;gap:10px}.swatches button{text-align:left;padding:8px;border-radius:18px}.swatches i{display:block;height:52px;border-radius:12px;margin-bottom:6px;border:1px solid rgba(255,255,255,.5)}.swatches button.on{outline:3px solid #4d8dff}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* smoothness: hold the moving borders still while the page scrolls */
@@ -133,7 +134,134 @@ html.scrolling *,html.scrolling *::before,html.scrolling *::after{animation-play
 .app[hidden]~#fab{display:none}
 
 /* solid pop-ups */
-:root[data-theme="dark"]{--sheet:#0b2d2d}:root[data-theme="light"]{--sheet:#fff}
+:root[data-theme="dark"]{--sheet:#15161b}:root[data-theme="light"]{--sheet:#fff}
+/* ===== closer to the reference pictures ===== */
+.orb{display:none}
+nav [data-page=home] svg{fill:currentColor}
+
+/* dark themes: shinier chrome edge */
+:root[data-theme="dark"] .quick button,:root[data-theme="dark"] header button{border:2px solid transparent;background:radial-gradient(60% 55% at 50% 0,rgba(255,255,255,.17),transparent) padding-box,linear-gradient(#202124,#08090a) padding-box,radial-gradient(34% 90% at 7% 8%,#ffb35c,transparent 60%) border-box,radial-gradient(34% 90% at 94% 94%,#4d9bff,transparent 60%) border-box,linear-gradient(112deg,#fff 0,#fff 9%,#8d919e 17%,#26282e 30%,#3a3d45 48%,#26282e 66%,#a4a8b6 80%,#fff 90%,#fff 100%) border-box;box-shadow:0 0 0 4px #050506,0 0 0 5px rgba(255,255,255,.10),0 10px 22px rgba(0,0,0,.55),inset 0 1px 1px rgba(255,255,255,.35),inset 0 -2px 3px rgba(255,255,255,.14),inset 0 0 12px rgba(0,0,0,.8);text-shadow:0 1px 2px #000}
+
+/* dark themes: glowing rainbow ring around the active button */
+:root[data-theme="dark"] .lens{border:0;background:none;box-shadow:none;animation:none}
+:root[data-theme="dark"] .lens::before,:root[data-theme="dark"] .lens::after{content:"";position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;border:3px solid transparent;background:radial-gradient(circle at 50% 30%,#4b4e58,#1b1d23 75%) padding-box,conic-gradient(from var(--ang),#fff,#fff 4%,#38c8ff 11%,#2b49ff 20%,#171826 30%,#ff5a36 40%,#ffd24a 47%,#fff 52%,#7a6bff 58%,#1e2a44 68%,#b04bff 78%,#ff4f7b 85%,#ffb04a 92%,#fff) border-box;box-shadow:inset 0 2px 3px rgba(255,255,255,.35),inset 0 -3px 6px rgba(0,0,0,.5);animation:none}
+:root[data-theme="dark"] .lens::before{background:conic-gradient(from var(--ang),#fff,#38c8ff 12%,#2b49ff 20%,transparent 30%,#ff5a36 40%,#ffd24a 47%,#fff 52%,#7a6bff 58%,transparent 68%,#b04bff 78%,#ff4f7b 85%,#ffb04a 92%,#fff);border:0;filter:blur(10px);box-shadow:none;transform:scale(1.14);opacity:.95}
+:root[data-theme="dark"] nav button.on{justify-content:center}:root[data-theme="dark"] nav button.on span{display:none}
+:root[data-theme="dark"] nav button.on svg.i{width:27px;height:27px;color:#f4f5f8;filter:drop-shadow(0 2px 3px rgba(0,0,0,.7))}
+:root[data-theme="dark"] nav{min-height:58px}
+
+/* aurora: clear glass bar over a colour glow, with a round lens */
+:root[data-skin="aurora"] body[data-view=home] #view>.card:first-child{border-radius:60px;padding:22px 96px 22px 30px;background:radial-gradient(60% 90% at 30% 95%,rgba(255,150,70,.95),transparent 70%),radial-gradient(55% 90% at 58% 80%,rgba(240,80,200,.85),transparent 70%),radial-gradient(60% 100% at 92% 40%,rgba(60,170,255,.8),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.22),rgba(40,60,130,.35));box-shadow:inset 0 3px 3px -1px rgba(255,255,255,.85),inset 0 -3px 4px -1px rgba(255,255,255,.75),inset 0 0 22px rgba(255,255,255,.2),0 18px 36px rgba(10,10,50,.5)}
+:root[data-skin="aurora"] body[data-view=home] #view>.card:first-child small{color:#fff}
+:root[data-skin="aurora"] .orb{display:grid;place-items:center;position:absolute;right:18px;top:50%;margin-top:-33px;width:66px;height:66px;border-radius:50%;font:600 26px/1 system-ui;font-style:normal;color:#fff;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.65),transparent 38%),linear-gradient(160deg,rgba(255,255,255,.24),rgba(90,140,255,.22));box-shadow:inset 2px 2px 3px rgba(255,255,255,.9),inset -2px -2px 4px rgba(255,255,255,.6),inset 0 0 14px rgba(40,60,160,.4),0 8px 18px rgba(10,10,60,.4)}
+
+/* teal: banking layout with a card row and square glass actions */
+:root[data-skin="teal"] body[data-view=home] #view{display:flex;flex-direction:column}
+:root[data-skin="teal"] body[data-view=home] #view>*{flex-shrink:0}
+:root[data-skin="teal"] body[data-view=home] #view>.card:first-child{order:-3}
+:root[data-skin="teal"] body[data-view=home] #view>.quick+.wide{order:-2;display:flex;overflow-x:auto;gap:10px;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+:root[data-skin="teal"] body[data-view=home] #view>.quick+.wide>.oc{flex:0 0 74%;max-width:300px;scroll-snap-align:start;background:linear-gradient(135deg,color-mix(in srgb,var(--o) 34%,#737d99),color-mix(in srgb,var(--o) 16%,#3d465f))!important}
+:root[data-skin="teal"] body[data-view=home] #view>.quick+.wide>.oc small,:root[data-skin="teal"] body[data-view=home] #view>.quick+.wide>.oc .chip{color:#fff}
+:root[data-skin="teal"] body[data-view=home] .quick{order:-1;grid-template-columns:repeat(3,1fr);gap:14px 10px}
+:root[data-theme="dark"][data-skin="teal"] body[data-view=home] .quick button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;padding:0;border:0;border-radius:18px;background:none;box-shadow:none;font-size:11px;font-weight:500;line-height:1.25;text-shadow:none}
+:root[data-skin="teal"] body[data-view=home] .quick button::before{content:"";width:100%;height:54px;border-radius:18px;border:1px solid rgba(255,255,255,.22);box-sizing:border-box;background:var(--ic) center/22px no-repeat,linear-gradient(170deg,rgba(255,255,255,.22),rgba(255,255,255,.08));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 16px rgba(5,10,30,.28)}
+:root[data-skin="teal"] .quick button:nth-child(1){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 8v8M8 12h8'/%3E%3C/svg%3E")}
+:root[data-skin="teal"] .quick button:nth-child(2){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12h8'/%3E%3C/svg%3E")}
+:root[data-skin="teal"] .quick button:nth-child(3){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h15l-4-4M20 16H5l4 4'/%3E%3C/svg%3E")}
+:root[data-skin="teal"] .quick button:nth-child(4){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v13M6 11l6 6 6-6M5 21h14'/%3E%3C/svg%3E")}
+:root[data-skin="teal"] .quick button:nth-child(5){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='4'/%3E%3Cpath d='M2 21a7 7 0 0 1 14 0M17 8h6M20 5v6'/%3E%3C/svg%3E")}
+:root[data-skin="teal"] .quick button:nth-child(6){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12a8 8 0 1 0 3-6L4 8M4 3v5h5'/%3E%3C/svg%3E")}
+#pay,#payboxes{display:flex;flex-direction:column;gap:8px}#pay[hidden]{display:none}
+.paybox{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px;align-items:end}.paybox>small{padding-bottom:12px}
+/* ===== Theme 1: Black Glass ===== */
+:root[data-theme="dark"][data-skin="obsidian"]{--bg:#050506;--fg:#f5f6f8;--mute:#9b9da6;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.12);--btn:#e9eaf0;--btnfg:#0a0a0c;--sheet:#121316}
+:root[data-theme="dark"][data-skin="obsidian"] body{background:radial-gradient(520px 340px at 50% -8%,#2a2b31,transparent 72%),radial-gradient(420px 420px at 100% 75%,#141519,transparent 70%),#050506;background-attachment:fixed}
+:root[data-skin="obsidian"] .card{background:linear-gradient(165deg,rgba(255,255,255,.10),rgba(255,255,255,.025) 42%,rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.11);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.07),0 14px 28px rgba(0,0,0,.6)}
+:root[data-skin="obsidian"] .owner,:root[data-skin="obsidian"] .oc{background:linear-gradient(165deg,color-mix(in srgb,var(--o) 15%,rgba(255,255,255,.07)),rgba(255,255,255,.025) 55%)!important}
+/* black pill with a chrome knob */
+:root[data-theme="dark"][data-skin="obsidian"] .quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}
+:root[data-theme="dark"][data-skin="obsidian"] .quick button{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:56px;padding:5px 5px 5px 13px;text-align:left;font-size:12.5px;line-height:1.2}
+:root[data-theme="dark"][data-skin="obsidian"] .quick button::after{content:"→";flex:none;width:42px;height:40px;border-radius:99px;display:grid;place-items:center;font-size:19px;font-weight:400;color:#b9bbc4;border:2px solid transparent;background:linear-gradient(#222327,#0c0d0f) padding-box,radial-gradient(50% 80% at 8% 12%,#ffb35c,transparent 60%) border-box,radial-gradient(50% 80% at 92% 90%,#5aa2ff,transparent 60%) border-box,linear-gradient(125deg,#fff,#c9ccd6 14%,#2b2d33 36%,#2b2d33 62%,#d4d7e0 84%,#fff) border-box;box-shadow:inset 0 1px 1px rgba(255,255,255,.35),0 3px 8px rgba(0,0,0,.7)}
+/* menu: dark glass capsule with a double rim */
+:root[data-theme="dark"][data-skin="obsidian"] nav{background:linear-gradient(180deg,#1d1e22,#0b0c0e);border:1px solid rgba(255,255,255,.17);box-shadow:0 0 0 5px rgba(28,29,34,.92),0 0 0 6px rgba(255,255,255,.10),inset 0 1px 0 rgba(255,255,255,.18),0 20px 34px rgba(0,0,0,.75)}
+:root[data-theme="dark"][data-skin="obsidian"] .lens::before,:root[data-theme="dark"][data-skin="obsidian"] .lens::after{width:52px;height:52px;margin:-26px 0 0 -26px}
+
+/* ===== Theme 2: White Glass ===== */
+:root[data-theme="light"][data-skin="pearl"]{--bg:#e6e7ea;--fg:#101114;--mute:#5a5d67;--card:rgba(255,255,255,.78);--line:#d9dbe0;--soft:#eceef1;--btn:#17181c;--btnfg:#fff;--sheet:#f7f7f9}
+:root[data-theme="light"][data-skin="pearl"] body{background:radial-gradient(520px 380px at 50% -5%,#fbfbfc,transparent 75%),radial-gradient(420px 420px at 100% 80%,#eef0f5,transparent 70%),#e6e7ea;background-attachment:fixed}
+:root[data-theme="light"][data-skin="pearl"] .card{background:linear-gradient(180deg,#fdfdfe,#f0f1f4);border:1px solid #fff;border-radius:28px;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(40,45,65,.05),0 14px 28px rgba(35,40,60,.13)}
+:root[data-theme="light"][data-skin="pearl"] .owner,:root[data-theme="light"][data-skin="pearl"] .oc{background:linear-gradient(180deg,color-mix(in srgb,var(--o) 7%,#fff),color-mix(in srgb,var(--o) 15%,#f3f4f6))!important;border-color:#fff!important}
+/* white capsule buttons with a raised round disc */
+:root[data-theme="light"][data-skin="pearl"] .quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+:root[data-theme="light"][data-skin="pearl"] .quick button{display:flex;align-items:center;gap:9px;min-height:60px;padding:6px 10px 6px 6px;text-align:left;font-size:12.5px;line-height:1.2;color:#101114;background:linear-gradient(180deg,#fdfdfe,#eff0f2);border:1px solid #fff;border-radius:99px;box-shadow:inset 0 1px 0 #fff,0 12px 22px rgba(35,40,60,.14),0 2px 5px rgba(35,40,60,.07)}
+:root[data-theme="light"][data-skin="pearl"] .quick button::before{content:"";flex:none;width:46px;height:46px;box-sizing:border-box;border-radius:50%;border:3px solid transparent;background:var(--ic) center/20px no-repeat padding-box,linear-gradient(#dfe0e4,#d6d8dd) padding-box,linear-gradient(160deg,#c2c6d0,#fbfbfd) border-box;box-shadow:inset 0 1px 2px rgba(255,255,255,.9),0 4px 9px rgba(25,30,45,.17)}
+:root[data-theme="light"][data-skin="pearl"] header button{background:linear-gradient(180deg,#fff,#eef0f2);padding-inline:16px;border-radius:99px}
+/* menu: white capsule, raised disc on the open page */
+:root[data-theme="light"][data-skin="pearl"] nav{min-height:64px;background:rgba(246,246,248,.95);border:1px solid #fff;box-shadow:inset 0 1px 0 #fff,0 20px 36px rgba(30,35,55,.22),0 3px 8px rgba(30,35,55,.08)}
+:root[data-theme="light"][data-skin="pearl"] .lens{border:0;background:none;box-shadow:none}
+:root[data-theme="light"][data-skin="pearl"] .lens::before{content:"";position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;box-sizing:border-box;border-radius:50%;border:4px solid transparent;background:linear-gradient(#dcdde1,#d4d6db) padding-box,linear-gradient(160deg,#bfc3cd,#fbfbfd) border-box;box-shadow:inset 0 1px 2px rgba(255,255,255,.9),0 6px 12px rgba(20,25,40,.2)}
+:root[data-theme="light"][data-skin="pearl"] nav button{justify-content:center;color:#4a4d57}:root[data-theme="light"][data-skin="pearl"] nav button.on span{display:none}:root[data-theme="light"][data-skin="pearl"] nav button.on svg.i{width:26px;height:26px;color:#0b0b0e}
+/* glass pill for Save */
+:root[data-theme="light"][data-skin="pearl"] .primary{background:linear-gradient(180deg,#c9d2e6,#d9e0f0);color:#111c3a;border:1px solid #53648f;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6),inset 0 -5px 7px rgba(215,228,255,.95),0 9px 18px rgba(40,55,100,.22)}
+:root[data-theme="light"][data-skin="pearl"] form>button:not(.primary){border-radius:99px;background:#eceef1;border:1px solid #fff;box-shadow:0 4px 10px rgba(35,40,60,.10)}
+:root[data-theme="light"][data-skin="pearl"] input,:root[data-theme="light"][data-skin="pearl"] select{border-radius:16px}:root[data-theme="light"][data-skin="pearl"] input[type=checkbox]{border-radius:4px}
+:root[data-theme="light"][data-skin="pearl"] .quick button[data-id=income]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317181c' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E")}
+:root[data-theme="light"][data-skin="pearl"] .quick button[data-id=expense]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317181c' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E")}
+:root[data-theme="light"][data-skin="pearl"] .quick button[data-id=move]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317181c' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h15l-4-4M20 16H5l4 4'/%3E%3C/svg%3E")}
+:root[data-theme="light"][data-skin="pearl"] .quick button[data-id=receive]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317181c' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v13M6 11l6 6 6-6M5 21h14'/%3E%3C/svg%3E")}
+:root[data-theme="light"][data-skin="pearl"] .quick button[data-id=lent]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317181c' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 8h6M20 5v6'/%3E%3C/svg%3E")}
+:root[data-theme="light"][data-skin="pearl"] .quick button[data-id=pay]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317181c' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12a8 8 0 1 0 3-6L4 8M4 3v5h5'/%3E%3C/svg%3E")}
+:root[data-theme="light"][data-skin="pearl"] .tile{background:linear-gradient(160deg,#fff,color-mix(in srgb,var(--o) 20%,#eef0f4));border-color:#fff;color:color-mix(in srgb,var(--o) 55%,#101114);box-shadow:inset 0 1px 0 #fff,0 4px 9px rgba(25,30,45,.15)}
+
+/* ===== Theme 3: Glow Glass ===== */
+:root[data-theme="dark"][data-skin="aurora"]{--bg:#3d5683;--fg:#fff;--mute:#e3e9f8;--card:rgba(255,255,255,.10);--line:rgba(255,255,255,.28);--soft:rgba(255,255,255,.14);--sheet:#2f4270}
+:root[data-theme="dark"][data-skin="aurora"] body{background:radial-gradient(circle at 8% 24%,rgba(246,190,226,.80) 0,rgba(206,140,214,.50) 90px,transparent 150px),radial-gradient(circle at 96% 55%,rgba(150,130,240,.75) 0,rgba(110,100,200,.35) 120px,transparent 190px),radial-gradient(circle at 20% 100%,rgba(214,120,200,.65),transparent 260px),linear-gradient(180deg,#5473a4,#3d5683 45%,#27365f);background-attachment:fixed}
+/* clear glass: bright rim top and bottom */
+:root[data-theme="dark"][data-skin="aurora"] .card,:root[data-theme="dark"][data-skin="aurora"] .quick button,:root[data-theme="dark"][data-skin="aurora"] header button{background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.05) 45%,rgba(255,255,255,.13));border:1px solid rgba(255,255,255,.34);color:#fff;text-shadow:0 1px 3px rgba(15,25,60,.45);box-shadow:inset 0 2.5px 2px -1px rgba(255,255,255,.85),inset 0 -2.5px 3px -1px rgba(255,255,255,.55),inset 0 0 18px rgba(255,255,255,.08),0 14px 28px rgba(15,22,60,.34)}
+:root[data-theme="dark"][data-skin="aurora"] .owner,:root[data-theme="dark"][data-skin="aurora"] .oc{background:linear-gradient(180deg,color-mix(in srgb,var(--o) 30%,rgba(255,255,255,.16)),color-mix(in srgb,var(--o) 16%,rgba(30,45,90,.30)) 55%,color-mix(in srgb,var(--o) 22%,transparent))!important}
+:root[data-theme="dark"][data-skin="aurora"] .quick button{border-radius:99px;min-height:52px}
+/* the glow bar */
+:root[data-theme="dark"][data-skin="aurora"] body[data-view=home] #view>.card:first-child{border-radius:99px;min-height:132px;padding:20px 100px 20px 34px;background:radial-gradient(46% 85% at 22% 92%,#ff9a55,transparent 72%),radial-gradient(46% 90% at 47% 80%,#f45fc4,transparent 72%),radial-gradient(40% 80% at 70% 88%,#8f6cff,transparent 72%),radial-gradient(40% 70% at 12% 20%,rgba(255,200,170,.55),transparent 70%),linear-gradient(180deg,rgba(52,82,150,.72),rgba(100,140,215,.55));border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 5px 5px -2px rgba(255,255,255,.9),inset 0 -6px 7px -2px rgba(200,232,255,.95),inset 14px 0 18px -10px rgba(255,255,255,.55),inset -14px 0 18px -10px rgba(150,200,255,.8),0 22px 38px rgba(20,25,70,.45)}
+:root[data-theme="dark"][data-skin="aurora"] body[data-view=home] #view>.card:first-child .big{font-size:44px;font-weight:300;letter-spacing:.5px}
+:root[data-theme="dark"][data-skin="aurora"] .orb{border:0;padding:0;text-shadow:none;width:72px;height:72px;margin-top:-36px;right:16px;background:radial-gradient(circle at 32% 18%,rgba(255,255,255,.75),transparent 36%),radial-gradient(circle at 68% 86%,rgba(190,225,255,.65),transparent 40%),rgba(150,180,240,.22);box-shadow:inset 3px 3px 4px rgba(255,255,255,.95),inset -3px -3px 6px rgba(255,255,255,.65),inset 0 0 16px rgba(50,80,170,.45),0 10px 20px rgba(15,20,70,.45)}
+/* menu: clear capsule, the open page sits under a round lens */
+:root[data-theme="dark"][data-skin="aurora"] nav{min-height:64px;background:linear-gradient(180deg,rgba(190,210,255,.34),rgba(60,85,150,.72));border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 3px 3px -1px rgba(255,255,255,.8),inset 0 -3px 4px -1px rgba(200,228,255,.7),0 18px 34px rgba(12,18,55,.5)}
+:root[data-theme="dark"][data-skin="aurora"] .lens::after{display:none}
+:root[data-theme="dark"][data-skin="aurora"] .lens::before{width:56px;height:56px;margin:-28px 0 0 -28px;filter:none;opacity:1;transform:none;border:1px solid rgba(255,255,255,.55);background:radial-gradient(circle at 32% 18%,rgba(255,255,255,.7),transparent 36%),radial-gradient(circle at 68% 86%,rgba(190,225,255,.6),transparent 40%),rgba(190,210,255,.18);box-shadow:inset 3px 3px 4px rgba(255,255,255,.85),inset -3px -3px 6px rgba(255,255,255,.55),inset 0 0 12px rgba(50,80,170,.4),0 8px 16px rgba(12,18,60,.45)}
+:root[data-theme="dark"][data-skin="aurora"] nav button{color:#e8eefc}
+:root[data-theme="dark"][data-skin="aurora"] .primary{background:radial-gradient(60% 120% at 30% 100%,rgba(255,154,85,.55),transparent 70%),radial-gradient(60% 120% at 75% 100%,rgba(180,100,255,.6),transparent 70%),linear-gradient(180deg,rgba(150,185,255,.75),rgba(100,135,220,.8));color:#fff;border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 3px 3px -1px rgba(255,255,255,.9),inset 0 -3px 4px -1px rgba(210,235,255,.9),0 10px 20px rgba(15,20,65,.4);text-shadow:0 1px 3px rgba(20,30,80,.55)}
+:root[data-theme="dark"][data-skin="aurora"] option{background:#2f4270}:root[data-theme="dark"][data-skin="aurora"] input,:root[data-theme="dark"][data-skin="aurora"] select{border-radius:16px}:root[data-theme="dark"][data-skin="aurora"] input[type=checkbox]{border-radius:4px}
+:root[data-theme="dark"][data-skin="aurora"] .chip{color:#fff;background:color-mix(in srgb,var(--o,#99a) 45%,rgba(20,30,70,.35))}
+:root[data-theme="dark"][data-skin="aurora"] .tile{color:#fff;background:linear-gradient(160deg,rgba(255,255,255,.28),color-mix(in srgb,var(--o) 35%,transparent));border-color:rgba(255,255,255,.4)}
+
+/* ===== Theme 4: Slate Banking ===== */
+:root[data-theme="dark"][data-skin="teal"]{--bg:#262c3a;--fg:#fff;--mute:#b6bccc;--card:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--soft:rgba(255,255,255,.09);--sheet:#2d3445}
+:root[data-theme="dark"][data-skin="teal"] body{background:radial-gradient(150px 520px at 92% 38%,transparent 55%,rgba(12,15,24,.75) 62%,rgba(130,142,175,.28) 68%,transparent 74%),radial-gradient(520px 140px at 4% 84%,transparent 52%,rgba(12,15,24,.7) 60%,rgba(130,142,175,.24) 67%,transparent 74%),linear-gradient(160deg,#343c4f,#262c3a 45%,#1c212d);background-attachment:fixed}
+:root[data-theme="dark"][data-skin="teal"] .card{background:rgba(255,255,255,.085);border:1px solid rgba(255,255,255,.09);border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 12px 24px rgba(5,8,18,.32)}
+:root[data-theme="dark"][data-skin="teal"] header button{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.10);box-shadow:none;text-shadow:none}
+/* balance sits on the page, no box */
+:root[data-theme="dark"][data-skin="teal"] body[data-view=home] #view>.card:first-child{background:none;border:0;box-shadow:none;padding:6px 4px 2px}
+:root[data-theme="dark"][data-skin="teal"] body[data-view=home] #view>.card:first-child .big{font-size:40px;letter-spacing:-.5px}
+/* money cards in a row you can swipe */
+:root[data-theme="dark"][data-skin="teal"] body[data-view=home] #view>.quick+.wide{margin-top:8px}
+:root[data-theme="dark"][data-skin="teal"] body[data-view=home] #view>.quick+.wide>.oc{flex:0 0 64%;min-height:138px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;border-radius:18px;border:1px solid rgba(255,255,255,.18)!important;background:linear-gradient(125deg,rgba(255,255,255,.20),transparent 45%),linear-gradient(150deg,color-mix(in srgb,var(--o) 48%,#6b7288),color-mix(in srgb,var(--o) 22%,#343b4f))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 20px rgba(5,8,18,.35)}
+/* square actions */
+:root[data-theme="dark"][data-skin="teal"] body[data-view=home] .quick{margin:8px 0 12px}
+:root[data-theme="dark"][data-skin="teal"] .quick button{border:1px solid rgba(255,255,255,.12);border-radius:18px;background:rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);text-shadow:none}
+:root[data-theme="dark"][data-skin="teal"] body[data-view=home] .quick button{border:0;background:none;box-shadow:none}
+:root[data-theme="dark"][data-skin="teal"] body[data-view=home] .quick button::before{border-color:rgba(255,255,255,.14);background:var(--ic) center/22px no-repeat,rgba(255,255,255,.11);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 16px rgba(5,8,18,.3)}
+/* recent entries come before the totals */
+:root[data-theme="dark"][data-skin="teal"] body[data-view=home] #view>.wide:last-child{margin:0 0 12px}:root[data-theme="dark"][data-skin="teal"] body[data-view=home] #view>.grid{order:1;margin-top:0!important}
+:root[data-theme="dark"][data-skin="teal"] .tile{border-radius:50%;background:rgba(255,255,255,.12);border-color:transparent;box-shadow:none;color:#fff}
+:root[data-theme="dark"][data-skin="teal"] .oc .chip,:root[data-theme="dark"][data-skin="teal"] .owner .chip{color:#fff;background:rgba(10,14,28,.35)}
+/* glass bottom menu; open page is solid white */
+:root[data-theme="dark"][data-skin="teal"] nav{min-height:60px;border-radius:24px;background:rgba(88,98,122,.72);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 18px 34px rgba(4,7,16,.55)}
+:root[data-theme="dark"][data-skin="teal"] .lens::after{display:none}
+:root[data-theme="dark"][data-skin="teal"] .lens::before{left:4px;right:4px;top:0;bottom:0;width:auto;height:auto;margin:0;filter:none;opacity:1;transform:none;border:0;border-radius:18px;background:rgba(255,255,255,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+:root[data-theme="dark"][data-skin="teal"] nav button{color:#c3c9d8;justify-content:center}
+:root[data-theme="dark"][data-skin="teal"] nav button.on span{display:block}:root[data-theme="dark"][data-skin="teal"] nav button.on{color:#fff}:root[data-theme="dark"][data-skin="teal"] nav button.on svg.i{width:21px;height:21px;fill:currentColor;filter:none;color:#fff}
+:root[data-theme="dark"][data-skin="teal"] .primary{background:linear-gradient(180deg,#c3cbdd,#d7ddea);color:#151c30;border:1px solid #8c98b8;text-shadow:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),inset 0 -4px 7px rgba(228,236,255,.95),0 9px 18px rgba(4,8,20,.4)}
+:root[data-theme="dark"][data-skin="teal"] option{background:#2d3445}:root[data-theme="dark"][data-skin="teal"] input,:root[data-theme="dark"][data-skin="teal"] select{border-radius:14px}:root[data-theme="dark"][data-skin="teal"] input[type=checkbox]{border-radius:4px}
 #lock:empty{display:none}#lock{max-width:380px;margin:0 auto;padding:12vh 16px}#lock form{padding:0;border-radius:0;background:none;border:0}
 </style>
 <div id="lock"></div><div class="app">
@@ -164,8 +292,8 @@ function debts(dir){return of('debt').filter(d=>!dir||d.dir===dir).map(d=>{const
 /* ===== money ownership =====
    Every money record carries parts [{acct,owner,amount}]; transfers carry from/to.
    Balances are always computed from records. Old records have no parts and show as Unassigned. */
-const BASE_OWNERS=[['me','My Money','#2fd89a','Personal'],['mom',"Mom's Money",'#a995ff','Family'],['shared','Shared Money','#35d3e8','Shared']];
-const PALETTE=['#ffb547','#ff7eb6','#6ea8ff','#ff8a5c','#c6dc4a'];
+const BASE_OWNERS=[['me','My Money','#5b9dff','Personal'],['mom',"Mom's Money",'#a995ff','Family'],['shared','Shared Money','#ffab5c','Shared']];
+const PALETTE=['#ffb547','#ff7eb6','#6ea8ff','#ff8a5c','#c68bff'];
 function owners(src=data){const o=BASE_OWNERS.map(([id,name,color,tag])=>({id,name,color,tag,base:true,...(src['own_'+id]||{})}));
  for(const[k,v]of Object.entries(src))if(v.k==='owner'&&!BASE_OWNERS.some(b=>'own_'+b[0]===k))o.push({id:k,tag:'Person',...v});return o}
 const NONE={id:'none',name:'Unassigned',color:'#9aa8a6',tag:'Old records'};
@@ -197,8 +325,9 @@ const CLS={same:'Transfer',gift:'Gift',allowance:'Allowance',loan:'Loan',other:'
 
 function calc(){const t=of('tx'),d=debts(),by=k=>sum(t.filter(x=>x.type===k));
  return{income:by('income'),expense:by('expense'),lent:sum(d.filter(x=>x.dir==='lent')),borrowed:sum(d.filter(x=>x.dir==='borrowed'))+sum(floans().filter(l=>l.borrower==='me')),receivable:sum(d.filter(x=>x.dir==='lent'),x=>x.left),payable:sum(d.filter(x=>x.dir==='borrowed'),x=>x.left)+sum(floans().filter(l=>l.borrower==='me'),x=>x.left),losses:by('loss')+sum(d,x=>x.off),cash:bal()}}
-function moves(){const out=[],names=p=>[...new Set(p.map(x=>owner(x.owner).name))].join(' + '),an=p=>[...new Set(p.map(x=>acct(x.acct).name))].join(' + ');
- const add=(v,o)=>{const p=o.parts||partsOf(v);out.push({...v,...o,parts:p,ownerText:names(p),acctText:an(p),method:[...new Set(p.map(x=>typeName[acct(x.acct).type]))].join('+')})};
+const viaTag=p=>p.via==='upi'&&acct(p.acct).type!=='upi'?' (UPI)':'';
+function moves(){const out=[],names=p=>[...new Set(p.map(x=>owner(x.owner).name))].join(' + '),an=p=>[...new Set(p.map(x=>acct(x.acct).name+viaTag(x)))].join(' + ');
+ const add=(v,o)=>{const p=o.parts||partsOf(v);out.push({...v,...o,parts:p,ownerText:names(p),acctText:an(p),method:[...new Set(p.map(x=>typeName[x.via||acct(x.acct).type]))].join('+')})};
  for(const v of of('tx'))add(v,{kind:v.type,title:v.desc||v.cat,flow:v.type==='income'?v.amount:-v.amount});
  for(const v of of('debt'))add(v,{kind:v.dir,cat:'Udhar',title:(v.dir==='lent'?'Lent to ':'Borrowed from ')+v.person,flow:v.dir==='lent'?-v.amount:v.amount});
  for(const v of of('pay')){const d=data[v.debt];if(d)add(v,{kind:'pay',cat:'Repayment',person:d.person,title:(d.dir==='lent'?'Received from ':'Repaid to ')+d.person,flow:d.dir==='lent'?v.amount:-v.amount})}
@@ -238,14 +367,14 @@ function home(){const c=calc(),m=monthOf(month()),r=moves().slice(0,5),l=myLoans
  const due=[...debts().filter(d=>d.left>0).map(d=>({name:d.person,sub:(d.dir==='lent'?'Owes you':'You owe')+' · '+d.status,left:d.left})),...floans().filter(x=>x.left>0).map(x=>({name:owner(x.borrower==='me'?x.lender:x.borrower).name,sub:x.borrower==='me'?'You owe':'Owes '+owner(x.lender).name,left:x.left}))].slice(0,4);
  const ocard=o=>`<div class="card oc" style="--o:${o.color}"><div class="oh"><b>${esc(o.name)}</b><span class="chip">${esc(o.tag)}</span></div><span class="num">${money(ownerBal(o.id))}</span><small>Cash ${money(ownerBal(o.id,'cash'))} · Bank ${money(ownerBal(o.id,'bank'))} · UPI ${money(ownerBal(o.id,'upi'))}</small><small>${o.id==='me'?'My money spent':o.id==='shared'?'Shared expenses':'Used for expenses'} ${money(used(o.id))}</small></div>`;
  const shown=owners().filter(o=>o.base||ownerBal(o.id)),un=ownerBal('none');
- return`<div class="card"><small>My money</small><span class="num big">${money(ownerBal('me'))}</span><small>All money held ${money(c.cash)} · To repay ${money(l.left)}</small></div>
+ return`<div class="card"><small>My money</small><span class="num big">${money(ownerBal('me'))}</span><small>All money held ${money(c.cash)} · To repay ${money(l.left)}</small><button type="button" class="orb" data-act="add" data-id="expense" aria-label="Add expense">₹</button></div>
  <div class="quick">${btn('add','income','+ Money You Have')}${btn('add','expense','− Add Expense')}${btn('add','move','⇄ Transfer money')}${btn('add','receive','Received from Mom')}${btn('add','lent','Add Udhar')}${btn('add','pay','Add Repayment')}</div>
  <div class="wide">${shown.map(ocard).join('')}${un||accounts().some(a=>a.legacy)?`<button type="button" class="card oc" style="--o:${NONE.color};text-align:left" data-page="money"><b>Unassigned</b><span class="num">${money(un)}</span><small>Old records. Tap to assign an owner.</small></button>`:''}</div>
  <div class="grid" style="margin-top:12px">${stat('Total income',c.income,'g')}${stat('Total expenses',c.expense,'r')}${stat('Total money lent',c.lent)}${stat('Total money borrowed',c.borrowed)}${stat('To receive',c.receivable)}${stat('To pay',c.payable)}${stat('Savings this month',m.saving,m.saving<0?'r':'g')}${stat('Realised losses',c.losses,'r')}</div>
  <div class="wide"><section class="card"><h2>Recent transactions</h2>${r.map(txRow).join('')||none('Nothing yet. Start by adding money you have.')}</section>
  <section class="card"><h2>Pending dues</h2>${due.map(d=>`<div class="row"><div><b>${esc(d.name)}</b><br><small>${esc(d.sub)}</small></div><b>${money(d.left)}</b></div>`).join('')||none('No pending dues.')}</section></div>`}
 const VIEWS=()=>[['','All transactions'],...owners().concat(NONE).map(o=>['o:'+o.id,o.name]),['t:cash','Cash'],['t:bank','Bank'],['t:upi','UPI'],['income','Income'],['expense','Expenses'],['loss','Loss'],['move','Transfers'],['borrowed','Borrowed'],['lent','Lent'],['pay','Repayments'],...accounts().map(a=>['a:'+a.id,'Account: '+a.name])];
-function inView(x,v){if(!v)return true;if(v.startsWith('o:'))return x.parts.some(p=>p.owner===v.slice(2));if(v.startsWith('t:'))return x.parts.some(p=>acct(p.acct).type===v.slice(2));if(v.startsWith('a:'))return x.parts.some(p=>p.acct===v.slice(2));if(v==='borrowed')return x.kind==='borrowed'||x.cls==='loan';return x.kind===v}
+function inView(x,v){if(!v)return true;if(v.startsWith('o:'))return x.parts.some(p=>p.owner===v.slice(2));if(v.startsWith('t:'))return x.parts.some(p=>(p.via||acct(p.acct).type)===v.slice(2));if(v.startsWith('a:'))return x.parts.some(p=>p.acct===v.slice(2));if(v==='borrowed')return x.kind==='borrowed'||x.cls==='loan';return x.kind===v}
 const filtered=()=>moves().filter(x=>(!f.from||x.date>=f.from)&&(!f.to||x.date<=f.to)&&(!f.cat||x.cat===f.cat)&&inView(x,f.type)&&(!f.q||[x.title,x.notes,x.cat,x.person,x.desc,x.ownerText,x.acctText,x.amount].join(' ').toLowerCase().includes(f.q.toLowerCase())));
 const results=()=>{const l=filtered();return`<small>${l.length} records · money in ${money(sum(l.filter(x=>x.flow>0),x=>x.flow))} · money out ${money(-sum(l.filter(x=>x.flow<0),x=>x.flow))}</small>${l.map(txRow).join('')||none('No matching records.')}`};
 const opt=(list,sel)=>list.map(o=>{const[v,t]=Array.isArray(o)?o:[o,o];return`<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(t)}</option>`}).join('');
@@ -306,7 +435,7 @@ function itemForm(key,old){dialog((old?'Edit ':'Add to ')+LISTS[key][0].toLowerC
 function settings(){return`<div class="wide"><section class="card"><h2>Theme</h2>${swatches()}</section>${namesCard()}<section class="card"><h2>Expense categories</h2>${cats().map(c=>`<div class="row"><div>${esc(c)}</div>${c===OTHER?'<small>Fallback</small>':`<div class="acts">${btn('catedit',c,'Edit')}${btn('catdel',c,'Delete')}</div>`}</div>`).join('')}<div class="acts">${btn('catadd','','+ Add category','primary')}</div></section>${listCard('incomes')}${peopleCard()}
  <section class="card"><h2>Your data</h2><p class="mute">Back up regularly. Restoring replaces everything with the backup file.</p><div class="acts">${btn('backup','','Download backup')}${btn('csv','','Export CSV')}</div><label style="margin-top:12px">Restore from backup<input id="restore" type="file" accept=".json,application/json"></label><div class="acts" style="margin-top:18px">${btn('wipe','','Delete all data','r')}</div><p class="mute" style="margin-top:12px">Currency: Indian Rupee (₹)</p></section></div>`}
 
-const PAGES=[['home','Dashboard','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',home],['money','Money','M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11M16 13.5h4',ownership],['tx','Transactions','M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6M9 12h6',transactions],['udhar','Udhar','M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 8h5M19.500 5.500v5',udhar],['reports','Reports','M12 3v9h9A9 9 0 1 1 12 3z',reports],['savings','Savings','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',savings],['settings','Settings','M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4',settings]];
+const PAGES=[['home','Dashboard','M12 3 2.5 11H5v10h5v-6h4v6h5V11h2.500z',home],['money','Money','M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11M16 13.5h4',ownership],['tx','Transactions','M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6M9 12h6',transactions],['udhar','Udhar','M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 8h5M19.500 5.500v5',udhar],['reports','Reports','M12 3v9h9A9 9 0 1 1 12 3z',reports],['savings','Savings','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',savings],['settings','Settings','M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4',settings]];
 const NAMES={'Sections':['Dashboard','Money','Transactions','Udhar','Reports','Savings','Settings'],
  'Buttons':['+ Money You Have','− Add Expense','⇄ Transfer money','Received from Mom','Add Udhar','Add Repayment','Money I Lent','Money I Borrowed'],
  'Dashboard cards':['My money','Total income','Total expenses','Total money lent','Total money borrowed','To receive','To pay','Savings this month','Realised losses'],
@@ -315,8 +444,9 @@ function applyLabels(){for(const el of document.querySelectorAll('#view h2,#view
  for(const n of el.childNodes)if(n.nodeType===3){const t=n.textContent.trim();if(data.labels?.map&&Object.hasOwn(data.labels.map,t))n.textContent=data.labels.map[t]}}
 function render(){const nav=$('#nav');
  if(!nav.firstChild)nav.innerHTML='<i class="lens" aria-hidden="true"></i>'+PAGES.slice(0,6).map(([k,l,p])=>`<button type="button" data-page="${k}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg><span></span></button>`).join('');
- nav.querySelector('.lens').hidden=page==='settings';PAGES.slice(0,6).forEach(([k,l],n)=>{const b=nav.querySelector(`[data-page=${k}]`);b.className=k===page?'on':'';b.querySelector('span').textContent=L(l);if(k===page){b.setAttribute('aria-current','page');nav.style.setProperty('--n',n)}else b.removeAttribute('aria-current')});
+ nav.querySelector('.lens').hidden=page==='settings';PAGES.slice(0,6).forEach(([k,l],n)=>{const b=nav.querySelector(`[data-page=${k}]`);b.className=k===page?'on':'';b.querySelector('span').textContent=k==='home'&&L(l)===l?'Home':L(l);if(k===page){b.setAttribute('aria-current','page');nav.style.setProperty('--n',n)}else b.removeAttribute('aria-current')});
  $('#status').textContent={loading:'Loading your records…',cloud:'Saved to your account',local:'Offline · saved on this phone',memory:'Cannot save in this browser',error:'Could not load. Reopen to retry.'}[mode];
+ document.body.dataset.view=page;
  $('#view').innerHTML=PAGES.find(p=>p[0]===page)[3]();applyLabels()}
 function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,2600)}
 /* changes: {id: record, or null to delete} */
@@ -352,23 +482,37 @@ function shrink(file){return new Promise((ok,no)=>{const img=new Image(),u=URL.c
 document.addEventListener('change',e=>{const n=e.target.name||'';if(e.target.closest('#modal')&&n.endsWith('acct')){const o=e.target.form.elements[n.replace('acct','owner')],h=acct(e.target.value).home;if(o&&[...o.options].some(x=>x.value===h))o.value=h}});
 
 function form(kind,id,preset={}){const x=id?data[id]:preset,key=id||uid(),at=x.at||Date.now(),title=(id?'Edit ':'Add ');
- const base=v=>field('amount','Amount (₹)','number',v.amount)+field('date','Date','date',v.date||today()),notes=field('notes','Notes (optional)','text',x.notes,'maxlength="200"');
+ const base=v=>field('amount',['income','expense','loss'].includes(kind)?'Bill / amount (₹)':'Amount (₹)','number',v.amount)+field('date','Date','date',v.date||today()),notes=field('notes','Notes (optional)','text',x.notes,'maxlength="200"');
  const old=x.parts||(id&&['tx','debt','pay'].includes(x.k)?partsOf(x):null),method=a=>typeName[acct(a).type];
  if(['income','expense','loss'].includes(kind)){const type=x.type||kind,list=c=>c==='income'?incomes():cats(),n=old?.length||1;
+  const mineOpts=(o,t)=>accounts().filter(a=>!a.archived&&!a.legacy&&a.home===o&&(a.type===t||t==='upi'&&a.type==='bank'&&true)&&(t!=='upi'||a.type==='bank'||bal((i,w)=>i===a.id&&w===o)>0||old?.some(p=>p.acct===a.id))).sort((a,b)=>(a.type==='upi')-(b.type==='upi'));
+  const boxOf=p=>p.via||acct(p.acct).type,simple=!!old&&old.every(p=>p.owner!=='none'&&p.owner===old[0].owner&&mineOpts(p.owner,boxOf(p)).some(a=>a.id===p.acct))&&new Set(old.map(boxOf)).size===old.length,adv=!!old&&!simple&&type!=='income';
   const split=i=>legFields('p'+i,old?.[i],i?'Second payer':'Payment',true).replace('class="leg"','class="leg extra"');
   dialog(title+'transaction',select('type','Transaction type',[['income','Money received'],['expense','Expense'],['loss','Loss (money gone for good)']],type)+field('desc','Title','text',x.desc,'maxlength="80"')+base(x)+select('cat','Category',list(type),x.cat)
-   +`<label class="check"><input type="checkbox" name="split" ${n>1?'checked':''}> Split payment (more than one owner)</label><div id="single" ${n>1?'hidden':''}>${legFields('s',old?.[0],'Payment',false)}</div><div id="splits" ${n>1?'':'hidden'}>${Array.from({length:Math.max(2,n)},(_,i)=>split(i)).join('')}<button type="button" id="morePayer">+ Another payer</button><small id="splitSum"></small></div>`
+   +`<div id="pay">${select('powner','Whose money',ownerList(false),simple?old?.[0].owner||'me':'me')}<small>How did you pay? Type each amount.</small><div id="payboxes"></div><small id="payInfo" aria-live="polite"></small></div><label class="check"><input type="checkbox" name="split" ${adv?'checked':''}> More than one person, or choose accounts yourself</label><div id="single" hidden>${legFields('s',old?.[0],'Payment',false)}</div><div id="splits" hidden>${Array.from({length:Math.max(2,n)},(_,i)=>split(i)).join('')}<button type="button" id="morePayer">+ Another payer</button><small id="splitSum"></small></div>`
    +notes+`<label>Receipt photo (optional)<input type="file" name="receipt" accept="image/*"></label>`,'Save',async v=>{
-   const amount=checkMoney(v.amount);let parts;
-   if(v.split){parts=[];for(let i=0;i<8;i++){if(v[`p${i}acct`]===undefined)continue;if(v[`p${i}amount`]==='')continue;parts.push({...readLeg(v,'p'+i),amount:checkMoney(v[`p${i}amount`])})}
-    need(parts.length>1,'Enter a share for at least two payers.');need(Math.round(sum(parts)*100)===Math.round(amount*100),`Shares add up to ${money(sum(parts))}, but the amount is ${money(amount)}.`)}
-   else parts=[{...readLeg(v,'s'),amount}];
-   const rec={k:'tx',type:v.type,amount,cat:v.cat,date:checkDate(v.date),desc:v.desc.trim(),notes:v.notes.trim(),method:method(parts[0].acct),parts,at,file:x.file||''};dupCheck(rec,id);
+   let amount=v.amount===''?0:checkMoney(v.amount),parts;
+   if(v.type!=='income'&&!v.split){parts=[];for(const t of ['cash','bank','upi']){const val=v['pay_'+t];if(val===undefined||val===''||Number(val)===0)continue;parts.push({acct:v['payacct_'+t],owner:v.powner,amount:checkMoney(val),...(t==='upi'?{via:'upi'}:{})})}
+    need(parts.length,'Type how much you paid by Cash, Bank or UPI.')}
+   else if(v.split){parts=[];for(let i=0;i<8;i++){if(v[`p${i}acct`]===undefined)continue;if(v[`p${i}amount`]==='')continue;const leg=readLeg(v,'p'+i);parts.push({...leg,amount:checkMoney(v[`p${i}amount`]),...(old?.[i]?.via&&old[i].acct===leg.acct?{via:old[i].via}:{})})}
+    need(parts.length,'Enter at least one share.')}
+   else{need(amount,'Enter an amount greater than zero.');parts=[{...readLeg(v,'s'),amount}]}
+   if(!amount)amount=sum(parts);need(Math.round(sum(parts)*100)===Math.round(amount*100),`Your amounts add up to ${money(sum(parts))}, but the bill is ${money(amount)}.`);
+   const rec={k:'tx',type:v.type,amount,cat:v.cat,date:checkDate(v.date),desc:v.desc.trim(),notes:v.notes.trim(),method:parts[0].via?'UPI':method(parts[0].acct),parts,at,file:x.file||''};dupCheck(rec,id);
    const extra={};if(v.receipt?.size){const fid=uid();extra[fid]={k:'file',data:await shrink(v.receipt)};if(rec.file)extra[rec.file]=null;rec.file=fid}
    return saveRec(key,rec,'Transaction saved',extra)});
   const el=$('#modal form'),total=()=>{const s=[...el.querySelectorAll('.extra input')].reduce((a,i)=>a+(Math.round(+i.value*100)||0),0)/100;$('#splitSum').textContent=`Shares: ${money(s)} of ${money(+el.elements.amount.value||0)}`};
-  el.elements.type.onchange=e=>el.elements.cat.innerHTML=opt(list(e.target.value));el.elements.split.onchange=e=>{$('#splits').hidden=!e.target.checked;$('#single').hidden=e.target.checked};
-  el.oninput=total;total();let next=Math.max(2,n);$('#morePayer').onclick=()=>{if(next<8)$('#morePayer').insertAdjacentHTML('beforebegin',split(next++))}}
+  const o=()=>el.elements.powner.value,had=(id,w)=>id&&x.k==='tx'&&x.type!=='income'?sum((old||[]).filter(p=>p.acct===id&&p.owner===w)):0,have=(id,w)=>Math.round((bal((i,u)=>i===id&&u===w)+had(id,w))*100)/100;
+  const boxes=first=>{const keep={};for(const t of ['cash','bank','upi']){const i=el.elements['pay_'+t];keep[t]=first?(simple?old.find(p=>boxOf(p)===t):null):{amount:i?.value}}
+   $('#payboxes').innerHTML=['cash','bank','upi'].map(t=>{const list=mineOpts(o(),t),sel=(first&&keep[t]?.acct)||[...list].sort((a,b)=>(a.type==='upi')-(b.type==='upi')||have(b.id,o())-have(a.id,o()))[0]?.id;
+    return`<div class="paybox"><label>${typeName[t]} (₹)<input name="pay_${t}" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0" value="${esc(keep[t]?.amount??'')}" ${list.length?'':'disabled'}></label>${list.length?`<label>${t==='upi'?'UPI takes from':'From'}<select name="payacct_${t}">${opt(list.map(a=>[a.id,`${money(have(a.id,o()))} · ${a.name}`]),sel)}</select></label>`:`<small>No ${typeName[t]} account for this person.</small>`}</div>`}).join('')};
+  const info=()=>{const use={};let paid=0;for(const t of ['cash','bank','upi']){const val=Math.round((+el.elements['pay_'+t]?.value||0)*100),id=el.elements['payacct_'+t]?.value;if(val>0&&id){use[id]=(use[id]||0)+val;paid+=val}}
+   const bill=Math.round((+el.elements.amount.value||0)*100),left=bill-paid;
+   $('#payInfo').innerHTML=(!paid?'':!bill?`Total ${money(paid/100)}`:left>0?`<b class="r">${money(left/100)} still to fill</b>`:left<0?`<b class="r">${money(-left/100)} more than the bill</b>`:'<b class="g">✓ Matches the bill</b>')+Object.entries(use).map(([id,v])=>{const now=have(id,o()),after=Math.round(now*100-v)/100;return`<br>${esc(acct(id).name)}: ${money(now)} → <b class="${after<0?'r':''}">${money(after)}</b>`}).join('')};
+  const mode_=()=>{const inc=el.elements.type.value==='income',adv_=el.elements.split.checked;$('#pay').hidden=inc||adv_;$('#single').hidden=!inc||adv_;$('#splits').hidden=!adv_};
+  el.elements.type.onchange=e=>{el.elements.cat.innerHTML=opt(list(e.target.value));mode_()};el.elements.split.onchange=mode_;
+  boxes(true);mode_();el.elements.powner.onchange=()=>{boxes();info()};el.addEventListener('change',info);
+  el.oninput=()=>{$('#err').textContent='';total();info()};total();info();let next=Math.max(2,n);$('#morePayer').onclick=()=>{if(next<8)$('#morePayer').insertAdjacentHTML('beforebegin',split(next++))}}
  else if(kind==='receive'||kind==='move'){const rcv=kind==='receive',from=x.from||(rcv?{acct:'a_mom_cash',owner:'mom'}:{acct:'a_me_cash',owner:'me'}),to=x.to||(rcv?{acct:'a_me_cash',owner:'me'}:{acct:'a_me_bank',owner:'me'});
   const cls=x.cls&&x.cls!=='same'?x.cls:(rcv?'gift':'');
   dialog(id?'Edit transfer':rcv?'Money received from Mom':'Transfer money',legFields('f',from,'From',false)+legFields('t',to,'To',false)+base(x)
@@ -403,14 +547,20 @@ function acctForm(id,home){const a=id?acct(id):{home,type:'bank',open:{}},key=id
  dialog(id?'Edit account':'Add account',field('name','Account name','text',a.name,'maxlength="40"')+field('holder','Account holder (optional)','text',a.holder,'maxlength="40"')+select('type','Account type',[['cash','Cash'],['bank','Bank'],['upi','UPI']],a.type)+select('home','List under',ownerList(false),a.home)
   +'<p class="mute">Opening balance: money already in this account, by owner. It is not counted as income.</p>'+owners().map(o=>field('o_'+o.id,o.name+' (₹)','number',a.open?.[o.id]||'')).join('')+field('notes','Notes','text',a.notes,'maxlength="100"'),'Save',v=>{
   const name=v.name.trim();need(name,'Enter an account name.');need(!accounts().some(b=>b.id!==key&&b.name.toLowerCase()===name.toLowerCase()),'That account name is already used.');
-  const open={};for(const o of owners()){const s=v['o_'+o.id];if(s!==''){const n=num(s);need(n>=0,'Opening balance must be zero or more.');if(n)open[o.id]=n}}
+  const open={};for(const o of owners()){const s=v['o_'+o.id];if(s!==''){const n=Number(s)===a.open?.[o.id]?a.open[o.id]:num(s);need(!isNaN(n)&&(n>=0||n===a.open?.[o.id]),'Opening balance must be zero or more.');if(n)open[o.id]=n}}
   return saveRec(key,{k:'acct',name,holder:v.holder.trim(),type:v.type,home:v.home,notes:v.notes.trim(),open,date:data[key]?.date||today(),archived:false,at:data[key]?.at||Date.now()},'Account saved')})}
 function acctView(id){const a=acct(id),rows=owners().concat(NONE).map(o=>[o,bal((x,w)=>x===id&&w===o.id)]).filter(r=>r[1]);
  dialog(a.name,`<small>${typeName[a.type]}${a.holder?' · holder '+esc(a.holder):''}${a.notes?' · '+esc(a.notes):''}</small>${rows.map(([o,v])=>`<div class="row"><div>${dot(o.id)}</div><b>${money(v)}</b></div>`).join('')}<div class="row"><div><b>Current balance</b></div><b>${money(bal(x=>x===id))}</b></div><div class="row"><div>Opening balance</div><b>${money(sum(Object.values(a.open||{}),n=>n))}</b></div>`,'See history',()=>{page='tx';f={q:'',from:'',to:'',cat:'',type:'a:'+id};render()});
- if(!a.legacy)$('#modal .primary').insertAdjacentHTML('afterend',`${btn('acctedit',id,'Edit account')}${btn('archive',id,'Archive')}`)}
+ if(!a.legacy)$('#modal .primary').insertAdjacentHTML('afterend',`${btn('setbal',id,'Set balance')}${btn('acctedit',id,'Edit account')}${btn('archive',id,'Archive')}`)}
+/* enter what is really in an account; stored as opening balance, so it is not income or expense */
+function setBalance(id){const a=acct(id),now=w=>bal((i,u)=>i===id&&u===w),first=owners().some(w=>w.id===a.home)?a.home:'me';
+ dialog('Set balance · '+a.name,select('who','Whose money',ownerList(false),first)+field('now','Money in it now (₹)','number',now(first)||'')+'<p class="mute">Not counted as income or expense. Later expenses are taken from this balance.</p>','Save',v=>{
+  const n=num(v.now);need(n>=0,'Enter the balance, zero or more.');const open={...(a.open||{})},o=Math.round(((open[v.who]||0)+n-now(v.who))*100)/100;if(o)open[v.who]=o;else delete open[v.who];
+  return saveRec(id,{k:'acct',name:a.name,holder:a.holder||'',type:a.type,home:a.home,notes:a.notes||'',open,date:data[id]?.date||today(),archived:false,at:data[id]?.at||Date.now()},'Balance saved')});
+ $('#modal [name=who]').onchange=e=>$('#modal [name=now]').value=now(e.target.value)||''}
 function viewRec(id){const m=moves().find(x=>x.id===id);if(!m)return;const row=(k,v)=>v?`<div class="row"><div>${k}</div><b class="end">${v}</b></div>`:'';
  const log=of('log').filter(l=>l.ref===id).sort((a,b)=>b.at-a.at),when=t=>new Date(t).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}),loan=m.loan&&floans().find(l=>l.id===m.loan),file=m.file&&data[m.file]?.data;
- const legsText=m.k==='move'?row('From',`${esc(acct(m.from.acct).name)}<br>${dot(m.from.owner)}`)+row('To',`${esc(acct(m.to.acct).name)}<br>${dot(m.to.owner)}`):m.parts.map(p=>row(esc(acct(p.acct).name)+'<br>'+dot(p.owner),money(p.amount))).join('');
+ const legsText=m.k==='move'?row('From',`${esc(acct(m.from.acct).name)}<br>${dot(m.from.owner)}`)+row('To',`${esc(acct(m.to.acct).name)}<br>${dot(m.to.owner)}`):m.parts.map(p=>row(esc(acct(p.acct).name+viaTag(p))+'<br>'+dot(p.owner),money(p.amount))).join('');
  dialog(m.title,row('Amount',money(m.amount))+row('Date',nice(m.date))+row('Entered',m.at?when(m.at):'')+row('Type',esc(m.k==='move'?CLS[m.cls]:m.kind))+row('Category',esc(m.cat))+row('Money owner',esc(m.ownerText))+legsText
   +row('Notes',esc(m.notes||''))+(loan?row('Loan reference',`${nice(loan.date)} · ${money(loan.amount)}`):'')+row('Reference ID',esc(id))+(file&&/^data:image\/jpeg;base64,[\w+/=]+$/.test(file)?`<img src="${file}" alt="Receipt" style="max-width:100%;border-radius:12px">`:'')
   +(log.length?`<small>History: ${log.map(l=>esc(l.action)+' '+when(l.at)+(l.before?' (was '+money(l.before.amount||0)+')':'')).join(' · ')}</small>`:''),'Edit',()=>{form(m.k==='move'?(m.cls==='repay'?'repay':'move'):m.k==='tx'?m.type:m.k==='debt'?m.dir:'pay',id);return false});
@@ -428,7 +578,7 @@ function peopleCard(){return`<section class="card"><h2>People and colours</h2>${
 document.addEventListener('change',e=>{if(e.target.id==='overdraft')commit({prefs:{k:'prefs',overdraft:e.target.checked}},'Setting saved');const r=e.target.dataset?.r;if(r){if(r==='from')rFrom=e.target.value;else rTo=e.target.value;render()}});
 document.addEventListener('toggle',e=>{const o=e.target.dataset?.owner;if(o)e.target.open?openOwners.add(o):openOwners.delete(o)},true);
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const{act,id}=b.dataset;
- try{if(act==='view')viewRec(id);else if(act==='acct')acctView(id);else if(act==='acctnew')acctForm(null,id);else if(act==='acctedit')acctForm(id);
+ try{if(act==='view')viewRec(id);else if(act==='acct')acctView(id);else if(act==='acctnew')acctForm(null,id);else if(act==='acctedit')acctForm(id);else if(act==='setbal')setBalance(id);
  else if(act==='archive'){need(Math.round(bal(x=>x===id)*100)===0&&!Object.entries(balances()).some(([k,v])=>k.startsWith(id+'|')&&v),'Move the money out before archiving this account.');const a=acct(id);close();commit({[id]:{...a,id:undefined,k:'acct',archived:true,open:a.open||{}}},'Account archived')}
  else if(act==='unarchive')commit({[id]:{...data[id],archived:false}},'Account restored');
  else if(act==='assignall')assignAll();else if(act==='repayloan')form('repay',null,{loan:id});
@@ -453,7 +603,7 @@ function csv(){const q=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s
 function parseBackup(text){const j=JSON.parse(text);need(j&&j.app==='MoneyTrack'&&j.records&&typeof j.records==='object','Not a MoneyTrack backup.');
  const pos=n=>typeof n==='number'&&isFinite(n)&&n>0,str=s=>typeof s==='string',leg=p=>p&&str(p.acct)&&/^[\w -]+$/.test(p.acct)&&str(p.owner)&&/^\w+$/.test(p.owner),parts=v=>!v.parts||Array.isArray(v.parts)&&v.parts.every(p=>leg(p)&&pos(p.amount))&&Math.round(sum(v.parts)*100)===Math.round(v.amount*100),list=v=>Array.isArray(v.list)&&v.list.every(str),color=c=>/^#[0-9a-f]{6}$/i.test(c);
  const ok={tx:v=>['income','expense','loss'].includes(v.type)&&pos(v.amount)&&validDate(v.date)&&str(v.cat)&&parts(v),debt:v=>['lent','borrowed'].includes(v.dir)&&pos(v.amount)&&validDate(v.date)&&str(v.person)&&(!v.due||validDate(v.due))&&(!v.off||pos(v.off))&&parts(v),pay:v=>pos(v.amount)&&validDate(v.date)&&j.records[v.debt]?.k==='debt'&&parts(v),
-  move:v=>pos(v.amount)&&validDate(v.date)&&leg(v.from)&&leg(v.to)&&Object.hasOwn(CLS,v.cls)&&(v.cls!=='repay'||j.records[v.loan]?.cls==='loan'),acct:v=>str(v.name)&&Object.hasOwn(typeName,v.type)&&Object.values(v.open||{}).every(pos),owner:v=>str(v.name)&&color(v.color),file:v=>str(v.data)&&v.data.startsWith('data:image/jpeg;base64,'),log:v=>str(v.ref)&&str(v.action),prefs:()=>true,
+  move:v=>pos(v.amount)&&validDate(v.date)&&leg(v.from)&&leg(v.to)&&Object.hasOwn(CLS,v.cls)&&(v.cls!=='repay'||j.records[v.loan]?.cls==='loan'),acct:v=>str(v.name)&&Object.hasOwn(typeName,v.type)&&Object.values(v.open||{}).every(n=>typeof n==='number'&&isFinite(n)),owner:v=>str(v.name)&&color(v.color),file:v=>str(v.data)&&v.data.startsWith('data:image/jpeg;base64,'),log:v=>str(v.ref)&&str(v.action),prefs:()=>true,
   budget:v=>pos(v.amount)&&str(v.cat),goal:v=>pos(v.target)&&typeof v.saved==='number'&&str(v.name),cats:list,incomes:list,methods:list,labels:v=>v.map&&Object.values(v.map).every(str)};
  for(const[id,v]of Object.entries(j.records))need(/^[\w-]{1,60}$/.test(id)&&v&&Object.hasOwn(ok,v.k)&&ok[v.k](v),'The backup has a damaged record.');return j.records}
 document.addEventListener('submit',async e=>{e.preventDefault();const run=ask,el=e.target,b=el.querySelector('.primary');if(!run||b.disabled)return;b.disabled=true;
@@ -483,17 +633,17 @@ document.addEventListener('click',e=>{if(e.target.classList.contains('veil'))ret
  else if(act==='wipe')dialog('Delete all data','<p>This permanently removes every record, budget, goal and custom category.</p>'+field('word','Type DELETE to confirm','text',''),'Delete everything',v=>{need(v.word.trim().toUpperCase()==='DELETE','Type DELETE to confirm.');const ch={};for(const k in data)ch[k]=null;return commit(ch,'All data deleted')})});
 
 /* ===== themes and liquid button ===== */
-const SKINS=[['emerald','Emerald Glass','dark','linear-gradient(135deg,#0f5c55,#041b1c)'],['obsidian','Obsidian Chrome','dark','linear-gradient(135deg,#2c2c33,#050506)'],['teal','Teal Banking','dark','linear-gradient(135deg,#5d7f86,#213a41 60%,#a89d8c)'],['aurora','Aurora Glow','dark','linear-gradient(100deg,#ff9a5a,#d948d6 50%,#35b8ff)'],['pearl','Pearl White','light','linear-gradient(135deg,#fff,#d8d9dd)'],['mist','Liquid Mist','light','linear-gradient(135deg,#d3e3e4,#a9c0c3)'],['pastel','Pastel Light','light','linear-gradient(100deg,#d5f2e0,#e9deff 50%,#ffdeda)']];
-let skin='emerald';
+const SKINS=[['obsidian','Black Glass','dark','linear-gradient(135deg,#34353d,#030304 70%)'],['pearl','White Glass','light','linear-gradient(135deg,#fff,#d6d8de)'],['teal','Slate Banking','dark','linear-gradient(135deg,#6b7592,#2a3040 60%,#a89d8c)'],['aurora','Glow Glass','dark','linear-gradient(100deg,#ff9a5a,#d948d6 50%,#35b8ff)'],['mist','Liquid Mist','light','linear-gradient(135deg,#dadeea,#b4bacd)'],['pastel','Pastel Light','light','linear-gradient(100deg,#dbe6ff,#e9deff 50%,#ffdeda)']];
+let skin='obsidian';
 function setSkin(id,store){const k=SKINS.find(x=>x[0]===id)||SKINS[0],r=document.documentElement;skin=k[0];r.dataset.skin=k[0];r.dataset.theme=k[2];
  document.querySelector('meta[name=theme-color]')?.setAttribute('content',getComputedStyle(r).getPropertyValue('--bg').trim());
  if(store)try{localStorage.setItem('mt-skin',skin);localStorage.setItem('mt-look',k[2])}catch{}}
 const swatches=()=>`<div class="swatches">${SKINS.map(([id,name,mode_,bg])=>`<button type="button" data-skin-pick="${id}" class="${id===skin?'on':''}" aria-pressed="${id===skin}"><i style="background:${bg}"></i>${name}<br><small>${mode_==='dark'?'Dark':'Light'}</small></button>`).join('')}</div>`;
-try{setSkin(localStorage.getItem('mt-skin')||(localStorage.getItem('mt-look')==='light'?'pastel':'emerald'))}catch{setSkin('emerald')}
+try{setSkin(localStorage.getItem('mt-skin')||(localStorage.getItem('mt-look')==='light'?'pastel':'obsidian'))}catch{setSkin('obsidian')}
 const fab=document.createElement('div');fab.id='fab';
-fab.innerHTML='<button type="button" id="fabMain" aria-label="Quick add" aria-expanded="false"><span>+</span></button><div id="fabMenu"><button type="button" data-quick="income">Money</button><button type="button" data-quick="expense">Expense</button><button type="button" data-quick="move">Transfer</button></div>';
+fab.innerHTML='<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="goo" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="8"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -10"/></filter></svg><div class="goo" aria-hidden="true"><i></i><i></i></div><div id="fabMenu"><button type="button" data-quick="income">Money</button><button type="button" data-quick="expense">Expense</button><button type="button" data-quick="move">Transfer</button></div><button type="button" id="fabMain" aria-label="Quick add" aria-expanded="false"><span>+</span></button>';
 document.body.append(fab);
-const fabSet=o=>{fab.classList.toggle('open',o);$('#fabMain').setAttribute('aria-expanded',o)};
+let fabTimer;const fabSet=o=>{if(fab.classList.contains('open')===o)return;fab.classList.add('moving');clearTimeout(fabTimer);fabTimer=setTimeout(()=>fab.classList.remove('moving'),650);fab.classList.toggle('open',o);$('#fabMain').setAttribute('aria-expanded',o)};
 document.addEventListener('click',e=>{const b=e.target.closest('button');
  if(b?.id==='fabMain')return fabSet(!fab.classList.contains('open'));fabSet(false);if(!b)return;
  if(b.dataset.quick)form(b.dataset.quick);
@@ -502,8 +652,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');
  if(b.dataset.page){const v=$('#view');v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');setTimeout(()=>v.classList.remove('enter'),700)}});
 let scrollTimer;addEventListener('scroll',()=>{const r=document.documentElement;r.classList.add('scrolling');clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>r.classList.remove('scrolling'),160)},{passive:true});
 function local(){try{localStorage.setItem('mt-probe','1');mode='local';const raw=localStorage.getItem('moneytrack');data=JSON.parse(raw)||{};if(raw&&!localStorage.getItem('moneytrack-before-ownership')&&!raw.includes('"parts"'))try{localStorage.setItem('moneytrack-before-ownership',raw)}catch{}}catch(e){mode=e instanceof SyntaxError?'error':'memory'}render()}
-document.documentElement.dataset.theme='dark';
-try{const t=localStorage.getItem('mt-look');document.documentElement.dataset.theme=t==='light'?'light':'dark'}catch{}
 addEventListener('storage',e=>{if(!col&&e.key==='moneytrack')local()});
 render();
 const STORE='moneytrack-enc';
