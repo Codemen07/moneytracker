@@ -73,10 +73,71 @@ nav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-spac
 .check{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--fg)}.check input{width:auto;margin:0}
 #splits{display:flex;flex-direction:column;gap:6px}form>*{flex-shrink:0}input[type=color]{height:44px;padding:4px}
 .lens{width:calc((100% - 12px)/6)}
+
+/* ===== themes ===== */
+:root[data-theme="dark"][data-skin="obsidian"]{--bg:#0a0a0b;--fg:#f5f5f7;--mute:#9a9aa2;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.11);--btn:#e9e9ee;--btnfg:#0a0a0b;--sheet:#161618}
+:root[data-theme="dark"][data-skin="obsidian"] body{background:radial-gradient(500px 380px at 50% -10%,#24242a,transparent 70%),#0a0a0b;background-attachment:fixed}
+:root[data-theme="dark"][data-skin="teal"]{--bg:#213a41;--fg:#fff;--mute:#b3c6ca;--card:rgba(255,255,255,.10);--line:rgba(220,245,250,.20);--btn:#cfe6e8;--btnfg:#12282e;--sheet:#294850}
+:root[data-theme="dark"][data-skin="teal"] body{background:linear-gradient(125deg,transparent 25%,rgba(10,30,36,.7) 38%,transparent 50%,transparent 66%,rgba(120,170,180,.22) 76%,transparent 88%),#213a41;background-attachment:fixed}
+:root[data-theme="dark"][data-skin="aurora"]{--bg:#0f1638;--fg:#fff;--mute:#c5cbee;--card:rgba(255,255,255,.10);--line:rgba(255,255,255,.22);--btn:#fff;--btnfg:#1a1f4a;--sheet:#1b2152}
+:root[data-theme="dark"][data-skin="aurora"] body{background:radial-gradient(360px 300px at 0 45%,rgba(255,138,76,.55),transparent 70%),radial-gradient(420px 360px at 55% 70%,rgba(214,64,214,.50),transparent 70%),radial-gradient(420px 340px at 100% 40%,rgba(40,180,255,.55),transparent 70%),radial-gradient(500px 300px at 50% 0,#33408c,transparent 70%),#0f1638;background-attachment:fixed}
+:root[data-theme="light"][data-skin="pearl"]{--bg:#e4e4e6;--fg:#111214;--mute:#5c5e66;--card:rgba(255,255,255,.72);--line:rgba(255,255,255,.95);--btn:#17181b;--btnfg:#fff;--sheet:#f6f6f7}
+:root[data-theme="light"][data-skin="pearl"] body{background:radial-gradient(500px 400px at 50% 0,#f4f4f5,transparent 75%),#e4e4e6;background-attachment:fixed}
+:root[data-theme="light"][data-skin="mist"]{--bg:#b5c9cb;--fg:#10272b;--mute:#3d575c;--card:rgba(255,255,255,.30);--line:rgba(255,255,255,.75);--btn:#10343a;--btnfg:#fff;--sheet:#cfdee0}
+:root[data-theme="light"][data-skin="mist"] body{background:radial-gradient(500px 420px at 80% 10%,#cbdcdd,transparent 70%),#b5c9cb;background-attachment:fixed}
+:root[data-theme="light"][data-skin="pearl"] #view .grid>.card,:root[data-theme="light"][data-skin="mist"] #view .grid>.card,:root[data-theme="light"][data-skin="pearl"] #view>.card:first-child,:root[data-theme="light"][data-skin="mist"] #view>.card:first-child,:root[data-theme="light"][data-skin="pearl"] .quick button,:root[data-theme="light"][data-skin="mist"] .quick button{background:var(--card)}
+form,:root[data-theme="dark"] form,:root[data-theme="dark"] option{background:var(--sheet,var(--card))}:root[data-theme="light"] body{min-height:100vh}
+
+/* smooth: blur only where content moves behind, so scrolling stays fluid */
+.card,.quick button{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+button{transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s,filter .2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:active{transform:scale(.95);filter:brightness(1.08);transition-duration:.08s}
+.line:active,nav button:active{transform:scale(.97)}
+#view.enter>*{animation:rise .5s cubic-bezier(.2,.9,.3,1) backwards}#view.enter>*:nth-child(2){animation-delay:.04s}#view.enter>*:nth-child(n+3){animation-delay:.08s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.veil{animation:fade .25s}.veil form{animation:sheet .45s cubic-bezier(.2,1.1,.3,1)}
+@keyframes fade{from{opacity:0}}@keyframes sheet{from{transform:translateY(60px);opacity:0}}
+.card{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.30),inset 0 -1px 0 rgba(255,255,255,.07),inset 0 0 24px rgba(255,255,255,.04),var(--shadow)}
+.lens{transition:transform .55s cubic-bezier(.34,1.45,.5,1)}
+
+/* dark buttons: black pill with a chrome, prism edge */
+:root[data-theme="dark"] .quick button,:root[data-theme="dark"] header button{position:relative;border:1.5px solid transparent;background:linear-gradient(#1d1e20,#101113) padding-box,conic-gradient(from 300deg,#f4f5fa,#6a6d77 12%,#23252b 25%,#d9dbe4 40%,#ff9a3c 43%,#3a7bff 46%,#f4f5fa 52%,#6a6d77 64%,#23252b 76%,#d9dbe4 90%,#ff9a3c 93%,#3a7bff 96%,#f4f5fa) border-box;color:#f2f2f5;border-radius:99px;box-shadow:0 0 0 4px rgba(0,0,0,.55),0 10px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+:root[data-theme="dark"] .quick{gap:14px}
+
+/* dark home / active tab: prism ring */
+:root[data-theme="dark"] .lens{border:2px solid transparent;background:linear-gradient(rgba(62,64,72,.92),rgba(36,38,44,.92)) padding-box,conic-gradient(from var(--ang),#fff,#4aa8ff,#1b1d3a,#ff7a2f,#ffe27a,#fff,#3ad6ff,#2a1b4a,#ff4f6d,#ffb04a,#fff) border-box;box-shadow:0 -4px 16px rgba(120,190,255,.45),0 5px 16px rgba(255,150,80,.40);animation:spin 6s linear infinite}
+
+/* light bar and buttons: soft white capsule with a raised disc */
+:root[data-theme="light"] nav,:root[data-theme="light"] .app nav{background:rgba(244,244,245,.86);border:1px solid #fff;box-shadow:inset 0 1px 0 #fff,0 18px 34px rgba(30,35,45,.20)}
+:root[data-theme="light"] nav button.on,:root[data-theme="light"] .app nav button.on{color:#0b0b0d;background:none}
+:root[data-theme="light"] .lens{border:4px solid transparent;background:linear-gradient(#dcdde0,#d3d4d8) padding-box,linear-gradient(#c4c9d3,#f4f4f6) border-box;box-shadow:inset 0 1px 2px rgba(255,255,255,.9),0 4px 10px rgba(20,25,35,.18)}
+:root[data-theme="light"] .quick button,:root[data-theme="light"] header button{border:1px solid #fff;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(40,50,70,.07),0 8px 18px rgba(30,40,60,.13)}
+
+/* save button: green glass */
+.primary,:root[data-theme="dark"] .primary{background:linear-gradient(180deg,#c3d3bd,#cfe2c7);color:#0c3314;border:1px solid #2f6a39;border-radius:99px;font-weight:700;padding:13px 22px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),inset 0 -4px 6px rgba(190,255,190,.85),0 8px 18px rgba(30,80,40,.22)}
+.chips button{border-radius:99px}.chips button.on:not(.primary){border-radius:99px}
+
+/* liquid + button that splits into a pill */
+#fab{position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;gap:10px;align-items:center;flex-direction:row-reverse}
+#fab button,#fabMenu{border:1px solid rgba(255,255,255,.6);background:linear-gradient(150deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 55%,rgba(255,255,255,.2)),color-mix(in srgb,var(--bg) 45%,transparent);backdrop-filter:blur(14px) saturate(1.8);-webkit-backdrop-filter:blur(14px) saturate(1.8);box-shadow:inset 2px 2px 3px rgba(255,255,255,.65),inset -2px -3px 6px rgba(0,0,0,.14),0 12px 24px rgba(0,15,20,.28);color:var(--fg);border-radius:99px}
+#fabMain{width:54px;height:54px;padding:0;font-size:28px;font-weight:400;line-height:1}#fabMain span{display:block;transition:transform .45s cubic-bezier(.34,1.6,.5,1)}#fab.open #fabMain span{transform:rotate(135deg)}
+#fabMenu{display:flex;padding:4px;transform-origin:right center;transform:translateX(34px) scale(.25,.7);opacity:0;visibility:hidden;transition:transform .5s cubic-bezier(.34,1.5,.5,1),opacity .25s,visibility .5s}
+#fab.open #fabMenu{transform:none;opacity:1;visibility:visible}
+#fab #fabMenu button{border:0;background:none;box-shadow:none;backdrop-filter:none;padding:11px 14px;font-size:13px}
+.app{padding-bottom:170px}
+.swatches{display:grid;grid-template-columns:1fr 1fr;gap:10px}.swatches button{text-align:left;padding:8px;border-radius:18px}.swatches i{display:block;height:52px;border-radius:12px;margin-bottom:6px;border:1px solid rgba(255,255,255,.5)}.swatches button.on{outline:3px solid #35c759}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* smoothness: hold the moving borders still while the page scrolls */
+html.scrolling *,html.scrolling *::before,html.scrolling *::after{animation-play-state:paused}
+.app[hidden]~#fab{display:none}
+
+/* solid pop-ups */
+:root[data-theme="dark"]{--sheet:#0b2d2d}:root[data-theme="light"]{--sheet:#fff}
 #lock:empty{display:none}#lock{max-width:380px;margin:0 auto;padding:12vh 16px}#lock form{padding:0;border-radius:0;background:none;border:0}
 </style>
 <div id="lock"></div><div class="app">
-<header><div><h1>MoneyTrack</h1><small id="status">Loading…</small></div><div class="acts"><button id="theme" type="button">Theme</button><button type="button" data-page="settings">Settings</button></div></header>
+<header><div><h1>MoneyTrack</h1><small id="status">Loading…</small></div><div class="acts"><button id="skinBtn" type="button">Theme</button><button type="button" data-page="settings">Settings</button></div></header>
 <nav id="nav"></nav><main id="view"></main>
 </div>
 <div id="modal"></div><div id="toast" role="status" hidden></div>
@@ -242,7 +303,7 @@ function setList(key,old,name){const[,get,keep]=LISTS[key],list=get(),next=!old?
  return commit(ch,'List saved')}
 function itemForm(key,old){dialog((old?'Edit ':'Add to ')+LISTS[key][0].toLowerCase(),field('name','Name','text',old,'maxlength="30"'),'Save',v=>{const name=v.name.trim();need(name,'Enter a name.');
  const used=[...LISTS[key][1]().filter(c=>c!==old),...(key==='incomes'?[...cats(),'Udhar','Repayment']:[])];need(!used.some(c=>c.toLowerCase()===name.toLowerCase()),'That name is already used.');return setList(key,old,name)})}
-function settings(){return`<div class="wide">${namesCard()}<section class="card"><h2>Expense categories</h2>${cats().map(c=>`<div class="row"><div>${esc(c)}</div>${c===OTHER?'<small>Fallback</small>':`<div class="acts">${btn('catedit',c,'Edit')}${btn('catdel',c,'Delete')}</div>`}</div>`).join('')}<div class="acts">${btn('catadd','','+ Add category','primary')}</div></section>${listCard('incomes')}${peopleCard()}
+function settings(){return`<div class="wide"><section class="card"><h2>Theme</h2>${swatches()}</section>${namesCard()}<section class="card"><h2>Expense categories</h2>${cats().map(c=>`<div class="row"><div>${esc(c)}</div>${c===OTHER?'<small>Fallback</small>':`<div class="acts">${btn('catedit',c,'Edit')}${btn('catdel',c,'Delete')}</div>`}</div>`).join('')}<div class="acts">${btn('catadd','','+ Add category','primary')}</div></section>${listCard('incomes')}${peopleCard()}
  <section class="card"><h2>Your data</h2><p class="mute">Back up regularly. Restoring replaces everything with the backup file.</p><div class="acts">${btn('backup','','Download backup')}${btn('csv','','Export CSV')}</div><label style="margin-top:12px">Restore from backup<input id="restore" type="file" accept=".json,application/json"></label><div class="acts" style="margin-top:18px">${btn('wipe','','Delete all data','r')}</div><p class="mute" style="margin-top:12px">Currency: Indian Rupee (₹)</p></section></div>`}
 
 const PAGES=[['home','Dashboard','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',home],['money','Money','M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11M16 13.5h4',ownership],['tx','Transactions','M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6M9 12h6',transactions],['udhar','Udhar','M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 8h5M19.500 5.500v5',udhar],['reports','Reports','M12 3v9h9A9 9 0 1 1 12 3z',reports],['savings','Savings','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',savings],['settings','Settings','M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4',settings]];
@@ -421,6 +482,25 @@ document.addEventListener('click',e=>{if(e.target.classList.contains('veil'))ret
  else if(act==='csv')save('moneytrack-transactions.csv',csv(),'text/csv');
  else if(act==='wipe')dialog('Delete all data','<p>This permanently removes every record, budget, goal and custom category.</p>'+field('word','Type DELETE to confirm','text',''),'Delete everything',v=>{need(v.word.trim().toUpperCase()==='DELETE','Type DELETE to confirm.');const ch={};for(const k in data)ch[k]=null;return commit(ch,'All data deleted')})});
 
+/* ===== themes and liquid button ===== */
+const SKINS=[['emerald','Emerald Glass','dark','linear-gradient(135deg,#0f5c55,#041b1c)'],['obsidian','Obsidian Chrome','dark','linear-gradient(135deg,#2c2c33,#050506)'],['teal','Teal Banking','dark','linear-gradient(135deg,#5d7f86,#213a41 60%,#a89d8c)'],['aurora','Aurora Glow','dark','linear-gradient(100deg,#ff9a5a,#d948d6 50%,#35b8ff)'],['pearl','Pearl White','light','linear-gradient(135deg,#fff,#d8d9dd)'],['mist','Liquid Mist','light','linear-gradient(135deg,#d3e3e4,#a9c0c3)'],['pastel','Pastel Light','light','linear-gradient(100deg,#d5f2e0,#e9deff 50%,#ffdeda)']];
+let skin='emerald';
+function setSkin(id,store){const k=SKINS.find(x=>x[0]===id)||SKINS[0],r=document.documentElement;skin=k[0];r.dataset.skin=k[0];r.dataset.theme=k[2];
+ document.querySelector('meta[name=theme-color]')?.setAttribute('content',getComputedStyle(r).getPropertyValue('--bg').trim());
+ if(store)try{localStorage.setItem('mt-skin',skin);localStorage.setItem('mt-look',k[2])}catch{}}
+const swatches=()=>`<div class="swatches">${SKINS.map(([id,name,mode_,bg])=>`<button type="button" data-skin-pick="${id}" class="${id===skin?'on':''}" aria-pressed="${id===skin}"><i style="background:${bg}"></i>${name}<br><small>${mode_==='dark'?'Dark':'Light'}</small></button>`).join('')}</div>`;
+try{setSkin(localStorage.getItem('mt-skin')||(localStorage.getItem('mt-look')==='light'?'pastel':'emerald'))}catch{setSkin('emerald')}
+const fab=document.createElement('div');fab.id='fab';
+fab.innerHTML='<button type="button" id="fabMain" aria-label="Quick add" aria-expanded="false"><span>+</span></button><div id="fabMenu"><button type="button" data-quick="income">Money</button><button type="button" data-quick="expense">Expense</button><button type="button" data-quick="move">Transfer</button></div>';
+document.body.append(fab);
+const fabSet=o=>{fab.classList.toggle('open',o);$('#fabMain').setAttribute('aria-expanded',o)};
+document.addEventListener('click',e=>{const b=e.target.closest('button');
+ if(b?.id==='fabMain')return fabSet(!fab.classList.contains('open'));fabSet(false);if(!b)return;
+ if(b.dataset.quick)form(b.dataset.quick);
+ if(b.id==='skinBtn'){ask=null;$('#modal').innerHTML=`<div class="veil"><form aria-label="Choose theme"><h2>Choose theme</h2>${swatches()}<button type="button" data-act="close" data-id="">Done</button></form></div>`}
+ if(b.dataset.skinPick){setSkin(b.dataset.skinPick,true);document.querySelectorAll('[data-skin-pick]').forEach(x=>{const on=x.dataset.skinPick===skin;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})}
+ if(b.dataset.page){const v=$('#view');v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');setTimeout(()=>v.classList.remove('enter'),700)}});
+let scrollTimer;addEventListener('scroll',()=>{const r=document.documentElement;r.classList.add('scrolling');clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>r.classList.remove('scrolling'),160)},{passive:true});
 function local(){try{localStorage.setItem('mt-probe','1');mode='local';const raw=localStorage.getItem('moneytrack');data=JSON.parse(raw)||{};if(raw&&!localStorage.getItem('moneytrack-before-ownership')&&!raw.includes('"parts"'))try{localStorage.setItem('moneytrack-before-ownership',raw)}catch{}}catch(e){mode=e instanceof SyntaxError?'error':'memory'}render()}
 document.documentElement.dataset.theme='dark';
 try{const t=localStorage.getItem('mt-look');document.documentElement.dataset.theme=t==='light'?'light':'dark'}catch{}
