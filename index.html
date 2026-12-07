@@ -58,6 +58,11 @@ nav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-spac
 
 /* ownership: frosted tiles in each person's colour */
 .owner,.oc{border-color:color-mix(in srgb,var(--o) 45%,transparent)!important;background-color:color-mix(in srgb,var(--o) 11%,var(--card))!important}
+.bx3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 8px}
+.bx{min-width:0;border-radius:14px;padding:8px 7px 9px;background:color-mix(in srgb,currentColor 7%,transparent);border:1px solid color-mix(in srgb,currentColor 13%,transparent)}
+.bx b{display:block;font-size:12px;font-weight:600;opacity:.82}
+.bl{display:flex;flex-wrap:wrap;gap:0 3px;margin-top:3px;font-size:13px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}.bl em{font-style:normal;font-weight:500;opacity:.65}
+.bl span{white-space:nowrap}.bl .s1{font-size:12px}.bl .s2{font-size:10.5px}
 .oh{display:flex;justify-content:space-between;align-items:center;gap:8px}.oh b{font-size:17px}.oc>small{display:block}
 .owner summary{list-style:none;padding:0;display:block}.owner summary::-webkit-details-marker{display:none}
 .chip{display:inline-block;font-size:11px;font-weight:600;border-radius:99px;padding:2px 10px;margin:3px 4px 0 0;background:color-mix(in srgb,var(--o,#99a) 24%,transparent);color:color-mix(in srgb,var(--o,#99a) 55%,var(--fg))}
@@ -573,13 +578,18 @@ nav [data-page=home] svg{fill:currentColor}
 /* MT-CSS-BEGIN */
 :root{--m-soft:cubic-bezier(.2,.9,.3,1.12);--m-snappy:cubic-bezier(.3,1.35,.5,1);--m-bouncy:cubic-bezier(.34,1.6,.5,1)}
 @supports(transition-timing-function:linear(0,1)){:root{--m-soft:linear(0,0.012,0.045,0.093,0.151,0.216,0.284,0.353,0.421,0.486,0.548,0.607,0.661,0.71,0.754,0.794,0.829,0.86,0.887,0.91,0.93,0.947,0.961,0.973,0.982,0.99,0.996,1.001,1.004,1.007,1.009,1.01,1.011,1.011,1);--m-snappy:linear(0,0.023,0.084,0.171,0.275,0.386,0.498,0.605,0.705,0.794,0.871,0.936,0.988,1.028,1.058,1.078,1.089,1.094,1.094,1.09,1.082,1.073,1.063,1.052,1.042,1.032,1.023,1.015,1.008,1.003,0.999,0.996,0.993,0.992,1);--m-bouncy:linear(0,0.043,0.154,0.309,0.484,0.659,0.821,0.96,1.069,1.146,1.193,1.213,1.211,1.192,1.162,1.125,1.087,1.051,1.019,0.993,0.974,0.962,0.955,0.954,0.957,0.963,0.97,0.978,0.986,0.993,1,1.004,1.007,1.009,1)}}
-/* ===== Motion: per-theme movement. Moves only transform and opacity, so it stays smooth. ===== */
-/* menu lens: a spring instead of a plain ease */
+/* ===== Motion: each theme moves in its own way. Only transform and opacity are animated, so it stays smooth. ===== */
 .lens{transition:transform .72s var(--m-snappy)}
-:root[data-skin=obsidian] .lens{transition:transform .8s var(--m-bouncy)}
-:root[data-skin=teal] .lens{transition:transform .62s var(--m-soft)}
+:root[data-skin=obsidian] .lens{transition:transform .85s var(--m-soft)}
+:root[data-skin=pearl] .lens{transition:transform .65s var(--m-soft)}
+:root[data-skin=dawn] .lens{transition:transform .62s var(--m-bouncy)}
+:root[data-skin=aurora] .lens{transition:transform .72s var(--m-bouncy)}
+:root[data-skin=teal] .lens{transition:transform .34s cubic-bezier(.7,0,.2,1)}
+:root[data-skin=mist] .lens{transition:transform .95s cubic-bezier(.25,.8,.25,1)}
+:root[data-skin=pastel] .lens{transition:transform .66s var(--m-bouncy)}
 @keyframes m-pop{0%{scale:.55}100%{scale:1}}
-nav button.on svg.i{animation:m-pop .6s var(--m-bouncy) both}
+:root:is([data-skin=obsidian],[data-skin=pearl],[data-skin=dawn],[data-skin=aurora]) nav button.on svg.i{animation:m-pop .6s var(--m-bouncy) both}
+.m-rip{position:absolute;top:50%;margin-top:-24px;width:48px;height:48px;border-radius:50%;border:2px solid var(--m-rip,#8f9cf2);pointer-events:none;z-index:3}
 
 /* pages arrive in their own way, one block after another */
 @keyframes m-settle{from{opacity:0;transform:scale(1.05)}}
@@ -616,31 +626,143 @@ nav button.on svg.i{animation:m-pop .6s var(--m-bouncy) both}
 .m-head{box-shadow:0 0 18px color-mix(in srgb,var(--ck-primary) 70%,transparent)}
 :root[data-skin^="cosmic"][data-theme] nav button.on svg.i{color:var(--ck-white)}
 
-/* bubble stack (Glow Glass, Liquid Mist): bubbles pour out of the + and swell under your finger */
+
+/* ===== + menu: five different mechanisms ===== */
 #fabMenu svg{display:none}
-:root:is([data-skin=aurora],[data-skin=mist]){--mi:#fff}
+:root:is([data-skin=aurora],[data-skin=mist]){--b1x:0px;--b1y:-68px;--b2x:0px;--b2y:-136px;--b3x:0px;--b3y:-204px;--gw:0px;--gh:204px}
+:root:is([data-skin=cosmic],[data-skin=cosmic-light]){--b1x:-68px;--b1y:0px;--b2x:-136px;--b2y:0px;--b3x:-204px;--b3y:0px;--gw:204px;--gh:0px}
+:root:is([data-skin=dawn],[data-skin=pastel]){--gw:0px;--gh:0px}
+:root[data-skin=dawn]{--sw:100deg;--mi:#6a5aa8}
+:root[data-skin=pastel]{--sw:-100deg;--mi:#5f6fc8}
+:root[data-skin=aurora],:root[data-skin^="cosmic"]{--mi:#fff}
 :root[data-skin=mist]{--mi:#56627c}
-:root:is([data-skin=aurora],[data-skin=mist]) .goo{right:-30px;top:auto;bottom:-30px;width:114px;height:420px;transition:opacity .2s}
-:root:is([data-skin=aurora],[data-skin=mist]) .goo i{top:auto;right:30px;bottom:30px;width:54px;height:54px;transform:none;transition:transform .66s var(--m-bouncy) calc((3 - var(--k,0))*35ms)}
-:root:is([data-skin=aurora],[data-skin=mist]) .goo i:nth-child(2){--k:1}:root:is([data-skin=aurora],[data-skin=mist]) .goo i:nth-child(3){--k:2}:root:is([data-skin=aurora],[data-skin=mist]) .goo i:nth-child(4){--k:3}
-:root:is([data-skin=aurora],[data-skin=mist]) #fab.open .goo i{width:54px;transform:translateY(calc(var(--k,0)*-68px));transition-delay:calc(var(--k,0)*55ms)}
+
+/* shared by every orb menu (liquid row, bubble stack, orbit arc) */
+:root:is([data-skin=aurora],[data-skin=mist],[data-skin=cosmic],[data-skin=cosmic-light],[data-skin=dawn],[data-skin=pastel]) #fab.open #fabMain{transform:none}
+:root:is([data-skin=aurora],[data-skin=mist],[data-skin=cosmic],[data-skin=cosmic-light],[data-skin=dawn],[data-skin=pastel]) #fabMenu{top:auto;bottom:0;right:0;width:54px;height:54px;padding:0;border:0!important;border-radius:0;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;opacity:1;visibility:hidden;transition:visibility 0s .8s}
+:root:is([data-skin=aurora],[data-skin=mist],[data-skin=cosmic],[data-skin=cosmic-light],[data-skin=dawn],[data-skin=pastel]) #fab.open #fabMenu{visibility:visible;transition:visibility 0s}
+:root:is([data-skin=aurora],[data-skin=mist],[data-skin=cosmic],[data-skin=cosmic-light],[data-skin=dawn],[data-skin=pastel]) #fabMenu button:nth-child(1){--k:1;--bx:var(--b1x);--by:var(--b1y);--th:172deg}
+:root:is([data-skin=aurora],[data-skin=mist],[data-skin=cosmic],[data-skin=cosmic-light],[data-skin=dawn],[data-skin=pastel]) #fabMenu button:nth-child(2){--k:2;--bx:var(--b2x);--by:var(--b2y);--th:135deg}
+:root:is([data-skin=aurora],[data-skin=mist],[data-skin=cosmic],[data-skin=cosmic-light],[data-skin=dawn],[data-skin=pastel]) #fabMenu button:nth-child(3){--k:3;--bx:var(--b3x);--by:var(--b3y);--th:98deg}
+:root:is([data-skin=aurora],[data-skin=mist],[data-skin=cosmic],[data-skin=cosmic-light],[data-skin=dawn],[data-skin=pastel]) #fab #fabMenu button{position:absolute;right:1px;bottom:1px;width:52px;height:52px;flex:none;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;font-size:0;line-height:0;color:var(--mi);transform:translate(0,0) scale(.5);opacity:0;scale:var(--s,1);transform-origin:50% 50%;transition:transform .66s var(--m-bouncy) calc((3 - var(--k))*35ms),opacity .18s calc((3 - var(--k))*35ms),scale .14s ease-out}
+:root:is([data-skin=aurora],[data-skin=mist],[data-skin=cosmic],[data-skin=cosmic-light],[data-skin=dawn],[data-skin=pastel]) #fab.open #fabMenu button{transform:translate(var(--bx),var(--by)) scale(1);opacity:1;transition:transform .66s var(--m-bouncy) calc((var(--k) - 1)*55ms),opacity .12s calc((var(--k) - 1)*55ms),scale .14s ease-out}
+:root:is([data-skin=aurora],[data-skin=mist],[data-skin=cosmic],[data-skin=cosmic-light],[data-skin=dawn],[data-skin=pastel]) #fabMenu button svg{display:block;position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:root:is([data-skin=aurora],[data-skin=mist],[data-skin=cosmic],[data-skin=cosmic-light],[data-skin=dawn],[data-skin=pastel]) #fabMenu button::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;transition:opacity .25s}
+:root:is([data-skin=aurora],[data-skin=mist],[data-skin=cosmic],[data-skin=cosmic-light],[data-skin=dawn],[data-skin=pastel]) #fabMenu button::after{content:attr(data-l);position:absolute;right:calc(100% + 12px);top:50%;margin-top:-17px;height:34px;padding:0 14px;display:flex;align-items:center;border-radius:99px;font:600 13px/1 system-ui,sans-serif;white-space:nowrap;color:var(--fg);transition:opacity .25s}
+
+/* goo (liquid) for rows and stacks: blobs pour out of the + and join up */
+:root:is([data-skin=aurora],[data-skin=mist],[data-skin=cosmic],[data-skin=cosmic-light]) .goo{top:auto;left:auto;right:-30px;bottom:-30px;width:calc(114px + var(--gw));height:calc(114px + var(--gh));transition:opacity .2s}
+:root:is([data-skin=aurora],[data-skin=mist],[data-skin=cosmic],[data-skin=cosmic-light]) .goo i{top:auto;left:auto;right:30px;bottom:30px;width:54px;height:54px;transform:none;transition:transform .66s var(--m-bouncy) calc((3 - var(--k,0))*35ms)}
+:root:is([data-skin=aurora],[data-skin=mist],[data-skin=cosmic],[data-skin=cosmic-light]) .goo i:nth-child(2){--k:1;--tx:var(--b1x);--ty:var(--b1y)}
+:root:is([data-skin=aurora],[data-skin=mist],[data-skin=cosmic],[data-skin=cosmic-light]) .goo i:nth-child(3){--k:2;--tx:var(--b2x);--ty:var(--b2y)}
+:root:is([data-skin=aurora],[data-skin=mist],[data-skin=cosmic],[data-skin=cosmic-light]) .goo i:nth-child(4){--k:3;--tx:var(--b3x);--ty:var(--b3y)}
+:root:is([data-skin=aurora],[data-skin=mist],[data-skin=cosmic],[data-skin=cosmic-light]) #fab.open .goo i{width:54px;transform:translate(var(--tx,0px),var(--ty,0px));transition-delay:calc(var(--k,0)*55ms)}
+:root:is([data-skin=aurora],[data-skin=mist],[data-skin=cosmic],[data-skin=cosmic-light]) #fab.moving #fabMenu button::before,:root:is([data-skin=aurora],[data-skin=mist],[data-skin=cosmic],[data-skin=cosmic-light]) #fab.moving #fabMenu button::after{opacity:0;transition:none}
 :root[data-skin=mist] .goo i{background:#eceff6}
 :root[data-skin=aurora] .goo i{background:#b9cbf2}
-:root:is([data-skin=aurora],[data-skin=mist]) #fab.open #fabMain{transform:none}
-:root:is([data-skin=aurora],[data-skin=mist]) #fabMenu{top:auto;bottom:0;right:0;width:54px;height:54px;padding:0;border:0;border-radius:0;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;opacity:1;visibility:hidden;transition:visibility 0s .8s}
-:root:is([data-skin=aurora],[data-skin=mist]) #fab.open #fabMenu{visibility:visible;transition:visibility 0s}
-:root:is([data-skin=aurora],[data-skin=mist]) #fabMenu button:nth-child(1){--k:1}:root:is([data-skin=aurora],[data-skin=mist]) #fabMenu button:nth-child(2){--k:2}:root:is([data-skin=aurora],[data-skin=mist]) #fabMenu button:nth-child(3){--k:3}
-:root:is([data-skin=aurora],[data-skin=mist]) #fab #fabMenu button{position:absolute;right:1px;bottom:calc(var(--k)*68px + 1px);width:52px;height:52px;flex:none;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;font-size:0;line-height:0;color:var(--mi);transform:translateY(calc(var(--k)*68px)) scale(.5);opacity:0;scale:var(--s,1);transform-origin:100% 50%;transition:transform .66s var(--m-bouncy) calc((3 - var(--k))*35ms),opacity .18s calc((3 - var(--k))*35ms),scale .14s ease-out}
-:root:is([data-skin=aurora],[data-skin=mist]) #fab.open #fabMenu button{transform:none;opacity:1;transition:transform .66s var(--m-bouncy) calc((var(--k) - 1)*55ms),opacity .12s calc((var(--k) - 1)*55ms),scale .14s ease-out}
-:root:is([data-skin=aurora],[data-skin=mist]) #fabMenu button svg{display:block;position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-:root:is([data-skin=aurora],[data-skin=mist]) #fabMenu button::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;transition:opacity .25s}
-:root:is([data-skin=aurora],[data-skin=mist]) #fabMenu button::after{content:attr(data-l);position:absolute;right:calc(100% + 12px);top:50%;margin-top:-17px;height:34px;padding:0 14px;display:flex;align-items:center;border-radius:99px;font:600 13px/1 system-ui,sans-serif;white-space:nowrap;color:var(--fg);transition:opacity .25s}
-:root:is([data-skin=aurora],[data-skin=mist]) #fab.moving #fabMenu button::before,:root:is([data-skin=aurora],[data-skin=mist]) #fab.moving #fabMenu button::after{opacity:0;transition:none}
+:root[data-skin^="cosmic"] .goo i{background:var(--ck-primary)!important}
+
+/* menus without goo: the + keeps its own round body */
+:root:is([data-skin=dawn],[data-skin=pastel],[data-skin=pearl],[data-skin=teal],[data-skin=obsidian]) .goo i:nth-child(n+2){display:none}
+:root:is([data-skin=dawn],[data-skin=pastel],[data-skin=pearl],[data-skin=teal],[data-skin=obsidian]) #fab.open .goo i:first-child{transform:none;width:54px}
+
+/* 1. Cosmic: a row of glowing orbs streams out to the left, labels underneath */
+:root:is([data-skin=cosmic],[data-skin=cosmic-light]) #fabMenu button::before{background:radial-gradient(circle at 34% 24%,var(--ck-head-1),var(--ck-primary) 60%,var(--ck-violet));box-shadow:0 0 18px color-mix(in srgb,var(--ck-primary) 65%,transparent)}
+:root:is([data-skin=cosmic],[data-skin=cosmic-light]) #fabMenu button::after{right:50%;top:auto;bottom:calc(100% + 7px);margin:0;transform:translateX(50%);height:auto;padding:0;background:none;border:0;box-shadow:none;font-size:12px;text-shadow:none}
+
+/* 2. Glow Glass and Liquid Mist: bubbles pour upward, labels beside them */
 :root[data-skin=mist] #fabMenu button::before{background:radial-gradient(circle at 32% 22%,#fff,rgba(255,255,255,.62) 45%,rgba(255,255,255,.34)),rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.9);box-shadow:inset 3px 3px 5px rgba(255,255,255,.95),inset -4px -7px 12px rgba(110,125,155,.28),0 12px 22px rgba(55,70,100,.24)}
 :root[data-skin=mist] #fabMenu button::after{background:rgba(255,255,255,.8);border:1px solid #fff;box-shadow:0 8px 16px rgba(55,70,100,.18)}
 :root[data-skin=aurora] #fabMenu button::before{background:radial-gradient(circle at 30% 18%,rgba(255,255,255,.78),transparent 38%),radial-gradient(circle at 70% 88%,rgba(190,225,255,.6),transparent 42%),rgba(150,180,240,.3);border:1px solid rgba(255,255,255,.6);box-shadow:inset 3px 3px 4px rgba(255,255,255,.9),inset -3px -3px 6px rgba(255,255,255,.55),inset 0 0 14px rgba(50,80,170,.4),0 10px 20px rgba(15,20,70,.4)}
 :root[data-skin=aurora] #fabMenu button::after{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 2px 2px -1px rgba(255,255,255,.8),0 8px 16px rgba(15,22,60,.3);text-shadow:0 1px 3px rgba(15,25,60,.45);color:#fff}
+
+/* 3. Soft Dawn and Pastel Light: orbs swing out along an arc, like a hand fan */
+:root:is([data-skin=dawn],[data-skin=pastel]) #fabMenu button:nth-child(1){--bx:-103px;--by:-14px}
+:root:is([data-skin=dawn],[data-skin=pastel]) #fabMenu button:nth-child(2){--bx:-73px;--by:-73px}
+:root:is([data-skin=dawn],[data-skin=pastel]) #fabMenu button:nth-child(3){--bx:-14px;--by:-103px}
+:root:is([data-skin=dawn],[data-skin=pastel]) #fab #fabMenu button{transform:rotate(calc((var(--th) + var(--sw))*-1)) translateX(0px) rotate(calc(var(--th) + var(--sw))) scale(.4)}
+:root:is([data-skin=dawn],[data-skin=pastel]) #fab.open #fabMenu button{transform:rotate(calc(var(--th)*-1)) translateX(104px) rotate(var(--th)) scale(1)}
+:root[data-skin=dawn] #fabMenu button::before{background:linear-gradient(180deg,#fff,#efe7ff);border:1px solid #fff;box-shadow:inset 0 1px 0 #fff,0 10px 20px rgba(110,90,170,.32)}
+:root[data-skin=dawn] #fabMenu button::after{background:rgba(255,255,255,.92);border:1px solid #fff;box-shadow:0 8px 16px rgba(110,90,170,.2)}
+:root[data-skin=pastel] #fabMenu button::before{background:radial-gradient(circle at 30% 22%,#fff,#e9edff 55%,#d8dcff);border:1px solid #fff;box-shadow:inset 0 1px 0 #fff,0 10px 20px rgba(110,120,200,.32)}
+:root[data-skin=pastel] #fabMenu button::after{background:rgba(255,255,255,.92);border:1px solid #fff;box-shadow:0 8px 16px rgba(110,120,200,.2)}
+
+/* 4. White Glass and Slate Banking: a card grows out of the + and its rows settle in one by one */
+:root:is([data-skin=pearl],[data-skin=teal]) #fab.open #fabMain{transform:none}
+:root:is([data-skin=pearl],[data-skin=teal]) #fab #fabMenu{top:auto;bottom:66px;right:0;width:204px;height:auto;display:flex;flex-direction:column;padding:6px;transform-origin:100% 100%;transform:scale(.3);opacity:0;visibility:hidden;transition:transform .5s var(--m-soft),opacity .18s,visibility 0s .5s}
+:root:is([data-skin=pearl],[data-skin=teal]) #fab.open #fabMenu{transform:scale(1);opacity:1;visibility:visible;transition:transform .66s var(--m-bouncy),opacity .2s,visibility 0s}
+:root:is([data-skin=pearl],[data-skin=teal]) #fab #fabMenu button{display:flex;align-items:center;justify-content:flex-start;gap:12px;flex:none;height:46px;padding:0 14px;font-size:14px;font-weight:600;text-align:left;opacity:0;translate:0 10px;transition:opacity .2s,translate .3s}
+:root:is([data-skin=pearl],[data-skin=teal]) #fab.open #fabMenu button{opacity:1;translate:0 0;transition:opacity .25s calc(.14s + (var(--k) - 1)*60ms),translate .6s var(--m-bouncy) calc(.14s + (var(--k) - 1)*60ms)}
+:root:is([data-skin=pearl],[data-skin=teal]) #fabMenu button:nth-child(1){--k:1}:root:is([data-skin=pearl],[data-skin=teal]) #fabMenu button:nth-child(2){--k:2}:root:is([data-skin=pearl],[data-skin=teal]) #fabMenu button:nth-child(3){--k:3}
+:root:is([data-skin=pearl],[data-skin=teal]) #fabMenu button svg{display:block;width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:root[data-skin=pearl] #fab #fabMenu{border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(243,246,252,.94))!important;border:1px solid #fff!important;box-shadow:0 20px 44px rgba(90,100,140,.3),inset 0 1px 0 #fff!important;-webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important}
+:root[data-skin=pearl] #fabMenu button{border-radius:20px;color:var(--fg)}
+:root[data-skin=pearl] #fabMenu button svg{color:#5b6fa8}
+:root[data-skin=pearl] #fabMenu button:active{background:rgba(120,140,200,.14)}
+:root[data-skin=teal] #fab #fabMenu{border-radius:16px;background:rgba(22,34,46,.96)!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:0 20px 44px rgba(0,0,0,.5)!important}
+:root[data-skin=teal] #fabMenu button{border-radius:11px;color:var(--fg)}
+:root[data-skin=teal] #fabMenu button+button{border-top:1px solid rgba(255,255,255,.08)}
+:root[data-skin=teal] #fabMenu button svg{color:#8fc2ff}
+:root[data-skin=teal] #fabMenu button:active{background:rgba(255,255,255,.09)}
+
+/* 5. Black Glass: dark glass bars wipe out of the + from right to left, then the sheen crosses them */
+:root:is([data-skin=obsidian]) #fab.open #fabMain{transform:none}
+:root:is([data-skin=obsidian]) #fab #fabMenu{top:auto;bottom:0;right:0;width:54px;height:54px;padding:0;border:0!important;border-radius:0;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;opacity:1;visibility:hidden;transition:visibility 0s .6s}
+:root:is([data-skin=obsidian]) #fab.open #fabMenu{visibility:visible;transition:visibility 0s}
+:root:is([data-skin=obsidian]) #fabMenu button:nth-child(1){--k:1}:root:is([data-skin=obsidian]) #fabMenu button:nth-child(2){--k:2}:root:is([data-skin=obsidian]) #fabMenu button:nth-child(3){--k:3}
+:root:is([data-skin=obsidian]) #fab #fabMenu button{position:absolute;right:0;bottom:calc(66px + (var(--k) - 1)*52px);width:166px;height:44px;flex:none;display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:0 16px;border-radius:15px;font-size:14px;font-weight:600;color:#f1f3f8;text-align:left;background:linear-gradient(180deg,rgba(60,62,72,.97),rgba(24,25,31,.97));border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 12px 24px rgba(0,0,0,.5);clip-path:inset(-30px -30px -30px 100%);opacity:0;transform:translateX(28px);transition:clip-path .34s cubic-bezier(.6,0,.2,1) calc((3 - var(--k))*40ms),transform .34s ease-in calc((3 - var(--k))*40ms),opacity .2s calc((3 - var(--k))*40ms)}
+:root:is([data-skin=obsidian]) #fab.open #fabMenu button{clip-path:inset(-30px -30px -30px -30px);opacity:1;transform:none;transition:clip-path .55s cubic-bezier(.2,.8,.2,1) calc((var(--k) - 1)*75ms),transform .65s var(--m-bouncy) calc((var(--k) - 1)*75ms),opacity .12s calc((var(--k) - 1)*75ms)}
+:root:is([data-skin=obsidian]) #fabMenu button svg{display:block;width:20px;height:20px;flex:none;fill:none;stroke:#b9c6ee;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:root:is([data-skin=obsidian]) #fabMenu button:active{filter:brightness(1.25)}
 /* MT-CSS-END */
+/* BX-CSS-BEGIN */
+/* ===== Cash / UPI / Card boxes: one look per theme ===== */
+:root{--bt-cash:#c97d12;--bt-upi:#6552dc;--bt-bank:#2a6fd8}
+:root[data-theme="dark"]{--bt-cash:#ffc266;--bt-upi:#ab9fff;--bt-bank:#72b3ff}
+.bx[data-bx=cash]{--bt:var(--bt-cash)}.bx[data-bx=upi]{--bt:var(--bt-upi)}.bx[data-bx=bank]{--bt:var(--bt-bank)}
+.bx{position:relative;transition:scale .35s var(--m-bouncy,ease)}
+.bx:active{scale:.96}
+.bx b{display:flex;align-items:center;gap:5px;opacity:1}
+.bx b svg{width:15px;height:15px;flex:none;fill:none;stroke:var(--bt);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bl span{white-space:nowrap}
+#view.enter .bx{animation:m-popin .62s var(--m-bouncy,ease) backwards;animation-delay:calc(var(--bi,0)*70ms + 160ms)}
+.bx[data-bx=cash]{--bi:0}.bx[data-bx=upi]{--bi:1}.bx[data-bx=bank]{--bi:2}
+
+/* Cosmic Dark and Light: dark surface, a thin violet-to-blue edge that fades out, a soft glow in the box's own colour */
+:root[data-skin^="cosmic"] .bx{border:1px solid transparent;border-radius:16px;background:linear-gradient(var(--ck-bg-surface),var(--ck-bg-surface)) padding-box,linear-gradient(140deg,color-mix(in srgb,var(--bt) 70%,transparent),transparent 62%) border-box;box-shadow:0 0 24px color-mix(in srgb,var(--bt) 16%,transparent)}
+:root[data-skin="cosmic-light"] .bx{box-shadow:0 8px 20px color-mix(in srgb,var(--bt) 18%,transparent)}
+
+/* Black Glass: black glass with a chrome edge and a light line along the top */
+:root[data-skin=obsidian] .bx{--bt:#c3cdea;border-radius:16px;color:#f2f4f9;background:linear-gradient(180deg,rgba(66,68,80,.96),rgba(20,21,27,.96));border:1px solid rgba(255,255,255,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -10px 16px rgba(0,0,0,.4),0 8px 16px rgba(0,0,0,.5)}
+
+/* White Glass: raised pearl discs, no outline */
+:root[data-skin=pearl] .bx{border:0;border-radius:20px;background:linear-gradient(180deg,#fff,#eceff6);box-shadow:0 9px 18px rgba(90,100,140,.2),inset 0 1px 0 #fff,inset 0 -3px 6px rgba(120,130,170,.16)}
+
+/* Soft Dawn: warm tinted pillows, each in its own colour */
+:root[data-skin=dawn] .bx{border:1px solid #fff;border-radius:22px;background:linear-gradient(160deg,color-mix(in srgb,var(--bt) 26%,#fff),color-mix(in srgb,var(--bt) 9%,#fff));box-shadow:0 8px 16px color-mix(in srgb,var(--bt) 20%,transparent),inset 0 1px 0 #fff}
+
+/* Glow Glass: clear glass bubbles with a bright top highlight and a blue inner glow */
+:root[data-skin=aurora] .bx{border:1px solid rgba(255,255,255,.5);border-radius:22px;color:#fff;text-shadow:0 1px 3px rgba(15,25,60,.4);background:radial-gradient(circle at 28% 12%,rgba(255,255,255,.55),transparent 44%),radial-gradient(circle at 72% 92%,rgba(190,225,255,.35),transparent 46%),rgba(150,180,240,.2);box-shadow:inset 2px 2px 3px rgba(255,255,255,.7),inset -2px -2px 6px rgba(255,255,255,.28),inset 0 0 14px rgba(50,80,170,.32),0 8px 16px rgba(15,20,70,.36)}
+:root[data-skin=aurora] .bx b svg{stroke:#fff}
+
+/* Liquid Mist: frosted milk glass, soft inner shadows */
+:root[data-skin=mist] .bx{border:1px solid rgba(255,255,255,.9);border-radius:22px;background:radial-gradient(circle at 30% 12%,#fff,rgba(255,255,255,.58) 52%,rgba(255,255,255,.32));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 2px 3px 5px rgba(255,255,255,.95),inset -3px -6px 10px rgba(110,125,155,.22),0 10px 18px rgba(55,70,100,.18)}
+
+/* Slate Banking: flat slate tiles with a coloured top bar, like a bank statement card */
+:root[data-skin=teal] .bx{border:1px solid rgba(255,255,255,.12);border-top:3px solid var(--bt);border-radius:10px;background:rgba(255,255,255,.06);box-shadow:none}
+:root[data-skin=teal] .bl span{letter-spacing:.01em}
+
+/* Pastel Light: soft pastel tiles, each tinted by its own colour */
+:root[data-skin=pastel] .bx{border:1px solid #fff;border-radius:20px;background:color-mix(in srgb,var(--bt) 15%,#fff);box-shadow:0 8px 16px color-mix(in srgb,var(--bt) 22%,transparent)}
+/* Slate Banking cards sit in a swipe row, so give them room and keep B: and the amount on one line */
+:root[data-skin=teal] body[data-view=home] #view>.quick+.wide>.oc{flex:0 0 90%!important;max-width:350px!important}
+:root[data-skin=teal] .bx{padding:8px 6px 9px}
+:root[data-skin=teal] .bx b{gap:4px;font-size:11.5px}
+:root[data-skin=teal] .bx b svg{width:13px;height:13px}
+:root[data-skin=teal] .bl{flex-wrap:nowrap;font-size:12px;gap:0 2px}
+:root[data-skin=teal] .bl .s1{font-size:11.5px}:root[data-skin=teal] .bl .s2{font-size:10px}
+@media(prefers-reduced-motion:reduce){#view.enter .bx{animation:none}}
+/* BX-CSS-END */
 #lock:empty{display:none}#lock{max-width:380px;margin:0 auto;padding:12vh 16px}#lock form{padding:0;border-radius:0;background:none;border:0}
 </style>
 <div id="lock"></div><div class="app">
@@ -714,9 +836,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ck-page],[
 <script>
 /* ===== Motion: spring menus, liquid orb, bubble + button, number count-up. No libraries, works offline. ===== */
 const MT=(()=>{
- const NAV={cosmic:'liquid','cosmic-light':'liquid',obsidian:'sheen',pearl:'jelly',dawn:'jelly',aurora:'jelly',teal:'glide',mist:'jelly',pastel:'jelly'};
+ const NAV={cosmic:'liquid','cosmic-light':'liquid',obsidian:'spin',pearl:'lift',dawn:'hop',aurora:'wobble',teal:'snap',mist:'wave',pastel:'pop'};
  const JELLY={obsidian:.04,pearl:.22,dawn:.32,aurora:.4,mist:.3,pastel:.36,teal:.07};
- const BUBBLE=['aurora','mist'];
+ const BUBBLE=['aurora','mist','cosmic','cosmic-light'];
  const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const skin=()=>root.dataset.skin||'';
  const mode=()=>NAV[skin()]||'jelly';
@@ -755,12 +877,26 @@ const MT=(()=>{
   bar.style.left=(lo-x0)+'px';bar.style.width=dx+'px';
   bar.animate([{transform:`translateX(${x0}px) scaleY(0)`,opacity:1,offset:0},{transform:`translateX(${x0}px) scaleY(1)`,opacity:1,offset:.3},{transform:`translateX(${x0}px) scaleY(.2)`,opacity:1,offset:.75},{transform:`translateX(${x0}px) scaleY(0)`,opacity:0,offset:1}],{duration:D,easing:'ease-in-out',...keep}).onfinish=()=>{bar.getAnimations().forEach(x=>x.cancel())};
  }
- /* ---- jelly: the lens stretches toward where it is going, then settles ---- */
- function jelly(a,b){const l=nav().querySelector('.lens');if(!l||l.hidden)return;const amp=JELLY[skin()]??.25,d=Math.abs(b-a),dir=b>a?1:-1;
-  const sx=1+Math.min(amp*(.6+.4*d),1.1),sy=1-Math.min(amp*.32,.2);
-  l.style.transformOrigin=dir>0?'18% 50%':'82% 50%';
-  l.animate([{scale:'1 1'},{scale:`${sx} ${sy}`,offset:.32},{scale:`${1-amp*.18} ${1+amp*.12}`,offset:.72},{scale:'1 1'}],{duration:620,easing:'ease-out'});
- }
+ /* ---- one nav motion per theme ---- */
+ const btn=n=>nav().querySelector(`[data-page="${PAGES[n][0]}"]`),lens=()=>nav().querySelector('.lens'),ico=n=>btn(n).querySelector('svg');
+ function ring(n){const b=btn(n),r=document.createElement('i');r.className='m-rip';r.style.left=(b.offsetLeft+b.offsetWidth/2-24)+'px';nav().appendChild(r);
+  r.animate([{scale:'.35',opacity:.75},{scale:'2.3',opacity:0}],{duration:720,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>r.remove()}
+ const FX={
+  /* Black Glass: the chrome ring spins one full turn while a light sweeps the glass */
+  spin(a,b){const l=lens();l&&l.animate([{rotate:'0deg'},{rotate:b>a?'360deg':'-360deg'}],{duration:820,easing:'cubic-bezier(.2,.8,.2,1)'});sheen(a,b)},
+  /* White Glass: the raised disc lifts off the bar, glides, and sets back down */
+  lift(a,b){const l=lens();l&&l.animate([{translate:'0 0',scale:'1'},{translate:'0 -13px',scale:'1.12',offset:.42},{translate:'0 0',scale:'1'}],{duration:760,easing:'cubic-bezier(.3,0,.2,1)'})},
+  /* Soft Dawn: the pill hops in an arc and squashes when it lands */
+  hop(a,b){const l=lens();l&&l.animate([{translate:'0 0',scale:'1 1'},{translate:'0 -20px',scale:'.9 1.14',offset:.42},{translate:'0 0',scale:'1.3 .72',offset:.78},{translate:'0 0',scale:'.95 1.06',offset:.9},{translate:'0 0',scale:'1 1'}],{duration:760,easing:'ease-in-out'})},
+  /* Glow Glass: the bubble arrives, then wobbles like jelly */
+  wobble(a,b){const l=lens();l&&l.animate([{scale:'1 1'},{scale:'1.2 .82',offset:.25},{scale:'.88 1.12',offset:.45},{scale:'1.07 .95',offset:.65},{scale:'.98 1.02',offset:.82},{scale:'1 1'}],{duration:980,delay:140,easing:'ease-out'})},
+  /* Slate Banking: a crisp snap, the new icon drops into place */
+  snap(a,b){const i=ico(b),l=lens();l&&l.animate([{scale:'1 1'},{scale:'1 .86',offset:.4},{scale:'1 1'}],{duration:340});i&&i.animate([{translate:'0 -9px',opacity:.15},{translate:'0 0',opacity:1}],{duration:380,easing:'cubic-bezier(.2,.9,.3,1)'})},
+  /* Liquid Mist: a wave runs through the whole bar, away from the tapped tab */
+  wave(a,b){for(let i=0;i<6;i++){const e=btn(i);e.animate([{translate:'0 0'},{translate:'0 -7px',offset:.35},{translate:'0 2px',offset:.7},{translate:'0 0'}],{duration:680,delay:Math.abs(i-b)*75,easing:'ease-in-out'})}},
+  /* Pastel Light: the icon pops with a little wiggle and a ring spreads out */
+  pop(a,b){const i=ico(b);i&&i.animate([{scale:'.5',rotate:'-25deg'},{scale:'1.35',rotate:'12deg',offset:.55},{scale:'.94',rotate:'-4deg',offset:.8},{scale:'1',rotate:'0deg'}],{duration:660,easing:'ease-out'});ring(b)}
+ };
  /* ---- Black Glass: one specular sweep across the glass ---- */
  function sheen(a,b){const s=nav().querySelector('.m-sheen b');if(!s)return;const w=nav().offsetWidth,dir=b>a?1:-1;
   s.animate([{transform:`translateX(${dir>0?-60:w+60}px) skewX(-18deg)`,opacity:0},{opacity:1,offset:.25},{opacity:1,offset:.7},{transform:`translateX(${dir>0?w+60:-60}px) skewX(-18deg)`,opacity:0}],{duration:760,easing:'cubic-bezier(.4,0,.2,1)'});
@@ -768,7 +904,7 @@ const MT=(()=>{
  /* ---- numbers count up (and tick to the new value after a payment) ---- */
  const seen={};
  function count(page){const my=++tok;
-  document.querySelectorAll('#view .big,#view .num').forEach((el,i)=>{const full=el.textContent,m=/^(\D*)(\d[\d,]*)(\.\d+)?(\D*)$/.exec(full.trim());if(!m)return;
+  document.querySelectorAll('#view .big,#view .num,#view .bl span').forEach((el,i)=>{const full=el.textContent,m=/^(\D*)(\d[\d,]*)(\.\d+)?(\D*)$/.exec(full.trim());if(!m)return;
    const key=page+'|'+i,to=parseFloat(m[2].replace(/,/g,'')+(m[3]||'')),from=seen[key]??0;seen[key]=to;if(from===to||reduce.matches)return;
    const dec=m[3]?m[3].length-1:0,f=new Intl.NumberFormat('en-IN',{minimumFractionDigits:dec,maximumFractionDigits:dec}),t0=performance.now(),D=Math.min(900,420+Math.abs(to-from)/40);
    const step=t=>{if(my!==tok||!el.isConnected)return;const p=Math.min(1,(t-t0)/D),e=p===1?1:1-Math.pow(2,-10*p);
@@ -779,17 +915,18 @@ const MT=(()=>{
  const stagger=()=>[...document.querySelectorAll('#view>*')].forEach((e,i)=>e.style.setProperty('--i',Math.min(i,7)));
  /* ---- bubble stack: bubbles swell as the pointer passes over them ---- */
  let raf=0,px=0,py=0;
- function mag(){raf=0;const fab=document.getElementById('fab'),bs=[...fab.querySelectorAll('#fabMenu button')];
-  if(!BUBBLE.includes(skin())||!fab.classList.contains('open')){bs.forEach(b=>b.style.removeProperty('--s'));return}
-  const r=fab.getBoundingClientRect(),near=Math.abs(px-(r.right-27))<120;
-  bs.forEach((b,k)=>{const cy=r.bottom-27-(k+1)*68,d=Math.abs(py-cy);b.style.setProperty('--s',near?(1+.42*Math.exp(-Math.pow(d/60,2))).toFixed(3):1)})}
+ function mag(){raf=0;const fab=document.getElementById('fab');if(!fab)return;
+  const orb=BUBBLE.includes(skin())||['dawn','pastel'].includes(skin());
+  fab.querySelectorAll('#fabMenu button').forEach(b=>{if(!orb||!fab.classList.contains('open')){b.style.removeProperty('--s');return}
+   const r=b.getBoundingClientRect(),d=Math.hypot(px-(r.left+r.width/2),py-(r.top+r.height/2));
+   b.style.setProperty('--s',(1+.4*Math.exp(-Math.pow(d/62,2))).toFixed(3))})}
  document.addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;if(!raf&&document.getElementById('fab')?.classList.contains('open'))raf=requestAnimationFrame(mag)},{passive:true});
  document.addEventListener('click',()=>setTimeout(()=>{if(!raf)raf=requestAnimationFrame(mag)},0));
 
  function run(page){build();const n=idx(page),m=mode();
   const moved=prev!==null&&n>=0&&prev>=0&&n!==prev&&!reduce.matches;
   if(m==='liquid'&&goo){if(n<0)goo.hidden=true;else{goo.hidden=false;if(moved)liquid(prev,n);else put(n)}}
-  else if(moved){if(m==='sheen')sheen(prev,n);jelly(prev,n)}
+  else if(moved&&FX[m])FX[m](prev,n)
   if(n>=0)prev=n;
   stagger();count(page)}
  new MutationObserver(()=>{build();const k=idx(page);if(k>=0)prev=k;if(mode()==='liquid'&&k>=0)put(k)}).observe(root,{attributes:true,attributeFilter:['data-skin']});
@@ -839,9 +976,10 @@ const acct=(id,src=data)=>accounts(src).find(a=>a.id===id)||{id,name:'Removed ac
 const flowSign=(v,src)=>v.k==='tx'?(v.type==='income'?1:-1):v.k==='debt'?(v.dir==='lent'?-1:1):(src[v.debt]?.dir==='lent'?1:-1);
 const partsOf=v=>v.parts||[{acct:legacyId(v.method),owner:'none',amount:v.amount}];
 function legs(src=data){const out=[];for(const[id,v]of Object.entries(src)){
-  if(v.k==='move'){out.push({id,v,...v.from,flow:-v.amount},{id,v,...v.to,flow:v.amount})}
-  else if(['tx','debt','pay'].includes(v.k)&&(v.k!=='pay'||src[v.debt])){const s=flowSign(v,src);for(const p of partsOf(v))out.push({id,v,acct:p.acct,owner:p.owner,flow:s*p.amount})}
-  else if(v.k==='acct')for(const[o,n]of Object.entries(v.open||{}))if(n)out.push({id,v,acct:id,owner:o,flow:n,opening:true})}
+  if(v.k==='move'){const same=v.from.owner===v.to.owner,c=v.cls,ko=same?'moveOut':c==='loan'?'loanOut':c==='repay'?'loanRepay':c==='assign'?'assignOut':'sent',ki=same?'moveIn':c==='loan'?'loanIn':c==='repay'?'loanBack':c==='assign'?'assignIn':'got';
+   out.push({id,v,...v.from,flow:-v.amount,date:v.date,kind:ko},{id,v,...v.to,flow:v.amount,date:v.date,kind:ki})}
+  else if(['tx','debt','pay'].includes(v.k)&&(v.k!=='pay'||src[v.debt])){const s=flowSign(v,src),kind=v.k==='tx'?v.type:v.k==='debt'?(v.dir==='lent'?'lendOut':'borrowIn'):(src[v.debt]?.dir==='lent'?'lendBack':'borrowBack');for(const p of partsOf(v))out.push({id,v,acct:p.acct,owner:p.owner,flow:s*p.amount,date:v.date,kind})}
+  else if(v.k==='acct')for(const[o,n]of Object.entries(v.open||{}))if(n)out.push({id,v,acct:id,owner:o,flow:n,opening:true,kind:'open',date:'0000-00-00'})}
  return out}
 function balances(src=data){const b={};for(const l of legs(src)){const k=l.acct+'|'+l.owner;b[k]=(b[k]||0)+Math.round(l.flow*100)}return b}
 const bal=(test=()=>true)=>Object.entries(balances()).reduce((s,[k,v])=>{const[a,o]=k.split('|');return test(a,o)?s+v:s},0)/100;
@@ -851,10 +989,43 @@ function guard(ch){if(data.prefs?.overdraft)return;const next={...data};for(cons
  const a=balances(data),b=balances(next);for(const[k,v]of Object.entries(b)){const[ac,o]=k.split('|');if(o!=='none'&&v<0&&v<(a[k]||0))throw`Not enough ${owner(o).name.toLowerCase()==='my money'?'of my money':'in '+owner(o).name} in ${acct(ac,next).name}. Available: ${money((a[k]||0)/100)}.`}}
 const floans=()=>of('move').filter(m=>m.cls==='loan').map(m=>{const reps=of('move').filter(r=>r.cls==='repay'&&r.loan===m.id),paid=sum(reps);return{...m,reps,paid,left:Math.max(0,Math.round((m.amount-paid)*100)/100),borrower:m.to.owner,lender:m.from.owner}});
 function myLoans(){const f=floans().filter(l=>l.borrower==='me'),u=debts('borrowed');const b=sum(f)+sum(u),p=sum(f,x=>x.paid)+sum(u,x=>x.paid);return{borrowed:b,repaid:p,left:sum(f,x=>x.left)+sum(u,x=>x.left)}}
+
+/* ===== money engine =====
+   One ledger. Every leg of money is tagged with what it was (income, expense, gift, loan, udhar...).
+   Statements, savings, net worth and the self-check all come from these tags, so every report adds up. */
+const IN_KINDS=[['income','Income'],['got','Gifts and allowance received'],['loanIn','Family loan received'],['borrowIn','Udhar borrowed'],['lendBack','Udhar repaid to me'],['loanBack','Family loan repaid to me'],['assignIn','Old records assigned to this owner']];
+const OUT_KINDS=[['expense','Expenses'],['loss','Lost money'],['sent','Given to others'],['loanOut','Family loan given'],['lendOut','Udhar lent'],['borrowBack','Udhar I repaid'],['loanRepay','Family loan I repaid'],['assignOut','Records assigned to another owner']];
+const MINE=['me','none'];
+const cents=x=>Math.round(x*100);
+function stmt(ids,a='0000-00-00',b='9999-12-31'){const L=legs().filter(l=>ids.includes(l.owner)),by={};let open=0;
+ for(const l of L){if(l.kind==='open'||(l.date&&l.date<a))open+=cents(l.flow);else if(l.date&&l.date<=b)by[l.kind]=(by[l.kind]||0)+cents(l.flow)}
+ const known=new Set(['moveIn','moveOut',...IN_KINDS.map(k=>k[0]),...OUT_KINDS.map(k=>k[0])]),g=k=>(by[k]||0)/100;
+ const other=Object.entries(by).filter(([k])=>!known.has(k)).reduce((t,[,v])=>t+v,0)/100;
+ const net=Object.values(by).reduce((t,v)=>t+v,0),wo=of('debt').filter(d=>d.off&&d.offDate>=a&&d.offDate<=b&&ids.includes(partsOf(d)[0].owner)).reduce((t,d)=>t+cents(d.off),0)/100;
+ const income=g('income'),got=g('got'),expense=-g('expense'),lost=-g('loss')+wo,saving=Math.round((income+got-expense-lost)*100)/100;
+ return{open:open/100,by:Object.fromEntries(Object.entries(by).map(([k,v])=>[k,v/100])),other,close:(open+net)/100,income,got,expense,lost,wo,saving}}
+function worth(ids){const mine=d=>ids.includes(partsOf(d)[0].owner),d=debts(),fl=floans(),money_=bal((a,w)=>ids.includes(w));
+ const receivable=sum(d.filter(x=>x.dir==='lent'&&mine(x)),x=>x.left)+sum(fl.filter(l=>ids.includes(l.lender)),x=>x.left),payable=sum(d.filter(x=>x.dir==='borrowed'&&mine(x)),x=>x.left)+sum(fl.filter(l=>ids.includes(l.borrower)),x=>x.left);
+ return{money:money_,receivable,payable,net:Math.round((money_+receivable-payable)*100)/100}}
+const myShare=(x,ids=MINE)=>sum(partsOf(x).filter(p=>ids.includes(p.owner)),p=>p.amount);
+const myExpenses=()=>of('tx').filter(x=>x.type==='expense').map(x=>({...x,amount:myShare(x)})).filter(x=>x.amount>0);
+/* the self-check: proves the numbers agree with each other */
+function selfCheck(){const out=[],ok=(good,label,detail='')=>out.push({good,label,detail}),all=owners().concat(NONE),total=bal(),parts=sum(all,o=>ownerBal(o.id));
+ ok(Math.round(total*100)===Math.round(parts*100),'All accounts add up to the total of all owners',money(total)+' = '+money(parts));
+ const bad=all.filter(o=>Math.round(stmt([o.id]).close*100)!==Math.round(ownerBal(o.id)*100));
+ ok(!bad.length,"Every owner's statement ends on the real balance",bad.map(o=>o.name).join(', '));
+ const dd=debts().filter(d=>d.paid+d.off>d.amount+.005);ok(!dd.length,'No udhar is repaid more than it was',dd.map(d=>d.person).join(', '));
+ const ff=floans().filter(l=>l.paid>l.amount+.005);ok(!ff.length,'No family loan is repaid more than it was',ff.map(l=>owner(l.borrower).name).join(', '));
+ const sp=Object.entries(data).filter(([,v])=>v.parts&&['tx','debt','pay'].includes(v.k)&&Math.round(sum(v.parts,p=>p.amount)*100)!==Math.round(v.amount*100));ok(!sp.length,'Every split adds up to its amount',sp.length+' record(s)');
+ const orph=of('pay').filter(p=>!data[p.debt]);ok(!orph.length,'Every repayment belongs to an udhar',orph.length+' orphan(s)');
+ const neg=Object.entries(balances()).filter(([k,v])=>v<0&&!k.endsWith('|none'));ok(!neg.length,'No account is below zero',neg.map(([k,v])=>{const[a,o]=k.split('|');return acct(a).name+' ('+owner(o).name+') '+money(v/100)}).join(', '));
+ const nd=Object.values(data).filter(v=>['tx','debt','pay','move'].includes(v.k)&&!/^\d{4}-\d{2}-\d{2}$/.test(v.date||''));ok(!nd.length,'Every record has a valid date',nd.length+' record(s)');
+ const un=legs().filter(l=>l.owner==='none'&&l.kind!=='open').length;ok(true,un?`${un} old entries have no owner. They count as "mine" in totals until assigned.`:'No entries are waiting for an owner');
+ return out}
 const CLS={same:'Transfer',gift:'Gift',allowance:'Allowance',loan:'Loan',other:'Other transfer',assign:'Ownership assigned',repay:'Loan repayment'};
 
-function calc(){const t=of('tx'),d=debts(),by=k=>sum(t.filter(x=>x.type===k));
- return{income:by('income'),expense:by('expense'),lent:sum(d.filter(x=>x.dir==='lent')),borrowed:sum(d.filter(x=>x.dir==='borrowed'))+sum(floans().filter(l=>l.borrower==='me')),receivable:sum(d.filter(x=>x.dir==='lent'),x=>x.left),payable:sum(d.filter(x=>x.dir==='borrowed'),x=>x.left)+sum(floans().filter(l=>l.borrower==='me'),x=>x.left),losses:by('loss')+sum(d,x=>x.off),cash:bal()}}
+function calc(ids){const sh=x=>ids?myShare(x,ids):x.amount,mine=d=>!ids||ids.includes(partsOf(d)[0].owner),t=of('tx'),by=k=>sum(t.filter(x=>x.type===k),sh),d=debts().filter(mine),fl=floans(),w=worth(ids||owners().concat(NONE).map(o=>o.id));
+ return{income:by('income'),expense:by('expense'),lent:sum(d.filter(x=>x.dir==='lent'))+sum(fl.filter(l=>!ids||ids.includes(l.lender))),borrowed:sum(d.filter(x=>x.dir==='borrowed'))+sum(fl.filter(l=>!ids||ids.includes(l.borrower))),receivable:w.receivable,payable:w.payable,losses:by('loss')+sum(d,x=>x.off),cash:bal(),net:w.net}}
 /* payment list: the rows in Add Expense, each with its own source of money */
 const DEF_WAYS=[{id:'cash',name:'Cash',acct:'a_me_cash',owner:'me'},{id:'card',name:'Card',acct:'a_me_bank',owner:'me'},{id:'bank',name:'Bank',acct:'a_me_bank',owner:'me'},{id:'upi',name:'UPI',acct:'a_me_bank',owner:'me',via:'upi'}];
 const ways=()=>data.payways?.list||DEF_WAYS;
@@ -868,8 +1039,7 @@ function moves(){const out=[],names=p=>[...new Set(p.map(x=>owner(x.owner).name)
  for(const v of of('move')){const o=v.from.owner,n=v.to.owner,diff=o!==n;out.push({...v,kind:v.cls==='repay'?'pay':'move',cat:CLS[v.cls],flow:0,parts:[v.from,v.to],
   title:v.desc||(diff?`${CLS[v.cls]}: ${owner(o).name} → ${owner(n).name}`:`${acct(v.from.acct).name} → ${acct(v.to.acct).name}`),ownerText:diff?`${owner(o).name} → ${owner(n).name}`:owner(o).name,acctText:`${acct(v.from.acct).name} → ${acct(v.to.acct).name}`,method:`${typeName[acct(v.from.acct).type]}→${typeName[acct(v.to.acct).type]}`})}
  return out.sort((a,b)=>b.date.localeCompare(a.date)||(b.at||0)-(a.at||0))}
-const monthOf=m=>{const t=of('tx').filter(x=>x.date.startsWith(m)),s=k=>sum(t.filter(x=>x.type===k));
- const loss=s('loss')+sum(of('debt').filter(x=>x.off&&x.offDate?.startsWith(m)),x=>x.off);return{income:s('income'),expense:s('expense'),loss,saving:Math.round((s('income')-s('expense')-loss)*100)/100}};
+const monthOf=(m,ids=MINE)=>{const q=stmt(ids,m+'-01',m+'-31');return{income:q.income,expense:q.expense,loss:q.lost,got:q.got,saving:q.saving}};
 const byCat=l=>{const o={};for(const x of l)o[x.cat]=Math.round(((o[x.cat]||0)+x.amount)*100)/100;return Object.entries(o).sort((a,b)=>b[1]-a[1])};
 
 const stat=(label,v,c='')=>`<div class="card"><small>${label}</small><span class="num ${c}">${money(v)}</span></div>`;
@@ -896,15 +1066,15 @@ function ownership(){const l=myLoans(),arch=accounts().filter(a=>a.archived),tot
  <div class="card" style="margin-top:12px"><h2>Repayment summary</h2><div class="row"><div>Total borrowed</div><b>${money(l.borrowed)}</b></div><div class="row"><div>Total repaid</div><b class="g">${money(l.repaid)}</b></div><div class="row"><div>Left to repay</div><b class="r">${money(l.left)}</b></div></div>
  <div class="acts" style="margin-top:12px">${btn('ownernew','','+ Add person')}${btn('acctnew','me','+ Add account')}</div>
  ${arch.length?`<h3>Archived accounts</h3>${arch.map(a=>`<div class="row"><div>${esc(a.name)}</div><div class="acts">${btn('unarchive',a.id,'Restore')}</div></div>`).join('')}`:''}`}
-function home(){const c=calc(),m=monthOf(month()),r=moves().slice(0,5),l=myLoans(),ex=of('tx').filter(x=>x.type==='expense');
+function home(){const c=calc(MINE),m=monthOf(month()),w=worth(['me']),r=moves().slice(0,5),l=myLoans(),ex=of('tx').filter(x=>x.type==='expense');
  const used=o=>sum(ex.flatMap(partsOf).filter(p=>p.owner===o));
  const due=[...debts().filter(d=>d.left>0).map(d=>({name:d.person,sub:(d.dir==='lent'?'Owes you':'You owe')+' · '+d.status,left:d.left})),...floans().filter(x=>x.left>0).map(x=>({name:owner(x.borrower==='me'?x.lender:x.borrower).name,sub:x.borrower==='me'?'You owe':'Owes '+owner(x.lender).name,left:x.left}))].slice(0,4);
- const ocard=o=>`<div class="card oc" style="--o:${o.color}"><div class="oh"><b>${esc(o.name)}</b><span class="chip">${esc(o.tag)}</span></div><span class="num">${money(ownerBal(o.id))}</span><small>Cash ${money(ownerBal(o.id,'cash'))} · Bank ${money(ownerBal(o.id,'bank'))} · UPI ${money(ownerBal(o.id,'upi'))}</small><small>${o.id==='me'?'My money spent':o.id==='shared'?'Shared expenses':'Used for expenses'} ${money(used(o.id))}</small></div>`;
+ const ocard=o=>`<div class="card oc" style="--o:${o.color}"><div class="oh"><b>${esc(o.name)}</b><span class="chip">${esc(o.tag)}</span></div><div class="bx3">${[['cash','Cash'],['upi','UPI'],['bank','Card']].map(([t,n])=>`<div class="bx" data-bx="${t}"><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${t==='bank'?'M3 6h18v12H3zM3 10h18M7 15h4':ICONS[t]}"/></svg>${n}</b><div class="bl"><em>B:</em> <span class="${money(ownerBal(o.id,t)).length>10?'s2':money(ownerBal(o.id,t)).length>8?'s1':''}">${money(ownerBal(o.id,t))}</span></div></div>`).join('')}</div><small>${o.id==='me'?'My money spent':o.id==='shared'?'Shared expenses':'Used for expenses'} ${money(used(o.id))}</small></div>`;
  const shown=owners().filter(o=>o.base||ownerBal(o.id)),un=ownerBal('none');
- return`<div class="card"><small>My money</small><span class="num big">${money(ownerBal('me'))}</span><small>All money held ${money(c.cash)} · To repay ${money(l.left)}</small><button type="button" class="orb" data-act="add" data-id="expense" aria-label="Add expense">₹</button></div>
+ return`<div class="card"><small>My money</small><span class="num big">${money(ownerBal('me'))}</span><small>To receive ${money(w.receivable)} · To pay ${money(w.payable)} · Net worth ${money(w.net)}</small><button type="button" class="orb" data-act="add" data-id="expense" aria-label="Add expense">₹</button></div>
  <div class="quick">${btn('add','income','+ Money You Have')}${btn('add','expense','− Add Expense')}${btn('add','move','⇄ Transfer money')}${btn('add','receive','Received from Mom')}${btn('add','lent','Add Udhar')}${btn('add','pay','Add Repayment')}</div>
  <div class="wide">${shown.map(ocard).join('')}${un||accounts().some(a=>a.legacy)?`<button type="button" class="card oc" style="--o:${NONE.color};text-align:left" data-page="money"><b>Unassigned</b><span class="num">${money(un)}</span><small>Old records. Tap to assign an owner.</small></button>`:''}</div>
- <div class="grid" style="margin-top:12px">${stat('Total income',c.income,'g')}${stat('Total expenses',c.expense,'r')}${stat('Total money lent',c.lent)}${stat('Total money borrowed',c.borrowed)}${stat('To receive',c.receivable)}${stat('To pay',c.payable)}${stat('Savings this month',m.saving,m.saving<0?'r':'g')}${stat('Realised losses',c.losses,'r')}</div>
+ <div class="grid" style="margin-top:12px">${stat('Total income',c.income,'g')}${stat('Total expenses',c.expense,'r')}${stat('Total money lent',c.lent)}${stat('Total money borrowed',c.borrowed)}${stat('To receive',c.receivable)}${stat('To pay',c.payable)}${stat('Savings this month',m.saving,m.saving<0?'r':'g')}${stat('Realised losses',c.losses,'r')}</div><small class="mute">These totals count only my own money. Mom's and shared money have their own cards.</small>
  <div class="wide"><section class="card"><h2>Recent transactions</h2>${r.map(txRow).join('')||none('Nothing yet. Start by adding money you have.')}</section>
  <section class="card"><h2>Pending dues</h2>${due.map(d=>`<div class="row"><div><b>${esc(d.name)}</b><br><small>${esc(d.sub)}</small></div><b>${money(d.left)}</b></div>`).join('')||none('No pending dues.')}</section></div>`}
 const VIEWS=()=>[['','All transactions'],...owners().concat(NONE).map(o=>['o:'+o.id,o.name]),['t:cash','Cash'],['t:bank','Bank'],['t:upi','UPI'],['income','Income'],['expense','Expenses'],['loss','Loss'],['move','Transfers'],['borrowed','Borrowed'],['lent','Lent'],['pay','Repayments'],...accounts().map(a=>['a:'+a.id,'Account: '+a.name])];
@@ -922,13 +1092,12 @@ let range='month',rFrom='',rTo='';
 function bounds(){const n=new Date(),d=(y,m,day)=>iso(new Date(y,m,day));
  if(range==='today')return[today(),today()];if(range==='week')return[d(n.getFullYear(),n.getMonth(),n.getDate()-((n.getDay()+6)%7)),today()];
  if(range==='month')return[month()+'-01',today()];if(range==='last')return[d(n.getFullYear(),n.getMonth()-1,1),d(n.getFullYear(),n.getMonth(),0)];return[rFrom||'0000',rTo||'9999']}
-function ownerReport(o){const[a,b]=bounds(),inR=x=>x.date>=a&&x.date<=b,t=of('tx').filter(inR),mv=of('move').filter(inR);
- const part=(l)=>sum(l.flatMap(partsOf).filter(p=>p.owner===o));
- const income=part(t.filter(x=>x.type==='income')),expList=t.filter(x=>x.type==='expense'),spent=part(expList);
- const got=sum(mv.filter(m=>m.to.owner===o&&m.from.owner!==o&&['gift','allowance','other','assign'].includes(m.cls))),sent=sum(mv.filter(m=>m.from.owner===o&&m.to.owner!==o));
+function ownerReport(o){const[a,b]=bounds(),q=stmt([o],a,b),inR=x=>x.date>=a&&x.date<=b,expList=of('tx').filter(x=>x.type==='expense'&&inR(x));
+ const rows=[['Money at start',q.open]];for(const[k,t]of IN_KINDS)if(q.by[k])rows.push(['+ '+t,q.by[k]]);for(const[k,t]of OUT_KINDS)if(q.by[k])rows.push(['− '+t,-q.by[k]]);if(q.other)rows.push(['± Other',q.other]);
+ rows.push(['Money at end',q.close]);const now=ownerBal(o);if(Math.round(now*100)!==Math.round(q.close*100))rows.push(['Money remaining now',now]);
+ if(q.wo)rows.push(['Udhar written off (a loss, not cash)',q.wo]);if(o==='me')rows.push(['Savings (income + gifts − expenses − losses)',q.saving]);
  const cat={};for(const x of expList)for(const p of partsOf(x))if(p.owner===o)cat[x.cat]=(cat[x.cat]||0)+p.amount;
- const rows=[['Income',income],['Gifts, allowance and other received',got],['Expenses',spent],['Given or transferred out',sent],...(o==='me'?[['Savings (income + received − expenses)',Math.round((income+got-spent)*100)/100]]:[]),['Money remaining now',ownerBal(o)]];
- return{rows,cat:Object.entries(cat).sort((x,y)=>y[1]-x[1]),accts:accounts().map(ac=>[ac.name,bal((id,w)=>id===ac.id&&w===o)]).filter(x=>x[1])}}
+ return{rows,cat:Object.entries(cat).sort((x,y)=>y[1]-x[1]),accts:accounts().map(ac=>[ac.name,bal((id,w)=>id===ac.id&&w===o)]).filter(x=>x[1]),ok:true}}
 function ownershipReports(){const l=myLoans();
  return`<div class="chips">${[['today','Today'],['week','This week'],['month','This month'],['last','Last month'],['custom','Custom']].map(([k,t])=>btn('range',k,t,range===k?'on':'')).join('')}</div>
  ${range==='custom'?`<div class="filters"><label>From<input type="date" data-r="from" value="${rFrom}"></label><label>To<input type="date" data-r="to" value="${rTo}"></label></div>`:''}
@@ -942,7 +1111,7 @@ function udhar(){const l=debts(tab).sort((a,b)=>(a.left===0)-(b.left===0)||b.dat
  <small>Amount ${money(d.amount)} · ${lent?'received back':'repaid'} ${money(d.paid)}${d.off?' · written off '+money(d.off):''}</small>${meter(d.paid/d.amount*100)}
  ${pays(d.id).sort((a,b)=>b.date.localeCompare(a.date)).map(p=>`<div class="row"><div><small>${nice(p.date)} · ${esc(acct(partsOf(p)[0].acct).name)} · ${money(p.amount)}</small></div><div class="acts">${btn('edit',p.id,'Edit')}${btn('del',p.id,'Delete')}</div></div>`).join('')}
  <div class="acts">${d.left?btn('payfor',d.id,'Part repayment')+btn('settle',d.id,'Settle in full'):''}${d.left&&lent?btn('off',d.id,'Write off as loss'):''}${d.off?btn('unoff',d.id,'Undo write off'):''}${btn('edit',d.id,'Edit')}${btn('del',d.id,'Delete')}</div></section>`).join('')||none('No entries yet.')}</div>${familyLoans()}`}
-function reports(){const t=of('tx').filter(x=>x.type==='expense'),n=new Date(),m=monthOf(month());
+function reports(){const t=myExpenses(),n=new Date(),m=monthOf(month());
  const wk=iso(new Date(n.getFullYear(),n.getMonth(),n.getDate()-((n.getDay()+6)%7))),cat=byCat(t.filter(x=>x.date.startsWith(month())));
  const days=[6,5,4,3,2,1,0].map(i=>{const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()-i);return[d.toLocaleDateString('en-IN',{weekday:'short'}),sum(t.filter(x=>x.date===iso(d)))]});
  const ms=[5,4,3,2,1,0].map(i=>{const d=new Date(n.getFullYear(),n.getMonth()-i,1);return{l:d.toLocaleDateString('en-IN',{month:'short'}),...monthOf(iso(d).slice(0,7))}});
@@ -952,7 +1121,7 @@ function reports(){const t=of('tx').filter(x=>x.type==='expense'),n=new Date(),m
  <section class="card"><h2>Income vs expenses</h2><div class="cols">${ms.map(x=>`<div title="Income ${money(x.income)}, expenses ${money(x.expense)}"><div class="pair"><i class="in" style="height:${x.income/mmax*100}%"></i><i style="height:${x.expense/mmax*100}%"></i></div><small>${x.l}</small></div>`).join('')}</div><small><span class="g">■</span> Income <span class="r">■</span> Expenses</small></section>
  <section class="card"><h2>Category spending this month</h2>${cat.length?`<p>Highest: <b>${esc(cat[0][0])}</b> (${money(cat[0][1])})</p>`:''}${cat.map(([c,v])=>`<div style="margin-top:10px">${esc(c)} · ${money(v)} <small>${Math.round(v/m.expense*100)}%</small>${meter(v/m.expense*100)}</div>`).join('')||none('No expenses this month.')}</section>
  <section class="card"><h2>Trend and monthly savings</h2><p>${prev?`Spending is ${money(Math.abs(diff))} ${diff>0?'higher':'lower'} than last month so far.`:'No spending last month to compare.'}</p>${ms.slice().reverse().map(x=>`<div class="row"><div>${x.l}<br><small>Spent ${money(x.expense)}${x.loss?' · lost '+money(x.loss):''}</small></div><b class="${x.saving<0?'r':'g'}">${money(x.saving)}</b></div>`).join('')}</section></div>`}
-function savings(){const spent=Object.fromEntries(byCat(of('tx').filter(x=>x.type==='expense'&&x.date.startsWith(month())))),b=of('budget'),g=of('goal');
+function savings(){const spent=Object.fromEntries(byCat(myExpenses().filter(x=>x.date.startsWith(month())))),b=of('budget'),g=of('goal');
  return`<h3>Monthly budgets</h3><div class="chips">${btn('add','budget','+ Set budget','primary')}</div><div class="wide">${b.map(x=>{const s=spent[x.cat]||0,left=x.amount-s;return`<section class="card"><b>${esc(x.cat)}</b><br><small>Budget ${money(x.amount)} · spent ${money(s)}</small>${meter(s/x.amount*100,left<0)}<p class="${left<0?'err':''}">${left<0?'Budget exceeded by '+money(-left):money(left)+' remaining'}</p><div class="acts">${btn('edit',x.id,'Edit')}${btn('del',x.id,'Delete')}</div></section>`}).join('')||none('Set a limit for Petrol, Food or any category.')}</div>
  <h3>Savings goals</h3><div class="chips">${btn('add','goal','+ New goal','primary')}</div><div class="wide">${g.map(x=>`<section class="card"><b>${esc(x.name)}</b><br><small>${money(x.saved)} of ${money(x.target)} · ${Math.round(x.saved/x.target*100)}%</small>${meter(x.saved/x.target*100)}<p>${x.saved>=x.target?'Goal reached':money(x.target-x.saved)+' to go'}</p><div class="acts">${btn('edit',x.id,'Update')}${btn('del',x.id,'Delete')}</div></section>`).join('')||none('Add a goal and update the saved amount as you go. Goals do not change your balance.')}</div>`}
 const LISTS={incomes:['Income categories',incomes,'Other Income'],methods:['Payment methods',methods,'Cash']};
@@ -966,7 +1135,8 @@ function setList(key,old,name){const[,get,keep]=LISTS[key],list=get(),next=!old?
  return commit(ch,'List saved')}
 function itemForm(key,old){dialog((old?'Edit ':'Add to ')+LISTS[key][0].toLowerCase(),field('name','Name','text',old,'maxlength="30"'),'Save',v=>{const name=v.name.trim();need(name,'Enter a name.');
  const used=[...LISTS[key][1]().filter(c=>c!==old),...(key==='incomes'?[...cats(),'Udhar','Repayment']:[])];need(!used.some(c=>c.toLowerCase()===name.toLowerCase()),'That name is already used.');return setList(key,old,name)})}
-function settings(){return`<div class="wide"><section class="card"><h2>Theme</h2>${swatches()}</section>${namesCard()}<section class="card"><h2>Expense categories</h2>${cats().map(c=>`<div class="row"><div>${esc(c)}</div>${c===OTHER?'<small>Fallback</small>':`<div class="acts">${btn('catedit',c,'Edit')}${btn('catdel',c,'Delete')}</div>`}</div>`).join('')}<div class="acts">${btn('catadd','','+ Add category','primary')}</div></section>${listCard('incomes')}${peopleCard()}
+function checkCard(){const r=selfCheck(),bad=r.filter(x=>!x.good).length;return`<section class="card"><h2>Check my numbers</h2><p class="mute">${bad?bad+' thing(s) need a look.':'Every check passed. Your numbers agree with each other.'}</p>${r.map(x=>`<div class="row"><div>${x.good?'✓':'✗'} ${esc(x.label)}${x.detail&&(!x.good||x.label.startsWith('Every owner')===false&&x.detail&&!x.good)?`<br><small>${esc(x.detail)}</small>`:''}</div></div>`).join('')}</section>`}
+function settings(){return`<div class="wide"><section class="card"><h2>Theme</h2>${swatches()}</section>${checkCard()}${namesCard()}<section class="card"><h2>Expense categories</h2>${cats().map(c=>`<div class="row"><div>${esc(c)}</div>${c===OTHER?'<small>Fallback</small>':`<div class="acts">${btn('catedit',c,'Edit')}${btn('catdel',c,'Delete')}</div>`}</div>`).join('')}<div class="acts">${btn('catadd','','+ Add category','primary')}</div></section>${listCard('incomes')}${peopleCard()}
  <section class="card"><h2>Your data</h2><p class="mute">Back up regularly. Restoring replaces everything with the backup file.</p><div class="acts">${btn('backup','','Download backup')}${btn('csv','','Export CSV')}</div><label style="margin-top:12px">Restore from backup<input id="restore" type="file" accept=".json,application/json"></label><div class="acts" style="margin-top:18px">${btn('wipe','','Delete all data','r')}</div><p class="mute" style="margin-top:12px">Currency: Indian Rupee (₹)</p></section></div>`}
 
 const PAGES=[['home','Dashboard','M12 3 2.5 11H5v10h5v-6h4v6h5V11h2.500z',home],['money','Money','M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11M16 13.5h4',ownership],['tx','Transactions','M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6M9 12h6',transactions],['udhar','Udhar','M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 8h5M19.500 5.500v5',udhar],['reports','Reports','M12 3v9h9A9 9 0 1 1 12 3z',reports],['savings','Savings','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',savings],['settings','Settings','M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4',settings]];
